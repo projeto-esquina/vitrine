@@ -1,5 +1,6 @@
 // Vitrine · entrega ao navegador só configurações públicas:
-// - login com Google: endereço do Supabase e a chave "publishable" (feita para ficar no navegador);
+// - contas (e-mail e senha): endereço do Supabase e a chave "publishable" (feita para ficar no navegador);
+// - LOGIN_GOOGLE=1 mostra também o botão "Continuar com o Google" (precisa configurar o Google no Supabase);
 // - WHATSAPP_ESTANDE: número do celular do estande, que recebe os pedidos de demonstração
 //   (vitrines de exemplo e vitrines sem WhatsApp próprio).
 // A chave secreta NUNCA sai daqui.
@@ -15,5 +16,6 @@ module.exports = function handler(req, res) {
     supabaseUrl: temLogin ? url : null,
     publishableKey: temLogin ? chave : null,
     whatsappEstande: temEstande ? estande : null,
+    google: temLogin && process.env.LOGIN_GOOGLE === "1",
   });
 };
