@@ -219,6 +219,7 @@ Um site que funciona no PC e no navegador do celular, sem app.
 | Vitrines criadas | Com o Supabase ligado, vão para o banco e aparecem no mapa e no telão de todo mundo em até 10 s. Sem ele, ficam só no navegador de quem criou |
 | Áudio, painel Pro, depoimentos | Simulados ou de exemplo, sinalizados na tela |
 | Conta | **E-mail e senha** (Supabase Auth), com plano escolhido no cadastro (sem cobrança no protótipo). Sem conta: tela de entrada com criar conta, entrar, planos e modo visitante (vê o mapa, chama no WhatsApp, denuncia). Criar vitrine, agendar, avaliar e painel pedem conta. Sem servidor: modo demonstração, sinalizado. Google opcional (`LOGIN_GOOGLE=1`). A página institucional antiga virou "Sobre o projeto" (#sobre), para a banca. |
+| Recursos por plano | Básico: 3 vitrines/mês. Pro: 5/mês e painel (bloqueado no Básico, com botão de upgrade). Premium: ilimitado, destaque no mapa (primeiro na lista, selo e pino dourado) e agendamento com perguntas personalizadas pela IA. Upgrade simulado, sem cobrança, libera na hora; limite conferido também no servidor. |
 | Pagamento | Fora do protótipo |
 
 ### 7.5 Vitrines de exemplo

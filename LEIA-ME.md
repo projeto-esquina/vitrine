@@ -12,6 +12,7 @@ vitrine-site/
     ├── apagar.js          ← tira uma vitrine do mapa (moderação com senha, ou o próprio dono logado)
     ├── config.js          ← entrega ao navegador os dados públicos (contas, número do estande)
     ├── minhas.js          ← "Minhas vitrines" de quem entrou na conta
+    ├── plano.js           ← depois de trocar de plano, atualiza o plano gravado nas vitrines da conta
     ├── denunciar.js       ← recebe denúncias de vitrines e mensagens da Ouvidoria (com protocolo)
     ├── ouvidoria.js       ← painel do grupo: listar, resolver, arquivar e devolver vitrine ao mapa
     ├── avaliacoes.js      ← avaliações dos vizinhos (ler e enviar; 1 por pessoa por vitrine)
@@ -114,6 +115,21 @@ Sem conta, a pessoa vê só a tela de entrada: **Criar conta grátis**, **Já te
 **Modo demonstração.** Aberto como arquivo no computador, na prévia, ou sem `SUPABASE_PUBLISHABLE_KEY`, o site entra em modo demonstração: qualquer e-mail e senha entram, a senha não é guardada e a conta fica só naquele aparelho (aviso na tela).
 
 **Plano.** Fica guardado na conta (`user_metadata.plano`) e dá para trocar em **Minhas vitrines**. No protótipo nada é cobrado; num produto de verdade o plano viria do pagamento, conferido no servidor.
+
+### O que cada plano libera
+
+| Recurso | Básico | Pro | Premium |
+|---|---|---|---|
+| Vitrines por mês | 3 | 5 | ilimitadas |
+| Painel (visitas e contatos) | bloqueado, com botão de upgrade | ✓ | ✓ |
+| Destaque no mapa (primeiro na lista, selo "★ Destaque", pino com borda dourada) | | | ✓ |
+| Agendamento | serviço, dia e horário | serviço, dia e horário | + perguntas personalizadas pela IA ("Assistente com IA") |
+
+- O plano fica na conta e é gravado em cada vitrine publicada (`dados.plano`), pelo servidor, a partir da conta, e não do que o navegador manda.
+- O limite de vitrines é conferido no site e no `/api/publicar` (conta as vitrines da conta no mês, horário de Brasília).
+- Ao trocar de plano, `/api/plano` atualiza o plano das vitrines da conta e os recursos liberam na hora. Não precisa de SQL novo, mas o bloco **4** (`dono_id`) é necessário.
+- No modo demonstração, a contagem de vitrines é por aparelho.
+- Nas vitrines de exemplo: Zé Elétrica e Unhas da Lu são Premium; Bolos da Tê e Marmita da Cida são Pro.
 
 **Na feira:** saia da conta nos celulares do estande entre uma demonstração e outra (**iniciais no topo → Sair da conta**). "Esqueci a senha" não está ligado: a tela pede para falar com a equipe.
 

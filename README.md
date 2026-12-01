@@ -47,7 +47,7 @@ Projeto da disciplina **ESMA002-23 · Inovações para Engenharia** da **UFABC**
 | Pagamento | Ainda não existe |
 
 ## Versões
-- **v3.11 (01/12/2026):** contas com e-mail e senha; nova tela de entrada com cara de app (criar conta, entrar, planos e modo visitante); criar vitrine, agendar, avaliar e painel pedem conta; casa do app para quem entrou; a página antiga virou "Sobre o projeto" (#sobre).
+- **v3.11 (01/12/2026):** contas com e-mail e senha; nova tela de entrada com cara de app (criar conta, entrar, planos e modo visitante); criar vitrine, agendar, avaliar e painel pedem conta; casa do app para quem entrou; a página antiga virou "Sobre o projeto" (#sobre). Cada plano tem seu destaque: ao escolher, aparece o que ele libera com uma prévia animada (pino no mapa, gráfico do painel, conversa do chatbot), e a casa do app mostra o plano da conta. Recursos por plano: Básico 3 vitrines/mês; Pro 5/mês e painel; Premium ilimitado, destaque no mapa e agendamento com perguntas da IA. Upgrade simulado libera na hora.
 - **v3.10 (27/11/2026):** foto de papel/cardápio não vira mais capa: a IA (ou o celular) identifica o tipo de cada foto e o comerciante escolhe a capa na revisão.
 - **v3.9 (27/11/2026):** checagem contra golpes ao publicar (base de 15 padrões + IA), vitrine suspeita vai para análise com protocolo, dicas de segurança no contato.
 - **v3.8 (27/11/2026):** área "Avaliações dos vizinhos" em cada vitrine (média, distribuição, lista e formulário), gravada no banco, com selo de contato pelo app.

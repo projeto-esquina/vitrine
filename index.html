@@ -1107,6 +1107,94 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
 .conta-planos{margin-top:16px}
 @media (prefers-reduced-motion:reduce){.ent *,.ent-bolha{animation:none!important}}
 
+/* diferencial de cada plano */
+.pr{position:relative;overflow:hidden;border-radius:20px;padding:16px;animation:prEntra .38s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes prEntra{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.pr-gratis{background:var(--sup-2);color:var(--texto);border:1px solid var(--linha)}
+.pr-pro{background:var(--indigo);color:#fff}
+.pr-premium{background:linear-gradient(135deg,#0C3B3F 0%,#081D1E 70%);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(245,201,121,.55)}
+.pr-premium::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(245,201,121,.18) 45%,transparent 60%);transform:translateX(-100%);animation:prBrilho 2.6s .3s ease-in-out infinite;pointer-events:none}
+@keyframes prBrilho{60%,100%{transform:translateX(100%)}}
+.pr-cab{display:flex;align-items:center;gap:12px}
+.pr-cab b{display:block;font-size:17px}
+.pr-cab small{display:block;font-size:13px;line-height:1.3;opacity:.85}
+.pr-ic{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.pr-ic svg{width:22px;height:22px}
+.pr-gratis .pr-ic{background:var(--sup);color:var(--violeta-txt)}
+.pr-pro .pr-ic{background:rgba(63,205,202,.2);color:var(--agua)}
+.pr-premium .pr-ic{background:rgba(245,201,121,.16);color:#F5C979}
+.pr-preco{margin-left:auto;font-weight:800;font-size:17px;white-space:nowrap;text-align:right}
+.pr-preco em{display:block;font-style:normal;font-weight:600;font-size:11px;opacity:.75}
+.pr-corpo{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin-top:12px}
+.pr ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;line-height:1.3}
+.pr li{display:flex;gap:8px}
+.pr li::before{content:"✓";font-weight:800;flex:none}
+.pr-gratis li::before{color:var(--violeta-txt)}
+.pr-pro li::before{color:var(--agua)}
+.pr-premium li::before{color:#F5C979}
+.pr-prev{width:96px;height:78px;border-radius:14px;flex:none;position:relative}
+.pr-pino{background:var(--map-bg);display:grid;place-items:center}
+.pr-pino-g{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--violeta);animation:prCai .6s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes prCai{from{transform:rotate(-45deg) translate(14px,-14px);opacity:0}}
+.pr-pino-r{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10px;font-weight:800;color:var(--texto)}
+.pr-barras{display:flex;align-items:flex-end;gap:4px;padding:10px 10px 22px;background:rgba(255,255,255,.08)}
+.pr-barras i{flex:1;border-radius:3px 3px 0 0;background:var(--agua);transform-origin:bottom;animation:prSobe .5s both}
+@keyframes prSobe{from{transform:scaleY(0)}}
+.pr-barras span{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:10px;font-weight:800;color:var(--agua)}
+.pr-chat{display:flex;flex-direction:column;justify-content:center;gap:4px;width:124px;height:auto;padding:8px;background:rgba(255,255,255,.07)}
+.pr-chat span{font-size:10px;line-height:1.2;padding:5px 7px;border-radius:9px;animation:entSobe .4s both}
+.pr-chat .b1{background:rgba(255,255,255,.14);align-self:flex-start;border-bottom-left-radius:3px}
+.pr-chat .b2{background:#F5C979;color:#081D1E;font-weight:700;align-self:flex-end;border-bottom-right-radius:3px;animation-delay:.35s}
+.pr-chat .b1:last-child{animation-delay:.7s;color:#F5C979;font-weight:700}
+@media (max-width:360px){.pr-corpo{grid-template-columns:1fr}.pr-prev{display:none}}
+#auth[data-plano="pro"] .auth-plano input:checked+span{border-color:var(--indigo);box-shadow:inset 0 0 0 1.5px var(--indigo)}
+#auth[data-plano="premium"] .auth-plano input:checked+span{border-color:#D9A93F;box-shadow:inset 0 0 0 1.5px #D9A93F;background:rgba(245,201,121,.12)}
+:root[data-tema="escuro"] #auth[data-plano="pro"] .auth-plano input:checked+span{border-color:var(--agua);box-shadow:inset 0 0 0 1.5px var(--agua)}
+.plano-resumo{margin-top:-2px}
+.conta-sheet .plano-resumo{margin-top:12px}
+/* casa: plano em destaque */
+.casa-plano.pl-pro{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+.casa-plano.pl-premium{background:#081D1E;color:#F5C979;border-color:#D9A93F}
+.casa-faixa{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;border-radius:22px;flex-wrap:wrap}
+.casa-faixa>span:nth-child(2){flex:1 1 200px;min-width:0}
+.casa-faixa b{display:block;font-size:15px}
+.casa-faixa small{display:block;font-size:13px;opacity:.85;line-height:1.35}
+.casa-faixa-bt{min-height:40px;padding:0 14px;border-radius:12px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:var(--agua);color:var(--grafite)}
+.casa-faixa.pr-gratis{border:1px solid var(--linha)}
+.ent-plano{transition:transform .2s,box-shadow .2s}
+@media (hover:hover){.ent-plano:hover{transform:translateY(-4px);box-shadow:0 20px 36px -22px rgba(8,29,30,.5)}}
+@media (prefers-reduced-motion:reduce){.pr,.pr *,.pr::after{animation:none!important}}
+
+/* recursos por plano */
+.selo-destaque{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:99px;background:#081D1E;color:#F5C979;font-size:11px;font-weight:800;letter-spacing:.02em;vertical-align:middle;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(245,201,121,.6)}
+.pin.premium .gota{stroke:#D9A93F;stroke-width:3.5}
+.cota{display:grid;gap:6px;margin-top:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--linha);background:var(--sup);font-size:14px;flex-basis:100%}
+.cota-tx b{font-weight:800}
+.cota-barra{display:block;height:8px;border-radius:99px;background:var(--sup-2);overflow:hidden}
+.cota-barra i{display:block;height:100%;border-radius:inherit;background:var(--violeta);transition:width .4s}
+.cota-aviso{font-weight:700;color:#B42318}
+:root[data-tema="escuro"] .cota-aviso{color:#FDA29B}
+.cota .link-btn{justify-self:start}
+.cota-premium{background:linear-gradient(135deg,#0C3B3F,#081D1E);color:#fff;border-color:#D9A93F}
+.casa-sub svg{width:13px;height:13px;vertical-align:-2px;margin-right:4px;color:inherit}
+.upg-ic{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 10px;border-radius:18px;background:var(--sup-2);color:var(--violeta-txt)}
+.upg-ic svg{width:26px;height:26px}
+.v-painel.travado>.wrap{filter:blur(6px);pointer-events:none;user-select:none;max-height:calc(100dvh - 60px);overflow:hidden}
+.v-painel{position:relative}
+.trava{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-start;justify-content:center;padding:48px var(--gut-r) 0 var(--gut);background:linear-gradient(180deg,rgba(243,251,250,.55),rgba(243,251,250,.9))}
+:root[data-tema="escuro"] .trava{background:linear-gradient(180deg,rgba(8,29,30,.55),rgba(8,29,30,.9))}
+.trava-card{max-width:440px;text-align:center;padding:26px 22px;border-radius:26px;background:var(--sup);border:1px solid var(--linha);box-shadow:0 30px 60px -30px rgba(8,29,30,.5);animation:prEntra .4s both}
+.trava-card h2{font-size:26px;letter-spacing:-.02em}
+.trava-card p{color:var(--texto-2);margin:8px 0 18px;line-height:1.45}
+.trava-acoes{display:grid;gap:8px}
+.campo.travado .perg-ed,.campo.travado>small{display:none}
+.trava-mini{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#0C3B3F,#081D1E);color:#fff;font-size:14px;line-height:1.4}
+.trava-mini svg{width:20px;height:20px;color:#F5C979;margin-top:1px}
+.trava-mini .link-btn{grid-column:2;color:#F5C979;justify-self:start}
+.confete{position:fixed;left:0;right:0;bottom:30%;height:0;z-index:60;pointer-events:none}
+.confete i{position:absolute;bottom:0;width:9px;height:14px;border-radius:2px;opacity:0;animation:confete 1.5s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes confete{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+
 </style>
 <script>(function(){var l=false,v=false;try{if(localStorage.getItem("vitrine-conta-demo"))l=true;else for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||"")){l=true;break}}}catch(e){}try{v=sessionStorage.getItem("vitrine-visitante")==="1"}catch(e){}var c=document.documentElement.classList;c.add(l?"logado":"deslogado");if(!l&&v)c.add("visitante")})()</script>
 <script>(function(){var t="claro";try{var s=localStorage.getItem("vitrine-tema");if(s==="escuro"||s==="claro")t=s}catch(e){}document.documentElement.setAttribute("data-tema",t)})()</script>
@@ -1183,9 +1271,10 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
     <div class="casa-atalhos">
       <a href="#mapa" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Mapa do bairro</b><small id="casa-cont">vitrines perto</small></a>
       <button type="button" class="casa-at" data-minhas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13zM5 9v10h14V9M9 19v-5h6v5"/></svg><b>Minhas vitrines</b><small>Conta e plano</small></button>
-      <a href="#painel" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Painel</b><small>Visitas e contatos</small></a>
+      <a href="#painel" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Painel</b><small id="casa-painel-sub" class="casa-sub">Visitas e contatos</small></a>
       <a href="#telao" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Telão</b><small>Modo feira</small></a>
     </div>
+    <div class="casa-faixa" id="casa-faixa"></div>
     <div class="casa-sec"><h2>Novidades no bairro</h2><a href="#mapa" class="link-btn">Ver no mapa →</a></div>
     <div class="casa-novas" id="casa-novas"></div>
     <div class="casa-rodape"><a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button></div>
@@ -1512,6 +1601,7 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
         <button class="btn btn-amarelo" id="btn-criar">Criar minha vitrine</button>
         <span class="dica" id="criar-erro"></span>
         <p class="conta-aviso" id="conta-aviso" hidden></p>
+        <div class="cota" id="cota" hidden></div>
       </div>
     </div>
 
@@ -1660,14 +1750,14 @@ const CATS={
 };
 const VOCE={x:520,y:330};
 const EXEMPLOS=[
-  {id:"ze",nome:"Zé Elétrica",cat:"eletricista",x:640,y:250,nota:4.9,viz:23,hoje:true,regiao:"Santa Adélia e região",desc:"Instalação, reparo e troca de disjuntor. Atende no mesmo dia, com orçamento na hora.",itens:[["Instalação de tomada",80],["Troca de chuveiro",90],["Troca de disjuntor",120]],resp:"Consigo sim! Passo aí às 16h."},
+  {id:"ze",plano:"premium",nome:"Zé Elétrica",cat:"eletricista",x:640,y:250,nota:4.9,viz:23,hoje:true,regiao:"Santa Adélia e região",desc:"Instalação, reparo e troca de disjuntor. Atende no mesmo dia, com orçamento na hora.",itens:[["Instalação de tomada",80],["Troca de chuveiro",90],["Troca de disjuntor",120]],resp:"Consigo sim! Passo aí às 16h."},
   {id:"luz",nome:"Luz & Cia Reparos",cat:"eletricista",x:905,y:525,nota:4.7,viz:9,hoje:false,regiao:"Vila Pires",desc:"Elétrica residencial e pequenos reparos. Orçamento sem compromisso.",itens:[["Visita técnica",100],["Quadro de luz",350],["Instalação de luminária",110]],resp:"Hoje não consigo, mas amanhã cedo passo aí."},
-  {id:"cida",nome:"Marmita da Cida",cat:"marmita",x:380,y:210,nota:4.8,viz:41,hoje:true,regiao:"Santa Adélia",desc:"Comida caseira feita no dia, com entrega no bairro até 12h30.",itens:[["Marmita P",18],["Marmita G",24],["Kit semana (5 marmitas)",110]],resp:"Tem sim! Hoje é feijoada. Entrego 12h."},
-  {id:"lu",nome:"Unhas da Lu",cat:"beleza",x:770,y:120,nota:4.9,viz:31,hoje:true,regiao:"Santa Adélia e Bangu",desc:"Pé e mão com capricho. Atendo em casa ou vou até você.",itens:[["Pé e mão",45],["Só mão",25],["Alongamento em gel",90]],resp:"Tenho horário às 18h, pode ser?"},
+  {id:"cida",plano:"pro",nome:"Marmita da Cida",cat:"marmita",x:380,y:210,nota:4.8,viz:41,hoje:true,regiao:"Santa Adélia",desc:"Comida caseira feita no dia, com entrega no bairro até 12h30.",itens:[["Marmita P",18],["Marmita G",24],["Kit semana (5 marmitas)",110]],resp:"Tem sim! Hoje é feijoada. Entrego 12h."},
+  {id:"lu",plano:"premium",nome:"Unhas da Lu",cat:"beleza",x:770,y:120,nota:4.9,viz:31,hoje:true,regiao:"Santa Adélia e Bangu",desc:"Pé e mão com capricho. Atendo em casa ou vou até você.",itens:[["Pé e mão",45],["Só mão",25],["Alongamento em gel",90]],resp:"Tenho horário às 18h, pode ser?"},
   {id:"ana",nome:"Costura Ana",cat:"costura",x:250,y:400,nota:4.6,viz:12,hoje:false,regiao:"Santa Adélia",desc:"Ajustes, barras e consertos de roupa. Entrega em até 3 dias.",itens:[["Barra de calça",20],["Troca de zíper",25],["Ajuste de vestido",45]],resp:"Pode trazer amanhã que eu vejo!"},
   {id:"rosa",nome:"Faxina da Rosa",cat:"limpeza",x:870,y:200,nota:5.0,viz:17,hoje:false,regiao:"Bangu e Santa Adélia",desc:"Faxina completa com produtos inclusos. Agenda pela semana.",itens:[["Faxina completa",180],["Passar roupa (cesto)",60],["Limpeza pós-obra",260]],resp:"Tenho quinta-feira livre, serve?"},
   {id:"bazar",nome:"Bazar da Vila",cat:"bazar",x:470,y:505,nota:4.5,viz:8,hoje:true,regiao:"Vila Pires",desc:"Roupas e acessórios usados em ótimo estado. Peças novas toda semana.",itens:[["Peças a partir de",10],["Kit infantil",35],["Bolsa",40]],resp:"Estamos abertos até 19h!"},
-  {id:"te",nome:"Bolos da Tê",cat:"bolos",x:610,y:470,nota:4.9,viz:54,hoje:false,regiao:"Santa Adélia",desc:"Bolos e doces sob encomenda para aniversário, festa e casamento.",itens:[["Bolo de pote",12],["Bolo de aniversário (1 kg)",85],["Brigadeiro (cento)",90]],resp:"Faço sim! Me fala a data da festa."},
+  {id:"te",plano:"pro",nome:"Bolos da Tê",cat:"bolos",x:610,y:470,nota:4.9,viz:54,hoje:false,regiao:"Santa Adélia",desc:"Bolos e doces sob encomenda para aniversário, festa e casamento.",itens:[["Bolo de pote",12],["Bolo de aniversário (1 kg)",85],["Brigadeiro (cento)",90]],resp:"Faço sim! Me fala a data da festa."},
   {id:"jo",nome:"Banho da Jô",cat:"pet",x:150,y:220,nota:4.8,viz:19,hoje:true,regiao:"Santa Adélia",desc:"Banho e tosa com busca e entrega do pet. Passeios de 1 hora.",itens:[["Passeio (1h)",30],["Banho porte P",45],["Banho e tosa",70]],resp:"Busco ele às 14h, combinado?"},
   {id:"bia",nome:"Reforço com a Bia",cat:"aulas",x:330,y:565,nota:4.9,viz:14,hoje:false,regiao:"Online e presencial",desc:"Aulas de matemática e português para ensino fundamental e médio.",itens:[["Aula avulsa (1h)",50],["Pacote 4 aulas",180]],resp:"Tenho horário terça às 17h!"}
 ].map(v=>({...v,exemplo:true,itens:v.itens.map(([n,p])=>({nome:n,preco:p})),criadaEm:0}));
@@ -1717,7 +1807,7 @@ function pinSVG(v,{rotulo=true,sel=false,apagado=false,cai=false}={}){
   const novo=recente(v);
   const w=Math.max(nome.length*7.4+20,novo?96:0);
   const et=rotulo?`<g class="et" transform="translate(${-w/2} ${novo?-90:-76})"><rect width="${w}" height="${novo?34:24}" rx="5"/><text x="10" y="17">${esc(nome)}</text>${novo?`<text class="novo" x="10" y="29">ACABOU DE ENTRAR</text>`:""}</g>`:"";
-  return `<g class="pin${sel?" sel":""}${apagado?" apagado":""}" data-id="${esc(v.id)}" transform="translate(${v.x} ${v.y})" tabindex="0" role="button" aria-label="${esc(v.nome)}"><g class="${cai?"pin cai":""}">${et}<g transform="scale(1.3)"><path class="gota" d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z"/><path class="miolo" d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z"/></g></g></g>`;
+  return `<g class="pin${planoDe(v)==="premium"?" premium":""}${sel?" sel":""}${apagado?" apagado":""}" data-id="${esc(v.id)}" transform="translate(${v.x} ${v.y})" tabindex="0" role="button" aria-label="${esc(v.nome)}"><g class="${cai?"pin cai":""}">${et}<g transform="scale(1.3)"><path class="gota" d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z"/><path class="miolo" d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z"/></g></g></g>`;
 }
 
 /* ---------- Busca ---------- */
@@ -1770,13 +1860,13 @@ function renderMapas(){
   renderEntrada();renderCasa();
 }
 function renderResultados(){
-  const lista=todas().filter(v=>combina(v,filtro)).sort((a,b)=>(filtro.hoje||filtro.perto||filtro.cats? dist(a)-dist(b) : (recente(b)-recente(a))||dist(a)-dist(b)));
+  const lista=todas().filter(v=>combina(v,filtro)).sort((a,b)=>(prio(b)-prio(a))||(filtro.hoje||filtro.perto||filtro.cats? dist(a)-dist(b) : (recente(b)-recente(a))||dist(a)-dist(b)));
   $("#filtro-ativo").textContent=descreverFiltro(filtro);
   const r=$("#resultados");
   if(!lista.length){r.innerHTML=`<div class="vazio">Nada por aqui ainda com essa busca.<br>Que tal tentar “eletricista” ou “marmita perto”?</div>`;return}
   r.innerHTML=lista.map(v=>`<div class="res${v.id===sel?" sel":""}" data-id="${esc(v.id)}" role="button" tabindex="0">
     <span class="av">${esc(iniciais(v.nome))}</span>
-    <div style="min-width:0"><div class="nome">${esc(v.nome)}</div><div class="linha">${esc(CATS[v.cat].r)} · a partir de ${brl(precoMin(v))}</div>
+    <div style="min-width:0"><div class="nome">${esc(v.nome)}${seloPlano(v)}</div><div class="linha">${esc(CATS[v.cat].r)} · a partir de ${brl(precoMin(v))}</div>
     <div class="meta">${v.nota?`<button type="button" class="nota-lk" data-ver-aval="${esc(v.id)}" aria-label="Ver avaliações: nota ${v.nota.toFixed(1).replace(".",",")}, ${v.viz} vizinhos">★ ${v.nota.toFixed(1).replace(".",",")} · ${v.viz} vizinhos</button>`:`<span>novo no bairro</span>`}<span>${fmtDist(dist(v))}</span>${v.hoje?`<span class="hoje">atende hoje</span>`:""}</div></div>
     <div class="acoes"><button class="btn btn-verde" data-zap="${esc(v.id)}">${icZap}Chamar no WhatsApp</button><button class="btn btn-agenda" data-agendar="${esc(v.id)}" aria-label="Agendar horário">${icAgenda}Agendar</button><button class="btn btn-fantasma" data-ver="${esc(v.id)}">Ver vitrine</button></div>
   </div>`).join("");
@@ -1788,7 +1878,7 @@ function vitrineHTML(v,{selo=""}={}){
   const capa=v.foto?`<div class="capa" style="background-image:url('${v.foto}')">${selo}</div>`:`<div class="capa p${pad}">${selo}</div>`;
   return `<article class="vitrine">${capa}<div class="vit-corpo">
     <div class="vit-av">${esc(iniciais(v.nome))}</div>
-    <h3>${esc(v.nome)}</h3>
+    <h3>${esc(v.nome)}${seloPlano(v)}</h3>
     <div class="vit-cat">${esc(CATS[v.cat].r)} · ${esc(v.regiao)}</div>
     <div class="vit-meta">${v.nota?`<a href="#aval" class="nota-lk" data-ir-aval>★ ${v.nota.toFixed(1).replace(".",",")} · ${v.viz} vizinhos</a>`:`<span>novo no bairro</span>`}<span>${fmtDist(dist(v))} de você</span>${v.hoje?`<span style="color:var(--verde-txt);font-weight:700">atende hoje</span>`:""}</div>
     <p class="vit-desc">${esc(v.desc)}</p>
@@ -1881,12 +1971,12 @@ function agendar(id){
     {k:"Serviço",q:`Oi! Sou o assistente de agendamento de ${v.nome}. Qual serviço você quer?`,op:[...v.itens.map(i=>`${i.nome} · a partir de ${brl(i.preco)}`),"Outro / orçamento"]},
     {k:"Dia",q:"Pra qual dia?",op:diasAgenda(v)},
     {k:"Horário",q:"Qual horário fica melhor?",op:["9h","11h","14h","16h","18h"]},
-    ...perguntasDe(v).map(p=>({k:p,q:p,txt:true})),
+    ...(planoDe(v)==="premium"?perguntasDe(v):[]).map(p=>({k:p,q:p,txt:true})),
     {k:"Nome",q:"Pra fechar: qual é o seu nome?",txt:true}
   ];
   agenda={v,passos,i:0,resp:[]};
   abrirSheet(`<div class="sheet-grid"><div class="wa ag">
-      <div class="wa-cab"><span class="av" style="background:#fff;color:var(--verde)">${esc(iniciais(v.nome))}</span><div><b>${esc(v.nome)}</b><small>Assistente de agendamento · app Vitrine</small></div></div>
+      <div class="wa-cab"><span class="av" style="background:#fff;color:var(--verde)">${esc(iniciais(v.nome))}</span><div><b>${esc(v.nome)}</b><small>${planoDe(v)==="premium"?"Assistente com IA · Premium":"Agendamento · app Vitrine"}</small></div></div>
       <div class="wa-corpo" id="ag-corpo" aria-live="polite"></div>
       <div class="ag-resp" id="ag-resp"></div>
     </div><p class="aviso-sim">As perguntas foram criadas pela IA para este tipo de negócio. ${(()=>{const d=destinoZap(v);return d?(d.estande?"Na feira, o pedido chega de verdade no celular do estande.":"O pedido chega pronto no WhatsApp do comerciante, que confirma."):(v.exemplo?"Vitrine de exemplo: o envio e a resposta são simulados.":"Esta vitrine não tem WhatsApp cadastrado: o envio e a resposta são simulados.")})()}</p></div>`);
@@ -2114,6 +2204,7 @@ function gerarVitrine(frase,nome){
 const etF=$("#etapa-form"),etG=$("#etapa-gerando"),etR=$("#etapa-resultado");
 function mostrarEtapa(el){[etF,etG,etR].forEach(e=>e.hidden=e!==el);window.scrollTo({top:0,behavior:"smooth"})}
 $("#btn-criar").onclick=()=>{
+  if(!podeCriar())return;
   const frase=$("#frase").value.trim();
   if(frase.length<8){$("#criar-erro").textContent="Escreva uma frase sobre o que você faz, ou toque num exemplo.";$("#frase").focus();return}
   $("#criar-erro").textContent="";
@@ -2138,6 +2229,7 @@ function mostrarResultado(){
   renderCapaOps();
   if(!rascunho.perguntas||!rascunho.perguntas.length)rascunho.perguntas=perguntasDe(rascunho).slice();
   $("#perg-ed").innerHTML=[0,1,2].map(i=>`<input type="text" data-p="${i}" maxlength="90" placeholder="Pergunta ${i+1} (opcional)" value="${esc(rascunho.perguntas[i]||"")}">`).join("");
+  travarPerguntas();
   renderItensEd();atualizarPrevia();
 }
 function renderItensEd(){
@@ -2174,7 +2266,7 @@ $("#btn-publicar").onclick=async()=>{
       <button type="button" class="btn btn-agua" data-fechar-sheet>Entendi</button></div>`);
     return;
   }
-  v.doAparelho=true;criadas.push(v);ultimaCaida=v.id;publicarNoServidor(v);
+  v.doAparelho=true;v.plano=planoConta();registrarUso();criadas.push(v);ultimaCaida=v.id;publicarNoServidor(v);
   fotos=[];pick=null;rascunho=null;$("#frase").value="";$("#nome").value="";$("#zap").value="";renderFotos();desenharPick();mostrarEtapa(etF);
   qEl.value="";filtro=interpretar("");sel=v.id;
   location.hash="#mapa";
@@ -2205,6 +2297,7 @@ async function publicarNoServidor(v){
     const r=await fetch("/api/publicar",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},
       body:JSON.stringify({vitrine:dados,foto:typeof foto==="string"&&foto.startsWith("data:")?foto:null})});
     if(r.status===404||r.status===503){servidorVitrines=false;return}
+    if(r.status===403){toast("Você chegou no limite de vitrines do seu plano neste mês: ela ficou só neste celular.");return}
     if(!r.ok){toast("A vitrine ficou só neste celular por enquanto: o servidor não respondeu.");return}
     const j=await r.json();
     if(j.em_analise){const i=criadas.findIndex(c=>c.id===v.id);if(i>=0){criadas.splice(i,1);renderTudo();renderFeed();toast("A vitrine foi para análise antes de entrar no mapa.")}return j}
@@ -2224,7 +2317,7 @@ function vitrineRemota(x){
     x:num(d.x,0,W,500),y:num(d.y,0,H,320),zap:String(d.zap||"").replace(/\D/g,"").slice(0,15),hoje:d.hoje===true,
     storyTit:d.storyTit?txt(d.storyTit,40):null,storySub:d.storySub?txt(d.storySub,60):null,
     perguntas:(Array.isArray(d.perguntas)?d.perguntas:[]).map(p=>txt(p,90)).filter(Boolean).slice(0,3),
-    foto,nota:typeof x.nota==="number"?x.nota:null,viz:Number(x.viz)||0,exemplo:false,remota:true,criadaEm:Date.parse(x.criada_em)||Date.now()};
+    plano:PLANOS[d.plano]?d.plano:"gratis",foto,nota:typeof x.nota==="number"?x.nota:null,viz:Number(x.viz)||0,exemplo:false,remota:true,criadaEm:Date.parse(x.criada_em)||Date.now()};
 }
 let sincronizando=false;
 async function carregarRemotas(){
@@ -2285,7 +2378,7 @@ function aplicarClasses(){
   const on=estaLogado(),c=document.documentElement.classList;
   c.toggle("logado",on);c.toggle("deslogado",!on);c.toggle("visitante",!on&&visitante());
 }
-function aplicarEstado(){aplicarClasses();renderConta();renderCasa();rota(true)}
+function aplicarEstado(){aplicarClasses();renderConta();renderCasa();aplicarPlanoUI();rota(true)}
 function authHeader(){return sessao&&sessao.access_token?{Authorization:"Bearer "+sessao.access_token}:{}}
 function carregarScript(src){return new Promise((ok,erro)=>{const t=document.createElement("script");t.src=src;t.async=true;t.onload=ok;t.onerror=erro;document.head.appendChild(t)})}
 async function iniciarLogin(){
@@ -2363,12 +2456,36 @@ const cardMini=v=>{
 function renderCasa(){
   const el=$("#casa");if(!el)return;
   $("#casa-nome").textContent=nomeConta()||"vizinho";
-  $("#casa-plano").textContent=PLANOS[planoConta()].nome;
+  const pc=planoConta();
+  $("#casa-plano").textContent=PLANOS[pc].nome;
+  const ps=$("#casa-painel-sub");if(ps)ps.innerHTML=temPlano("pro")?"Visitas e contatos":`${IC_CADEADO}Libere no Pro`;$("#casa-plano").className="casa-plano pl-"+pc;
+  const fx=$("#casa-faixa");if(fx){const x=PLANO_EXTRA[pc];fx.className="casa-faixa pr-"+pc;fx.innerHTML=`<span class="pr-ic">${x.ic}</span><span><b>${esc(PLANOS[pc].nome)}</b><small>${esc(x.ganha.join(" · "))}</small></span>${pc==="premium"?"":`<button type="button" class="casa-faixa-bt" data-minhas>${pc==="gratis"?"Conhecer o Pro":"Ir pro Premium"}</button>`}`}
   const lista=todas();
   $("#casa-cont").textContent=lista.length+(lista.length===1?" vitrine perto":" vitrines perto");
   const novas=[...lista].sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0)||dist(a)-dist(b)).slice(0,10);
   $("#casa-novas").innerHTML=novas.map(cardMini).join("");
 }
+
+/* diferencial de cada plano: aparece ao escolher */
+const PLANO_EXTRA={
+  gratis:{tag:"Seu negócio no mapa, sem pagar nada.",ic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`,
+    ganha:["Seu pino no mapa do bairro","3 vitrines e 5 posts por mês","Avaliações e contato pelo WhatsApp"],
+    prev:()=>`<div class="pr-prev pr-pino"><span class="pr-pino-g"></span><span class="pr-pino-r">Sua loja aqui</span></div>`},
+  pro:{tag:"Pra quem quer postar toda semana.",ic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>`,
+    ganha:["5 vitrines por mês (+2)","10 posts e stories por mês (o dobro)","Painel com visitas e contatos"],
+    prev:()=>`<div class="pr-prev pr-barras" aria-hidden="true">${[38,52,44,70,62,88].map((h,i)=>`<i style="height:${h}%;animation-delay:${i*.07}s"></i>`).join("")}<span>suas visitas</span></div>`},
+  premium:{tag:"Sem limites, e um assistente que agenda por você.",ic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>`,
+    ganha:["Vitrines, posts e stories ilimitados","Sua vitrine aparece primeiro no mapa","Chatbot que agenda clientes por você"],
+    prev:()=>`<div class="pr-prev pr-chat" aria-hidden="true"><span class="b1">Qual serviço você quer?</span><span class="b2">Unha em gel, sábado</span><span class="b1">Fechado: sáb, 10h ✓</span></div>`}
+};
+function resumoPlano(id){
+  const p=PLANOS[id],x=PLANO_EXTRA[id];
+  return `<div class="pr pr-${id}">
+    <div class="pr-cab"><span class="pr-ic">${x.ic}</span><span><b>${esc(p.nome)}</b><small>${esc(x.tag)}</small></span><span class="pr-preco">${id==="gratis"?"Grátis":esc(p.preco)+"<em>"+esc(p.per)+"</em>"}</span></div>
+    <div class="pr-corpo"><ul>${x.ganha.map(g=>`<li>${esc(g)}</li>`).join("")}</ul>${x.prev()}</div>
+  </div>`;
+}
+const textoCriar=id=>id==="gratis"?"Criar conta grátis":"Criar conta "+PLANOS[id].curto;
 
 /* criar conta / entrar */
 function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
@@ -2387,6 +2504,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
       <fieldset class="auth-planos so-cad"><legend class="rotulo">Plano</legend>
         ${Object.entries(PLANOS).map(([id,p])=>`<label class="auth-plano"><input type="radio" name="plano" value="${id}"${id===planoSel?" checked":""}><span><b>${esc(p.curto)}</b><small>${id==="gratis"?"grátis":esc(p.preco)+esc(p.per)}</small></span></label>`).join("")}
       </fieldset>
+      <div class="so-cad plano-resumo" id="plano-resumo" aria-live="polite">${resumoPlano(planoSel)}</div>
       <p class="dica so-cad auth-nota">Protótipo: nenhum plano é cobrado. Dá para trocar depois em Minhas vitrines.</p>
       <p class="auth-erro" id="auth-erro" role="alert"></p>
       <button type="submit" class="btn btn-agua auth-enviar" id="auth-enviar">Criar conta</button>
@@ -2400,12 +2518,17 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
   const aba=m=>{
     f.dataset.aba=m;
     document.querySelectorAll("#auth [data-aba]").forEach(b=>b.setAttribute("aria-selected",b.dataset.aba===m));
-    $("#auth-enviar").textContent=m==="cadastro"?"Criar conta":"Entrar";
+    $("#auth-enviar").textContent=m==="cadastro"?textoCriar((f.querySelector("[name=plano]:checked")||{}).value||"gratis"):"Entrar";
     senha.autocomplete=m==="cadastro"?"new-password":"current-password";
     $("#auth-erro").textContent="";
   };
   document.querySelectorAll("#auth [data-aba]").forEach(b=>b.addEventListener("click",()=>{aba(b.dataset.aba);(b.dataset.aba==="cadastro"?$("#au-nome"):$("#au-email")).focus()}));
   aba(modo==="entrar"?"entrar":"cadastro");
+  f.querySelectorAll("[name=plano]").forEach(r=>r.addEventListener("change",()=>{
+    $("#plano-resumo").innerHTML=resumoPlano(r.value);$("#auth").dataset.plano=r.value;
+    if(f.dataset.aba==="cadastro")$("#auth-enviar").textContent=textoCriar(r.value);
+  }));
+  $("#auth").dataset.plano=planoSel;
   $("#au-olho").onclick=()=>{const ver=senha.type==="password";senha.type=ver?"text":"password";$("#au-olho").textContent=ver?"Ocultar":"Mostrar";$("#au-olho").setAttribute("aria-pressed",ver)};
   const extras=()=>{const d=$("#auth-demo");if(!d)return;d.hidden=modoConta!=="demo";$("#auth-google").hidden=$("#auth-ou").hidden=!(comGoogle&&modoConta==="real")};
   extras();contaPronta.then(extras);
@@ -2484,16 +2607,106 @@ async function sair(){
   aplicarEstado();window.scrollTo(0,0);toast("Você saiu da sua conta.");
 }
 async function trocarPlano(id){
-  if(!PLANOS[id]||!logado())return;
+  if(!PLANOS[id]||!logado())return false;
+  const antes=planoConta();if(antes===id)return true;
   if(modoConta==="real"&&sb&&!sessao.demo){
     const {data,error}=await sb.auth.updateUser({data:{plano:id}});
-    if(error){toast("Não deu para trocar o plano agora.");return}
+    if(error){toast("Não deu para trocar o plano agora.");return false}
     if(data&&data.user)sessao.user=data.user;
+    try{await fetch("/api/plano",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:"{}"})}catch(e){}
   }else{
     sessao.user.user_metadata.plano=id;
     try{const d=JSON.parse(localStorage.getItem(CHAVE_DEMO)||"{}");d.plano=id;localStorage.setItem(CHAVE_DEMO,JSON.stringify(d))}catch(e){}
   }
-  renderCasa();toast(`Pronto: agora você está no ${PLANOS[id].nome}.`);
+  criadas.forEach(v=>{if(v.doAparelho||v.minha)v.plano=id});
+  renderCasa();aplicarPlanoUI();renderTudo();
+  const sobe=ORDEM_PLANO[id]>ORDEM_PLANO[antes];
+  if(sobe)celebrar(id);
+  toast(sobe?`Pronto! Você agora é ${PLANOS[id].curto}: ${id==="premium"?"sua vitrine ganhou destaque e o assistente de agendamento.":"painel e mais vitrines liberados."}`:`Pronto: agora você está no ${PLANOS[id].nome}.`);
+  return true;
+}
+
+/* ---------- Recursos por plano ----------
+   Básico: 3 vitrines por mês. Pro: 5 por mês e painel. Premium: ilimitado, destaque no mapa
+   e agendamento com perguntas personalizadas pela IA. Trocar de plano libera na hora (sem cobrança no protótipo). */
+const LIMITE_VITRINES={gratis:3,pro:5,premium:Infinity};
+const ORDEM_PLANO={gratis:0,pro:1,premium:2};
+const planoDe=v=>PLANOS[v&&v.plano]?v.plano:"gratis";
+const prio=v=>planoDe(v)==="premium"?1:0;
+const temPlano=min=>ORDEM_PLANO[planoConta()]>=ORDEM_PLANO[min];
+const seloPlano=v=>planoDe(v)==="premium"?` <span class="selo-destaque" title="Plano Premium: aparece primeiro no mapa">★ Destaque</span>`:"";
+const IC_CADEADO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+let usoRemoto=null;
+function chaveUso(){const u=sessao&&sessao.user;return "vitrine-uso-"+((u&&(u.id!=="demo"?u.id:u.email))||"anon")}
+function inicioMes(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),1).getTime()}
+function usoLocal(){try{return JSON.parse(localStorage.getItem(chaveUso())||"[]").filter(t=>t>=inicioMes()).length}catch(e){return 0}}
+function registrarUso(){
+  try{const k=chaveUso(),l=JSON.parse(localStorage.getItem(k)||"[]").filter(t=>t>=inicioMes());l.push(Date.now());localStorage.setItem(k,JSON.stringify(l))}catch(e){}
+  if(usoRemoto!==null)usoRemoto++;renderCota();
+}
+function usadasMes(){return Math.max(usoLocal(),usoRemoto||0)}
+async function atualizarUsoRemoto(){
+  if(modoConta!=="real"||!sessao||!sessao.access_token)return;
+  try{const r=await fetch("/api/minhas",{headers:authHeader(),cache:"no-store"});if(!r.ok)return;const j=await r.json();usoRemoto=(j.vitrines||[]).filter(x=>Date.parse(x.criada_em)>=inicioMes()).length;renderCota()}catch(e){}
+}
+function renderCota(){
+  const el=$("#cota");if(!el)return;
+  if(!logado()){el.hidden=true;return}
+  const pl=planoConta(),lim=LIMITE_VITRINES[pl],usadas=usadasMes();
+  el.hidden=false;el.className="cota cota-"+pl;
+  if(lim===Infinity){el.innerHTML=`<span class="cota-tx"><b>${esc(PLANOS[pl].nome)}</b> · vitrines ilimitadas</span>`;return}
+  const cheio=usadas>=lim,prox=pl==="gratis"?"pro":"premium";
+  el.innerHTML=`<span class="cota-tx"><b>${esc(PLANOS[pl].nome)}</b> · ${Math.min(usadas,lim)} de ${lim} vitrines este mês</span>
+    <span class="cota-barra" aria-hidden="true"><i style="width:${Math.min(100,usadas/lim*100)}%"></i></span>
+    ${cheio?`<span class="cota-aviso">Você já usou todas as vitrines do mês.</span>`:""}
+    <button type="button" class="link-btn" data-upgrade="${prox}">${cheio?"Liberar mais com o "+PLANOS[prox].curto:"Mais vitrines no "+PLANOS[prox].curto} →</button>`;
+}
+function podeCriar(){
+  const pl=planoConta(),lim=LIMITE_VITRINES[pl];
+  if(usadasMes()<lim)return true;
+  abrirUpgrade(pl==="gratis"?"pro":"premium",`Você já criou ${lim} vitrines este mês no ${PLANOS[pl].nome}.`);
+  return false;
+}
+function abrirUpgrade(alvo,motivo,depois){
+  if(!PLANOS[alvo])return;
+  if(!logado())return abrirAuth("cadastro",{plano:alvo});
+  const p=PLANOS[alvo];
+  abrirSheet(`<div class="auth upg"><span class="upg-ic">${IC_CADEADO}</span><h2 class="auth-tit">Libere com o ${esc(p.nome)}</h2>${motivo?`<p class="auth-motivo">${esc(motivo)}</p>`:""}
+    <div class="plano-resumo" style="margin-top:16px">${resumoPlano(alvo)}</div>
+    <button type="button" class="btn btn-agua auth-enviar" id="upg-ok" style="margin-top:16px">Mudar para o ${esc(p.curto)}</button>
+    <button type="button" class="btn btn-fantasma auth-enviar" data-fechar-sheet style="margin-top:8px">Agora não</button>
+    <p class="dica" style="text-align:center;margin-top:10px">Protótipo: a troca é na hora e não cobra nada.</p></div>`);
+  $("#upg-ok").onclick=async()=>{
+    const b=$("#upg-ok");b.disabled=true;b.textContent="Liberando…";
+    const ok=await trocarPlano(alvo);
+    if(!ok){b.disabled=false;b.textContent=`Mudar para o ${p.curto}`;return}
+    fecharSheet();if(typeof depois==="function")depois();
+  };
+}
+function celebrar(id){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("div");c.className="confete";c.setAttribute("aria-hidden","true");
+  const cores=id==="premium"?["#F5C979","#D9A93F","#3FCDCA","#fff"]:["#08BDB8","#3FCDCA","#9DE8EE","#0C3B3F"];
+  c.innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${50+(Math.random()*60-30)}%;background:${cores[i%cores.length]};--dx:${Math.round(Math.random()*240-120)}px;--dy:${Math.round(-160-Math.random()*220)}px;--r:${Math.round(Math.random()*720-360)}deg;animation-delay:${(Math.random()*.15).toFixed(2)}s"></i>`).join("");
+  document.body.appendChild(c);setTimeout(()=>c.remove(),1800);
+}
+function aplicarPlanoUI(){renderCota();travarPainel();travarPerguntas()}
+function travarPainel(){
+  const vw=$("#v-painel");if(!vw)return;
+  const trav=logado()&&!temPlano("pro");vw.classList.toggle("travado",trav);
+  const c=$("#painel-trava");
+  if(trav&&!c)vw.insertAdjacentHTML("afterbegin",`<div class="trava" id="painel-trava"><div class="trava-card">
+    <span class="upg-ic">${IC_CADEADO}</span><h2>O painel é do Plano Pro</h2>
+    <p>Veja quantas pessoas visitaram sua vitrine, quantas chamaram no WhatsApp e o que buscaram até te achar.</p>
+    <div class="trava-acoes"><button type="button" class="btn btn-agua" data-upgrade="pro">Mudar para o Pro</button><a href="#inicio" class="btn btn-fantasma">Voltar</a></div></div></div>`);
+  else if(!trav&&c)c.remove();
+}
+function travarPerguntas(){
+  const ed=$("#perg-ed");if(!ed)return;const campo=ed.closest(".campo");if(!campo)return;
+  const trav=logado()&&!temPlano("premium");campo.classList.toggle("travado",trav);
+  const t=campo.querySelector(".trava-mini");
+  if(trav&&!t)campo.insertAdjacentHTML("beforeend",`<div class="trava-mini">${IC_CADEADO}<span><b>Perguntas personalizadas são do Premium.</b> No seu plano, o agendamento pergunta serviço, dia e horário.</span><button type="button" class="link-btn" data-upgrade="premium">Conhecer o Premium →</button></div>`);
+  else if(!trav&&t)t.remove();
 }
 async function abrirMinhas(){
   if(!logado())return abrirAuth("entrar");
@@ -2504,13 +2717,14 @@ async function abrirMinhas(){
     <fieldset class="auth-planos conta-planos"><legend class="rotulo">Seu plano</legend>
       ${Object.entries(PLANOS).map(([id,p])=>`<label class="auth-plano"><input type="radio" name="conta-plano" value="${id}"${id===pl?" checked":""}><span><b>${esc(p.curto)}</b><small>${id==="gratis"?"grátis":esc(p.preco)+esc(p.per)}</small></span></label>`).join("")}
     </fieldset>
+    <div class="plano-resumo" id="conta-resumo" aria-live="polite">${resumoPlano(pl)}</div>
     <p class="dica" style="margin-top:6px">No protótipo, trocar de plano não cobra nada.</p>
     <h3 style="margin-top:18px">Minhas vitrines</h3>
     <div class="minhas" id="minhas"><p class="dica">Carregando…</p></div>
     <button type="button" class="btn btn-fantasma" id="btn-sair" style="margin-top:18px">Sair da conta</button>
   </div></div>`);
   $("#btn-sair").onclick=sair;
-  document.querySelectorAll('[name="conta-plano"]').forEach(r=>r.addEventListener("change",()=>trocarPlano(r.value)));
+  document.querySelectorAll('[name="conta-plano"]').forEach(r=>r.addEventListener("change",()=>{$("#conta-resumo").innerHTML=resumoPlano(r.value);trocarPlano(r.value)}));
   const linha=(id,nomeV,cat,quando,oculta)=>`<div class="minha"><span><b>${esc(nomeV||"Sem nome")}</b><small>${esc((CATS[cat]||CATS.outros).r)} · ${quando}${oculta?" · fora do mapa":""}</small></span>${oculta?"":`<span class="minha-acoes"><button type="button" class="btn btn-fantasma" data-ver-minha="${esc(id)}">Ver</button>${sessao.demo?"":`<button type="button" class="btn btn-fantasma" data-tirar-minha="${esc(id)}">Tirar do mapa</button>`}</span>`}</div>`;
   const vazio=`<p class="dica">Você ainda não publicou nenhuma vitrine com esta conta. <a href="#criar" class="link-btn" data-fechar-sheet>Criar minha vitrine</a></p>`;
   if(sessao.demo||!sessao.access_token){
@@ -2530,6 +2744,8 @@ document.addEventListener("click",async e=>{
   const au=e.target.closest("[data-auth]");
   if(au){e.preventDefault();const idv=au.dataset.depoisVer;abrirAuth(au.dataset.auth,{plano:au.dataset.planoEscolha||null,motivo:au.dataset.motivo||"",depois:idv?()=>{verVitrine(idv);setTimeout(()=>document.getElementById("aval")?.scrollIntoView({behavior:"smooth",block:"start"}),250)}:null});return}
   if(e.target.closest("#btn-entrar")){e.preventDefault();abrirAuth("entrar");return}
+  const up=e.target.closest("[data-upgrade]");
+  if(up){e.preventDefault();abrirUpgrade(up.dataset.upgrade,"");return}
   if(e.target.closest("[data-google]")){e.preventDefault();entrarGoogle();return}
   if(e.target.closest("[data-visitante]")){e.preventDefault();try{sessionStorage.setItem(CHAVE_VISIT,"1")}catch(err){}aplicarClasses();location.hash="#mapa";return}
   const am=e.target.closest("[data-abrir-mapa]");
@@ -2876,6 +3092,8 @@ function rota(reaplicar){
   VIEWS.forEach(n=>{document.getElementById("v-"+n).hidden=n!==v});
   document.querySelectorAll("[data-v]").forEach(a=>a.classList.toggle("ativo",a.dataset.v===v));
   if(!mudou&&reaplicar===true)return;
+  if(v==="painel")travarPainel();
+  if(v==="criar"){renderCota();atualizarUsoRemoto()}
   if(v==="criar"&&etF.hidden===false)pinsPicker();
   if(v==="mapa"&&sel){setTimeout(()=>selecionar(sel,false),50)}
   window.scrollTo(0,0);
@@ -3090,7 +3308,7 @@ chamarZap=function(id){
 };
 
 function initV3(){
-  $("#btn-criar").onclick=novaCriacao;
+  $("#btn-criar").onclick=()=>{if(podeCriar())novaCriacao()};
 
   /* áudio simulado */
   const mic=$("#btn-mic"),st=$("#audio-status");let gravando=false,tms=[];
