@@ -1,6 +1,6 @@
 // Vitrine · grava uma vitrine nova no Supabase, para todo mundo ver no mapa e no telão.
 const crypto = require("crypto");
-const { configurado, banco, enviarFoto, excedeu, ipDe, corpo, limparVitrine, diagnosticar, usuarioDoToken, protocolo, hashIp } = require("./_supabase");
+const { LIMITE_VITRINES, inicioMesISO, configurado, banco, enviarFoto, excedeu, ipDe, corpo, limparVitrine, diagnosticar, usuarioDoToken, protocolo, hashIp } = require("./_supabase");
 const { checarRisco } = require("./_golpes");
 
 const MAX_FOTO = 1_500_000; // tamanho máximo da foto em base64 (~1,1 MB)
@@ -18,7 +18,15 @@ module.exports = async function handler(req, res) {
   const idPedido = String((b.vitrine || {}).id || "");
   const id = /^v[a-z0-9]{4,20}$/.test(idPedido) ? idPedido : "v" + crypto.randomBytes(6).toString("hex");
   const token = crypto.randomBytes(16).toString("hex");
-  const dono = await usuarioDoToken(req); // quem entrou com o Google (ou null)
+  const dono = await usuarioDoToken(req); // quem entrou na conta (ou null)
+  // Plano da conta: vai junto com a vitrine (destaque no mapa e agendamento do Premium) e limita vitrines por mês.
+  dados.plano = dono ? dono.plano : "gratis";
+  if (dono && LIMITE_VITRINES[dono.plano] !== Infinity) {
+    try {
+      const doMes = await banco(`vitrines?select=id&dono_id=eq.${dono.id}&criada_em=gte.${encodeURIComponent(inicioMesISO())}`) || [];
+      if (doMes.length >= LIMITE_VITRINES[dono.plano]) return res.status(403).json({ erro: "limite", plano: dono.plano, limite: LIMITE_VITRINES[dono.plano] });
+    } catch (e) { console.error("contagem do plano", e.message); }
+  }
   // Checagem de risco: regras da base de golpes sobre o texto da vitrine e o que a IA leu na foto.
   const textoLido = String((b.vitrine || {}).textoLido || "").slice(0, 600);
   const risco = checarRisco(dados, textoLido); // o que vai ser publicado + o que aparece na foto

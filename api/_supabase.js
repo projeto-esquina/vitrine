@@ -49,7 +49,9 @@ async function usuarioDoToken(req) {
     const r = await fetch(`${URL_BASE}/auth/v1/user`, { headers: { apikey: CHAVE, Authorization: "Bearer " + m[1] } });
     if (!r.ok) return null;
     const u = await r.json();
-    return u && typeof u.id === "string" ? { id: u.id, email: u.email || "" } : null;
+    if (!u || typeof u.id !== "string") return null;
+    const pl = u.user_metadata && u.user_metadata.plano;
+    return { id: u.id, email: u.email || "", plano: ["gratis", "pro", "premium"].includes(pl) ? pl : "gratis" };
   } catch (e) { return null; }
 }
 
@@ -133,4 +135,9 @@ function diagnosticar(e) {
   return "Supabase respondeu " + (st || "com erro") + ": veja os Logs da Vercel";
 }
 
-module.exports = { protocolo, hashIp, senhaConfere, usuarioDoToken, diagnosticar, configurado, banco, enviarFoto, excedeu, ipDe, corpo, limparVitrine };
+// Vitrines por mês em cada plano (o mesmo número aparece no site).
+const LIMITE_VITRINES = { gratis: 3, pro: 5, premium: Infinity };
+// Começo do mês no horário de Brasília (UTC-3), em ISO.
+function inicioMesISO() { const d = new Date(Date.now() - 3 * 3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1, 3)).toISOString(); }
+
+module.exports = { LIMITE_VITRINES, inicioMesISO, protocolo, hashIp, senhaConfere, usuarioDoToken, diagnosticar, configurado, banco, enviarFoto, excedeu, ipDe, corpo, limparVitrine };
