@@ -10,8 +10,8 @@ vitrine-site/
     ├── publicar.js        ← grava a vitrine nova no Supabase
     ├── vitrines.js        ← devolve as vitrines publicadas para o mapa e o telão
     ├── apagar.js          ← tira uma vitrine do mapa (moderação com senha, ou o próprio dono logado)
-    ├── config.js          ← entrega ao navegador os dados públicos (login com Google e número do estande)
-    ├── minhas.js          ← "Minhas vitrines" de quem entrou com o Google
+    ├── config.js          ← entrega ao navegador os dados públicos (contas, número do estande)
+    ├── minhas.js          ← "Minhas vitrines" de quem entrou na conta
     ├── denunciar.js       ← recebe denúncias de vitrines e mensagens da Ouvidoria (com protocolo)
     ├── ouvidoria.js       ← painel do grupo: listar, resolver, arquivar e devolver vitrine ao mapa
     ├── avaliacoes.js      ← avaliações dos vizinhos (ler e enviar; 1 por pessoa por vitrine)
@@ -30,7 +30,7 @@ Com elas, toda vitrine publicada aparece no mapa e no telão de todo mundo em at
 | `SUPABASE_URL` | `https://xxxx.supabase.co` | Endereço do banco |
 | `SUPABASE_SECRET_KEY` | chave secreta `sb_secret_…` (ou a antiga `service_role`) | Acesso do servidor ao banco |
 | `MODERACAO_SENHA` | uma senha do grupo, com 6 caracteres ou mais | Tirar vitrines do mapa pelo telão |
-| `SUPABASE_PUBLISHABLE_KEY` | chave pública `sb_publishable_…` (ou a antiga `anon`) | Login com Google (opcional). Essa chave é feita para ficar no navegador |
+| `SUPABASE_PUBLISHABLE_KEY` | chave pública `sb_publishable_…` (ou a antiga `anon`) | Contas com e-mail e senha. Essa chave é feita para ficar no navegador. Sem ela, o site fica em modo demonstração |
 | `WHATSAPP_ESTANDE` | número do celular do estande, com DDD (ex.: `11987654321`) | **Feira:** pedidos das vitrines de exemplo e das vitrines sem WhatsApp próprio chegam de verdade nesse celular, marcados como "[Demonstração na feira · vitrine …]" |
 
 Depois de criar ou mudar variáveis: **Deployments → ⋯ no último → Redeploy**.
@@ -94,41 +94,49 @@ Não precisa de configuração nova.
 - **Moderação:** no **Telão → Moderar vitrines**, digite a senha e clique em **Carregar** (Denúncias e ouvidoria). Dá para marcar como **Resolvida**, **Arquivar**, **Reabrir** e **Devolver ao mapa** (devolve a vitrine e arquiva as denúncias dela).
 - Sem o banco, o site mostra o protocolo como demonstração e a mensagem fica só no navegador.
 
-## Login com Google (opcional)
+## Contas (e-mail e senha)
 
-Criar vitrine continua sem login. Com o login ligado, aparece o botão **Entrar** no topo; quem entra antes de publicar encontra as próprias vitrines em **Minhas vitrines** e pode tirá-las do mapa.
+Sem conta, a pessoa vê só a tela de entrada: **Criar conta grátis**, **Já tenho conta**, os planos e **Só quero dar uma olhada no mapa** (modo visitante). O visitante vê o mapa e as vitrines e pode chamar no WhatsApp ou denunciar. **Criar vitrine, agendar, avaliar e o painel pedem conta.** Quem entra vê a "casa" do app: criar vitrine, mapa, minhas vitrines, painel e telão.
 
-**1. Supabase · pegar o endereço de retorno**
-Em **Authentication → Sign In / Providers → Google**, copie a **Callback URL** (formato `https://xxxx.supabase.co/auth/v1/callback`). Deixe essa aba aberta.
+**1. Supabase · e-mail e senha** (uns 2 minutos)
+1. **Authentication → Sign In / Providers → Email**: confirme que está ligado (normalmente já vem).
+2. No mesmo lugar, **desligue "Confirm email"**. O e-mail grátis do Supabase manda poucas mensagens por hora; com a confirmação ligada, o visitante da feira fica esperando um e-mail que pode não chegar.
+3. Confira que **Allow new users to sign up** está ligado.
+4. Em **Authentication → URL Configuration**: **Site URL** `https://vitrine-ufabc-ieng.vercel.app` e, em **Redirect URLs**, `https://vitrine-ufabc-ieng.vercel.app/**`.
+5. No **SQL Editor**, rode o bloco **4** do `supabase.sql` (coluna `dono_id`), se ainda não rodou.
 
-**2. Google · criar o "cliente" de login** (console.cloud.google.com, com a conta Google do grupo)
-1. Crie um projeto (`vitrine`) e abra **Google Auth Platform** (ou "APIs e serviços → Tela de consentimento OAuth") → **Get started**.
-2. **Branding:** nome do app `Vitrine`, e-mail de suporte e e-mail de contato.
-3. **Audience:** **External**. Depois de testar, clique em **Publish app** para qualquer conta Google conseguir entrar (em "Testing", só os e-mails da lista de testadores entram).
-4. **Clients → Create client → Web application**:
-   - **Authorized JavaScript origins:** `https://vitrine-ufabc-ieng.vercel.app`
-   - **Authorized redirect URIs:** a Callback URL do Supabase (passo 1), idêntica, sem barra no fim.
-5. **Create** e copie o **Client ID** e o **Client secret**.
+**2. Vercel**
+`SUPABASE_PUBLISHABLE_KEY` com a **Publishable key** (Supabase → Project Settings → API Keys) e Redeploy. Se já existe, não precisa mexer.
 
-**3. Supabase · ligar o Google**
-1. Volte em **Authentication → Sign In / Providers → Google**, ative, cole o Client ID e o Client secret e salve.
-2. Em **Authentication → URL Configuration**:
-   - **Site URL:** `https://vitrine-ufabc-ieng.vercel.app`
-   - **Redirect URLs → Add URL:** `https://vitrine-ufabc-ieng.vercel.app/**`
-3. No **SQL Editor**, rode o bloco **4** do `supabase.sql` (coluna `dono_id`).
+**3. Testar**
+`/api/config` deve mostrar o endereço do Supabase. No site: **Criar conta grátis → nome, e-mail, senha e plano → entra direto na casa do app**, com as iniciais no topo. A conta aparece em Supabase → **Authentication → Users**. Publique uma vitrine e confira em **Minhas vitrines**.
 
-**4. Vercel**
-Crie `SUPABASE_PUBLISHABLE_KEY` com a **Publishable key** (Supabase → Project Settings → API Keys) e faça Redeploy.
+**Modo demonstração.** Aberto como arquivo no computador, na prévia, ou sem `SUPABASE_PUBLISHABLE_KEY`, o site entra em modo demonstração: qualquer e-mail e senha entram, a senha não é guardada e a conta fica só naquele aparelho (aviso na tela).
 
-**5. Testar**
-`/api/config` deve mostrar o endereço do Supabase. No site, **Entrar → conta Google → volta ao site com as iniciais no topo**. Publique uma vitrine e confira em **Minhas vitrines**.
+**Plano.** Fica guardado na conta (`user_metadata.plano`) e dá para trocar em **Minhas vitrines**. No protótipo nada é cobrado; num produto de verdade o plano viria do pagamento, conferido no servidor.
 
-| Erro | Causa |
+**Na feira:** saia da conta nos celulares do estande entre uma demonstração e outra (**iniciais no topo → Sair da conta**). "Esqueci a senha" não está ligado: a tela pede para falar com a equipe.
+
+| Mensagem na tela | Causa |
 |---|---|
-| `Error 400: redirect_uri_mismatch` (tela do Google) | A redirect URI no Google não é idêntica à Callback URL do Supabase |
-| Volta ao site sem estar logado | Falta `https://vitrine-ufabc-ieng.vercel.app/**` em Redirect URLs, ou a Site URL está errada |
-| "Acesso bloqueado: app em teste" | O app ainda está em Testing no Google: publique em Audience ou adicione o e-mail como testador |
-| Botão Entrar não aparece | Falta `SUPABASE_PUBLISHABLE_KEY` ou o Redeploy |
+| "E-mail ou senha errados." | Senha errada ou conta inexistente |
+| "Falta confirmar o e-mail" / "Falta só confirmar" | "Confirm email" ainda está ligado no Supabase |
+| "O Supabase chegou no limite de e-mails de confirmação" | Idem: desligue "Confirm email" |
+| "Cadastro desligado no Supabase" | "Allow new users to sign up" está desligado |
+| "Login por e-mail desligado no Supabase" | O provedor Email está desligado |
+| Aviso de "Modo demonstração" no site publicado | Falta `SUPABASE_PUBLISHABLE_KEY` ou o Redeploy |
+
+### Google (opcional, depois)
+
+O botão **Continuar com o Google** só aparece com a variável `LOGIN_GOOGLE=1` na Vercel. Antes, configure o Google:
+1. Supabase → **Authentication → Sign In / Providers → Google**: copie a **Callback URL**.
+2. console.cloud.google.com → **Google Auth Platform**: Branding (nome `Vitrine`), Audience **External** e depois **Publish app**; **Clients → Create client → Web application** com a origem `https://vitrine-ufabc-ieng.vercel.app` e a Callback URL do Supabase como redirect URI.
+3. Cole o Client ID e o Client secret no Supabase (provedor Google), salve, crie `LOGIN_GOOGLE=1` e faça Redeploy.
+
+| Erro do Google | Causa |
+|---|---|
+| `Error 400: redirect_uri_mismatch` | A redirect URI no Google não é idêntica à Callback URL do Supabase |
+| "Acesso bloqueado: app em teste" | O app está em Testing: publique em Audience |
 
 ## Trocar o modelo da IA
 

@@ -43,10 +43,11 @@ Projeto da disciplina **ESMA002-23 · Inovações para Engenharia** da **UFABC**
 | Mapa | Ilustrado, não geográfico |
 | Vitrines criadas | Com o Supabase ligado, aparecem para todo mundo no mapa e no telão. Sem ele, ficam só no navegador de quem criou |
 | Áudio, painel Pro e depoimentos | Simulados ou de exemplo, sinalizados na tela |
-| Login | Com Google, opcional (configuração no LEIA-ME) |
+| Conta | E-mail e senha (Supabase); sem servidor, modo demonstração. Google opcional |
 | Pagamento | Ainda não existe |
 
 ## Versões
+- **v3.11 (01/12/2026):** contas com e-mail e senha; nova tela de entrada com cara de app (criar conta, entrar, planos e modo visitante); criar vitrine, agendar, avaliar e painel pedem conta; casa do app para quem entrou; a página antiga virou "Sobre o projeto" (#sobre).
 - **v3.10 (27/11/2026):** foto de papel/cardápio não vira mais capa: a IA (ou o celular) identifica o tipo de cada foto e o comerciante escolhe a capa na revisão.
 - **v3.9 (27/11/2026):** checagem contra golpes ao publicar (base de 15 padrões + IA), vitrine suspeita vai para análise com protocolo, dicas de segurança no contato.
 - **v3.8 (27/11/2026):** área "Avaliações dos vizinhos" em cada vitrine (média, distribuição, lista e formulário), gravada no banco, com selo de contato pelo app.

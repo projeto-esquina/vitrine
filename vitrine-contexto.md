@@ -218,7 +218,7 @@ Um site que funciona no PC e no navegador do celular, sem app.
 | Mapa | Ilustrado, não geográfico |
 | Vitrines criadas | Com o Supabase ligado, vão para o banco e aparecem no mapa e no telão de todo mundo em até 10 s. Sem ele, ficam só no navegador de quem criou |
 | Áudio, painel Pro, depoimentos | Simulados ou de exemplo, sinalizados na tela |
-| Login | **Login com Google opcional** (Supabase Auth): botão Entrar no topo; quem entra antes de publicar vira dono da vitrine e a vê em "Minhas vitrines" (e pode tirá-la do mapa). Criar vitrine continua sem login, para o ciclo de 1 minuto da feira |
+| Conta | **E-mail e senha** (Supabase Auth), com plano escolhido no cadastro (sem cobrança no protótipo). Sem conta: tela de entrada com criar conta, entrar, planos e modo visitante (vê o mapa, chama no WhatsApp, denuncia). Criar vitrine, agendar, avaliar e painel pedem conta. Sem servidor: modo demonstração, sinalizado. Google opcional (`LOGIN_GOOGLE=1`). A página institucional antiga virou "Sobre o projeto" (#sobre), para a banca. |
 | Pagamento | Fora do protótipo |
 
 ### 7.5 Vitrines de exemplo
@@ -317,7 +317,7 @@ Preço do Sonnet 5.5: US$ 2 por milhão de tokens de entrada e US$ 10 de saída.
 
 **Se atrasar, cortar nesta ordem:** avaliações → telão ao vivo entre celulares → busca refinada. O que não pode faltar: foto → vitrine → WhatsApp.
 
-**Depois da feira:** busca por foto (CLIP), login obrigatório para editar vitrines, planos Pro e Premium com cobrança de verdade, chatbot dentro do WhatsApp, PWA (instalar pela tela inicial), termos de uso e LGPD.
+**Depois da feira:** busca por foto (CLIP), editar vitrine pela conta, recuperar senha por e-mail, planos Pro e Premium com cobrança de verdade, chatbot dentro do WhatsApp, PWA (instalar pela tela inicial), termos de uso e LGPD.
 
 ---
 
