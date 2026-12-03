@@ -6,7 +6,7 @@ const URL_BASE = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const CHAVE = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
 
 const CATEGORIAS = ["eletricista", "encanador", "marmita", "bolos", "beleza", "costura", "limpeza",
-  "bazar", "artesanato", "pet", "aulas", "reparos", "outros"];
+  "bazar", "artesanato", "pet", "aulas", "reparos", "mercado", "lanches", "festas", "saude", "cuidador", "fretes", "mecanica", "informatica", "construcao", "documentos", "outros"];
 
 function configurado() {
   return Boolean(URL_BASE && CHAVE);
@@ -98,7 +98,7 @@ function limparVitrine(v) {
   const txt = (x, max) => String(x == null ? "" : x).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, max);
   const num = (x, min, max, padrao) => { const n = Number(x); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : padrao; };
   const itens = (Array.isArray(v.itens) ? v.itens : []).slice(0, 8)
-    .map(i => ({ nome: txt(i && i.nome, 60), preco: Math.round(num(i && i.preco, 0, 100000, 0) * 100) / 100 }))
+    .map(i => ({ nome: txt(i && i.nome, 60), preco: Math.round(num(i && i.preco, 0, 100000, 0) * 100) / 100, un: ["apartir", "un", "kg", "hora", "fixo"].includes(i && i.un) ? i.un : undefined }))
     .filter(i => i.nome && i.preco > 0);
   if (!itens.length) return null;
   return {
@@ -114,6 +114,26 @@ function limparVitrine(v) {
     storyTit: txt(v.storyTit, 40) || null,
     storySub: txt(v.storySub, 60) || null,
     perguntas: (Array.isArray(v.perguntas) ? v.perguntas : []).map(p => txt(p, 90)).filter(Boolean).slice(0, 3),
+    ...limparExtras(v),
+  };
+}
+
+// Horário, formas de pagamento, situação do dia e oferta do dia (v4).
+function limparExtras(v) {
+  const hh = /^\d{2}:\d{2}$/;
+  const h = v.horario && Array.isArray(v.horario.dias) ? {
+    dias: [...new Set(v.horario.dias.map(Number).filter(d => Number.isInteger(d) && d >= 0 && d < 7))],
+    abre: hh.test(v.horario.abre) ? v.horario.abre : "08:00", fecha: hh.test(v.horario.fecha) ? v.horario.fecha : "18:00",
+  } : null;
+  const ate = Number(v.oferta && v.oferta.ate);
+  const oferta = v.oferta && typeof v.oferta.texto === "string" && v.oferta.texto.trim() && ate > Date.now() && ate < Date.now() + 36 * 3600e3
+    ? { texto: String(v.oferta.texto).replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 60), preco: Number(v.oferta.preco) > 0 ? Math.round(Number(v.oferta.preco) * 100) / 100 : null, ate } : null;
+  return {
+    horario: h && h.dias.length ? h : null,
+    pag: [...new Set((Array.isArray(v.pag) ? v.pag : []).filter(p => ["pix", "dinheiro", "cartao", "fiado"].includes(p)))],
+    status: ["aberto", "fechado_hoje", "ferias"].includes(v.status) ? v.status : "aberto",
+    statusEm: /^\d{4}-\d{2}-\d{2}$/.test(v.statusEm || "") ? v.statusEm : null,
+    oferta,
   };
 }
 
