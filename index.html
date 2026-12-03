@@ -1430,6 +1430,29 @@ html.letra-g body{zoom:1.15}
 .res>div:nth-child(2){padding-right:84px}
 .res .acoes{flex-wrap:wrap}
 .dlg-fundo[hidden],.offline[hidden],.toast[hidden],.vistos[hidden]{display:none!important}
+/* v4.1 */
+.filtros-topo{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.filtros-topo .fordem{margin-left:0}
+.rolagem{position:relative;min-width:0}
+.rolagem .filtros-linha{scroll-behavior:smooth}
+.rolagem.tem-mais .filtros-linha{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.rolagem.tem-mais.tem-antes .filtros-linha{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.rolagem.tem-antes:not(.tem-mais) .filtros-linha{-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px);mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.seta-rol{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--linha);background:var(--sup);color:var(--texto);font:inherit;font-size:22px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(8,29,30,.18);padding:0 0 3px}
+.seta-rol.esq{left:-4px}.seta-rol.dir{right:-4px}
+.seta-rol[hidden]{display:none!important}
+.seta-rol:hover{border-color:var(--violeta)}
+.logo-v{width:100%;height:100%;display:block}
+.res .av,.vit-av,.mini-av,.ent-card-av,.feed-item .av,.wa-cab .av{overflow:hidden;padding:0!important}
+.pin .gota{fill:var(--cor,var(--violeta))}
+.pin.sel .gota{fill:var(--cor,var(--agua));stroke:var(--grafite);stroke-width:4}
+.pin .miolo-g path{fill:none;stroke:#081D1E;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.st-dom{background:#E6F6F1;color:#0E5A43}
+:root[data-tema="escuro"] .st-dom{background:#12352B;color:#9FE3C8}
+.end-mapa{font-weight:700;color:var(--violeta-txt);white-space:nowrap}
+.vit-info .vai{color:var(--verde-txt)}
+.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--violeta)}
 
 </style>
 <script>try{if(localStorage.getItem("vitrine-letra")==="1")document.documentElement.classList.add("letra-g")}catch(e){}</script>
@@ -1790,15 +1813,16 @@ html.letra-g body{zoom:1.15}
           <button class="chip-busca" data-q="presente até R$ 50">⌕ presente até R$ 50</button>
         </div>
         <div class="filtros" id="filtros">
+          <div class="filtros-topo"><span class="rotulo">Filtros</span><label class="fordem"><span>Ordenar</span><select id="f-ordem"><option value="relevancia">Relevância</option><option value="perto">Mais perto</option><option value="nota">Melhor nota</option><option value="preco">Menor preço</option></select></label></div>
+          <div class="rolagem"><button type="button" class="seta-rol esq" aria-label="Ver filtros anteriores" tabindex="-1">‹</button>
           <div class="filtros-linha" role="group" aria-label="Filtros rápidos">
             <button type="button" class="fchip" data-f="aberto" aria-pressed="false">Aberto agora</button>
             <button type="button" class="fchip" data-f="hoje" aria-pressed="false">Atende hoje</button>
             <button type="button" class="fchip" data-f="oferta" aria-pressed="false">Com oferta</button>
             <button type="button" class="fchip" data-f="fiado" aria-pressed="false">Aceita fiado</button>
             <button type="button" class="fchip" data-f="favs" aria-pressed="false">♥ Favoritos</button>
-            <label class="fordem"><span>Ordenar</span><select id="f-ordem"><option value="relevancia">Relevância</option><option value="perto">Mais perto</option><option value="nota">Melhor nota</option><option value="preco">Menor preço</option></select></label>
-          </div>
-          <div class="filtros-linha f-cats" id="f-cats" role="group" aria-label="Categorias"></div>
+          </div><button type="button" class="seta-rol dir" aria-label="Ver mais filtros" tabindex="-1">›</button></div>
+          <div class="rolagem"><button type="button" class="seta-rol esq" aria-label="Ver categorias anteriores" tabindex="-1">‹</button><div class="filtros-linha f-cats" id="f-cats" role="group" aria-label="Categorias"></div><button type="button" class="seta-rol dir" aria-label="Ver mais categorias" tabindex="-1">›</button></div>
         </div>
         <div class="filtro-ativo" id="filtro-ativo"></div>
         <div class="vistos" id="vistos-mapa" hidden></div>
@@ -1905,6 +1929,9 @@ html.letra-g body{zoom:1.15}
           <div class="campo"><span class="rotulo">Formas de pagamento</span>
             <div class="pag-ed" id="pag-ed"><label><input type="checkbox" value="pix"><span>Pix</span></label><label><input type="checkbox" value="dinheiro"><span>Dinheiro</span></label><label><input type="checkbox" value="cartao"><span>Cartão</span></label><label><input type="checkbox" value="fiado"><span>Fiado</span></label></div>
             <small class="dica">Fiado aparece como "Fiado pra quem é do bairro". O controle fica no seu Caderninho de fiado, só no seu celular.</small></div>
+          <div class="campo"><label for="ed-end">Endereço ou ponto de referência (opcional)</label><input id="ed-end" maxlength="120" placeholder="Ex.: Rua das Flores, 210 · ao lado da padaria" autocomplete="off">
+            <label class="chk"><input type="checkbox" id="ed-dom"> Também vou até o cliente (atendo em domicílio)</label>
+            <small class="dica">Atende em casa e prefere não mostrar o endereço? Deixe em branco: a vitrine mostra só o bairro.</small></div>
           <div class="campo"><label for="ed-zap">WhatsApp da vitrine</label><input id="ed-zap" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 98888-1234"></div>
           <div class="campo"><span class="rotulo">Perguntas do agendamento · criadas pela IA</span><div class="perg-ed" id="perg-ed"></div><small class="dica">O assistente da vitrine faz essas perguntas antes de mandar o pedido no seu WhatsApp.</small></div>
           <div class="story-caixa post-caixa"><span class="rotulo">Post para o feed</span><canvas id="post" width="1080" height="1080" aria-label="Prévia do post"></canvas><button type="button" class="btn btn-fantasma baixar-arte" data-baixar="post">Baixar post</button></div>
@@ -2026,18 +2053,18 @@ const CATS={
 };
 const VOCE={x:520,y:330};
 const EXTRAS_EX={
-  ze:{horario:{dias:[1,2,3,4,5,6],abre:"08:00",fecha:"18:00"},pag:["pix","dinheiro","cartao"]},
-  luz:{horario:{dias:[1,2,3,4,5],abre:"08:00",fecha:"17:00"},pag:["pix","cartao"],status:"fechado_hoje",statusEm:hojeISO()},
+  ze:{domicilio:true,horario:{dias:[1,2,3,4,5,6],abre:"08:00",fecha:"18:00"},pag:["pix","dinheiro","cartao"]},
+  luz:{domicilio:true,horario:{dias:[1,2,3,4,5],abre:"08:00",fecha:"17:00"},pag:["pix","cartao"],status:"fechado_hoje",statusEm:hojeISO()},
   cida:{horario:{dias:[1,2,3,4,5],abre:"10:30",fecha:"14:30"},pag:["pix","dinheiro","fiado"]},
-  lu:{horario:{dias:[2,3,4,5,6],abre:"09:00",fecha:"19:00"},pag:["pix","cartao"]},
-  ana:{horario:{dias:[1,2,3,4,5],abre:"09:00",fecha:"17:00"},pag:["pix","dinheiro"]},
-  rosa:{pag:["pix"],status:"ferias"},
+  lu:{domicilio:true,horario:{dias:[2,3,4,5,6],abre:"09:00",fecha:"19:00"},pag:["pix","cartao"]},
+  ana:{endereco:"Rua dos Ipês, 40",horario:{dias:[1,2,3,4,5],abre:"09:00",fecha:"17:00"},pag:["pix","dinheiro"]},
+  rosa:{domicilio:true,pag:["pix"],status:"ferias"},
   bazar:{horario:{dias:[0,6],abre:"09:00",fecha:"16:00"},pag:["dinheiro","pix"]},
-  te:{horario:{dias:[1,2,3,4,5,6],abre:"09:00",fecha:"18:00"},pag:["pix"],oferta:{texto:"Bolo de pote: 3 por R$ 30",preco:30,ate:fimDoDia()}},
-  jo:{horario:{dias:[2,3,4,5,6],abre:"08:00",fecha:"17:00"},pag:["pix","cartao"]},
+  te:{endereco:"Rua dos Ipês, 88 (retirada)",horario:{dias:[1,2,3,4,5,6],abre:"09:00",fecha:"18:00"},pag:["pix"],oferta:{texto:"Bolo de pote: 3 por R$ 30",preco:30,ate:fimDoDia()}},
+  jo:{domicilio:true,endereco:"Rua das Acácias, 12",horario:{dias:[2,3,4,5,6],abre:"08:00",fecha:"17:00"},pag:["pix","cartao"]},
   bia:{horario:{dias:[1,2,3,4,5],abre:"14:00",fecha:"20:00"},pag:["pix"]},
-  sj:{horario:{dias:[0,1,2,3,4,5,6],abre:"07:00",fecha:"21:00"},pag:["pix","dinheiro","cartao","fiado"],oferta:{texto:"Banana prata",preco:4.99,ate:fimDoDia()}},
-  paulo:{horario:{dias:[0,2,3,4,5,6],abre:"18:00",fecha:"23:30"},pag:["pix","dinheiro","cartao"]}
+  sj:{endereco:"Rua das Flores, 210",horario:{dias:[0,1,2,3,4,5,6],abre:"07:00",fecha:"21:00"},pag:["pix","dinheiro","cartao","fiado"],oferta:{texto:"Banana prata",preco:4.99,ate:fimDoDia()}},
+  paulo:{endereco:"Av. dos Estados, 1500 (em frente ao ponto)",horario:{dias:[0,2,3,4,5,6],abre:"18:00",fecha:"23:30"},pag:["pix","dinheiro","cartao"]}
 };
 const EXEMPLOS=[
   {id:"ze",plano:"premium",nome:"Zé Elétrica",cat:"eletricista",x:640,y:250,nota:4.9,viz:23,hoje:true,regiao:"Santa Adélia e região",desc:"Instalação, reparo e troca de disjuntor. Atende no mesmo dia, com orçamento na hora.",itens:[["Instalação de tomada",80],["Troca de chuveiro",90],["Troca de disjuntor",120]],resp:"Consigo sim! Passo aí às 16h."},
@@ -2099,7 +2126,7 @@ function pinSVG(v,{rotulo=true,sel=false,apagado=false,cai=false}={}){
   const novo=recente(v);
   const w=Math.max(nome.length*7.4+20,novo?96:0);
   const et=rotulo?`<g class="et" transform="translate(${-w/2} ${novo?-90:-76})"><rect width="${w}" height="${novo?34:24}" rx="5"/><text x="10" y="17">${esc(nome)}</text>${novo?`<text class="novo" x="10" y="29">ACABOU DE ENTRAR</text>`:""}</g>`:"";
-  return `<g class="pin${planoDe(v)==="premium"?" premium":""}${ofertaAtiva(v)?" oferta":""}${fechadoHoje(v)?" fechado":""}${sel?" sel":""}${apagado?" apagado":""}" data-id="${esc(v.id)}" transform="translate(${v.x} ${v.y})" tabindex="0" role="button" aria-label="${esc(v.nome)}"><g class="${cai?"pin cai":""}">${et}<g transform="scale(1.3)"><path class="gota" d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z"/><path class="miolo" d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z"/></g></g></g>`;
+  return `<g class="pin${planoDe(v)==="premium"?" premium":""}${ofertaAtiva(v)?" oferta":""}${fechadoHoje(v)?" fechado":""}${sel?" sel":""}${apagado?" apagado":""}" data-id="${esc(v.id)}" transform="translate(${v.x} ${v.y})" tabindex="0" role="button" aria-label="${esc(v.nome)}"><g class="${cai?"pin cai":""}">${et}<g transform="scale(1.3)"><path class="gota" style="--cor:${logoDe(v).cor}" d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z"/><g class="miolo-g" transform="translate(-7.2 -28.4) scale(.6)"><path d="${GLIFOS[logoDe(v).glifo]}"/></g></g></g></g>`;
 }
 
 /* ---------- Busca ---------- */
@@ -2158,9 +2185,9 @@ function renderResultados(){
   const r=$("#resultados");
   if(!lista.length){r.innerHTML=esqueleto()?esqueletoHTML():vazioHTML();return}
   r.innerHTML=lista.map(v=>`<div class="res${v.id===sel?" sel":""}${fechadoHoje(v)?" fechado":""}" data-id="${esc(v.id)}" role="button" tabindex="0">
-    <span class="av">${esc(iniciais(v.nome))}</span>
+    <span class="av">${logoV(v)}</span>
     <div style="min-width:0"><div class="nome">${esc(v.nome)}${seloPlano(v)}</div><div class="linha">${esc(CATS[v.cat].r)} · a partir de ${brl(precoMin(v))}</div>
-    <div class="meta">${v.nota?`<button type="button" class="nota-lk" data-ver-aval="${esc(v.id)}" aria-label="Ver avaliações: nota ${v.nota.toFixed(1).replace(".",",")}, ${v.viz} vizinhos">★ ${v.nota.toFixed(1).replace(".",",")} · ${v.viz} vizinhos</button>`:`<span>novo no bairro</span>`}<span>${fmtDist(dist(v))}</span>${v.hoje&&!fechadoHoje(v)?`<span class="hoje">atende hoje</span>`:""}</div>${pillsHTML(v)?`<div class="pills">${pillsHTML(v)}</div>`:""}</div>
+    <div class="meta">${v.nota?`<button type="button" class="nota-lk" data-ver-aval="${esc(v.id)}" aria-label="Ver avaliações: nota ${v.nota.toFixed(1).replace(".",",")}, ${v.viz} vizinhos">★ ${v.nota.toFixed(1).replace(".",",")} · ${v.viz} vizinhos</button>`:`<span>novo no bairro</span>`}<span>${fmtDist(dist(v))}</span>${v.hoje&&!fechadoHoje(v)&&!v.horario?`<span class="hoje">atende hoje</span>`:""}</div>${pillsHTML(v)?`<div class="pills">${pillsHTML(v)}</div>`:""}</div>
     <div class="acoes"><button class="btn btn-verde" data-zap="${esc(v.id)}">${icZap}Chamar no WhatsApp</button><button class="btn btn-agenda" data-agendar="${esc(v.id)}" aria-label="Agendar horário">${icAgenda}Agendar</button><button class="btn btn-fantasma" data-ver="${esc(v.id)}">Ver vitrine</button>${botoesIcHTML(v)}</div>
   </div>`).join("")+(esqueleto()?esqueletoHTML():"");
 }
@@ -2168,12 +2195,12 @@ const icZap=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><pa
 
 function vitrineHTML(v,{selo=""}={}){
   const pad=CATS[v.cat].p;
-  const capa=v.foto?`<div class="capa" style="background-image:url('${v.foto}')">${selo}</div>`:`<div class="capa p${pad}">${selo}</div>`;
+  const capa=v.foto?`<div class="capa" style="background-image:url('${v.foto}')">${selo}</div>`:`<div class="capa" style="${capaFundo(v)}">${selo}</div>`;
   return `<article class="vitrine">${capa}<div class="vit-corpo">
-    <div class="vit-av">${esc(iniciais(v.nome))}</div>
+    <div class="vit-av">${logoV(v)}</div>
     <h3>${esc(v.nome)}${seloPlano(v)}</h3>${botoesIcHTML(v)}
     <div class="vit-cat">${esc(CATS[v.cat].r)} · ${esc(v.regiao)}</div>
-    <div class="vit-meta">${v.nota?`<a href="#aval" class="nota-lk" data-ir-aval>★ ${v.nota.toFixed(1).replace(".",",")} · ${v.viz} vizinhos</a>`:`<span>novo no bairro</span>`}<span>${fmtDist(dist(v))} de você</span>${v.hoje&&!fechadoHoje(v)?`<span style="color:var(--verde-txt);font-weight:700">atende hoje</span>`:""}</div>${seloStatusHTML(v)||aceitaFiado(v)?`<div class="pills">${seloStatusHTML(v)}${aceitaFiado(v)?`<span class="st st-fiado">Fiado pra quem é do bairro</span>`:""}</div>`:""}
+    <div class="vit-meta">${v.nota?`<a href="#aval" class="nota-lk" data-ir-aval>★ ${v.nota.toFixed(1).replace(".",",")} · ${v.viz} vizinhos</a>`:`<span>novo no bairro</span>`}<span>${fmtDist(dist(v))} de você</span>${v.hoje&&!fechadoHoje(v)&&!v.horario?`<span style="color:var(--verde-txt);font-weight:700">atende hoje</span>`:""}</div>${seloStatusHTML(v)||aceitaFiado(v)?`<div class="pills">${seloStatusHTML(v)}${aceitaFiado(v)?`<span class="st st-fiado">Fiado pra quem é do bairro</span>`:""}</div>`:""}
     <p class="vit-desc">${esc(v.desc)}</p>
     ${extrasVitrineHTML(v)}
     <ul class="catalogo">${v.itens.map(i=>`<li><span>${esc(i.nome)}</span><span>${precoItemTxt(i)}</span></li>`).join("")}</ul>
@@ -2217,7 +2244,7 @@ function chamarZap(id){
   const d=destinoZap(v),real=!!d;
   const link=real?linkZap(d,d.estande?textoEstande(v,pedido):pedido):"";
   abrirSheet(`<div class="sheet-grid"><div class="wa">
-      <div class="wa-cab"><span class="av" style="background:#fff;color:var(--verde)">${esc(iniciais(v.nome))}</span><div><b>${esc(v.nome)}</b><small>pelo app Vitrine</small></div></div>
+      <div class="wa-cab"><span class="av" style="background:#fff;color:var(--verde)">${logoV(v)}</span><div><b>${esc(v.nome)}</b><small>pelo app Vitrine</small></div></div>
       <div class="wa-corpo" id="wa-corpo"><div class="msg eu">${esc(pedido)}</div></div>
     </div>
     ${real?`<a class="btn btn-verde" href="${link}" target="_blank" rel="noopener">${icZap}Abrir no WhatsApp</a><p class="aviso-sim">${d.estande?AVISO_ESTANDE:`Número: <span style="user-select:all">${esc(v.zap)}</span>`}</p>`
@@ -2267,7 +2294,7 @@ function agendar(id){
   ];
   agenda={v,passos,i:0,resp:[]};
   abrirSheet(`<div class="sheet-grid"><div class="wa ag">
-      <div class="wa-cab"><span class="av" style="background:#fff;color:var(--verde)">${esc(iniciais(v.nome))}</span><div><b>${esc(v.nome)}</b><small>${planoDe(v)==="premium"?"Assistente com IA · Premium":planoDe(v)==="pro"?"Assistente de agendamento · Pro":"Agendamento · app Vitrine"}</small></div></div>
+      <div class="wa-cab"><span class="av" style="background:#fff;color:var(--verde)">${logoV(v)}</span><div><b>${esc(v.nome)}</b><small>${planoDe(v)==="premium"?"Assistente com IA · Premium":planoDe(v)==="pro"?"Assistente de agendamento · Pro":"Agendamento · app Vitrine"}</small></div></div>
       <div class="wa-corpo" id="ag-corpo" aria-live="polite"></div>
       <div class="ag-resp" id="ag-resp"></div>
     </div><p class="aviso-sim">As perguntas foram criadas pela IA para este tipo de negócio. ${(()=>{const d=destinoZap(v);return d?(d.estande?"Na feira, o pedido chega de verdade no celular do estande.":"O pedido chega pronto no WhatsApp do comerciante, que confirma."):(v.exemplo?"Vitrine de exemplo: o envio e a resposta são simulados.":"Esta vitrine não tem WhatsApp cadastrado: o envio e a resposta são simulados.")})()}</p></div>`);
@@ -2358,13 +2385,13 @@ function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w
 function capaPadrao(ctx,v,x,y,w,h){
   const p=CATS[v.cat].p;
   ctx.save();rr(ctx,x,y,w,h,36);ctx.clip();
-  const cores=[["#3FCDCA","#081D1E"],["#0C3B3F","#12504F"],["#08BDB8","#3FCDCA"],["#3FCDCA","#9DE8EE"]][p];
+  const lg=logoDe(v),cores=[lg.cor,lg.cor2];
   ctx.fillStyle=cores[0];ctx.fillRect(x,y,w,h);
   ctx.strokeStyle=cores[1];ctx.lineWidth=60;
   for(let i=-h;i<w+h;i+=120){ctx.beginPath();ctx.moveTo(x+i,y);ctx.lineTo(x+i-h,y+h);ctx.stroke()}
-  ctx.fillStyle="#08BDB8";ctx.beginPath();ctx.arc(x+w/2,y+h/2,150,0,7);ctx.fill();
+  ctx.fillStyle=lg.cor;ctx.beginPath();ctx.arc(x+w/2,y+h/2,150,0,7);ctx.fill();
   ctx.strokeStyle="#fff";ctx.lineWidth=14;ctx.stroke();
-  ctx.fillStyle="#081D1E";ctx.font="800 130px Manrope, sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(v.sigla||iniciais(v.nome),x+w/2,y+h/2+10);
+  glifoCanvas(ctx,v,x+w/2,y+h/2,170);
   ctx.restore();ctx.textAlign="left";ctx.textBaseline="alphabetic";
 }
 function desenharFoto(ctx,img,x,y,w,h){
@@ -2553,6 +2580,8 @@ $("#add-item").onclick=()=>{rascunho.itens.push({nome:"Novo item",preco:precoMin
 $("#dias-ed").addEventListener("click",e=>{const b=e.target.closest("[data-dia]");if(!b||!rascunho)return;b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));lerHorarioEd();atualizarPrevia()});
 ["#h-abre","#h-fecha"].forEach(s=>$(s).addEventListener("change",()=>{if(!rascunho)return;lerHorarioEd();atualizarPrevia()}));
 $("#pag-ed").addEventListener("change",()=>{if(!rascunho)return;rascunho.pag=[...document.querySelectorAll("#pag-ed input:checked")].map(i=>i.value);atualizarPrevia()});
+$("#ed-end").addEventListener("input",e=>{if(rascunho){rascunho.endereco=e.target.value.replace(/\s+/g," ").slice(0,120);atualizarPrevia()}});
+$("#ed-dom").addEventListener("change",e=>{if(rascunho){rascunho.domicilio=e.target.checked;atualizarPrevia()}});
 $("#ed-zap").addEventListener("input",e=>{const f=formatarZap(e.target.value);if(f!==e.target.value)e.target.value=f;if(rascunho){rascunho.zap=soDigitosZap(f);renderCompletude()}});
 $("#btn-refazer").onclick=()=>{if(rascunho&&rascunho.editando){const id=rascunho.editando;resetCriacao();sel=id;liberarHash=true;location.hash="#mapa";renderTudo();return}mostrarEtapa(etF)};
 $("#btn-publicar").onclick=async()=>{
@@ -2585,7 +2614,7 @@ $("#btn-publicar").onclick=async()=>{
 /* ---------- Telão ---------- */
 function renderFeed(novoId){
   const lista=[...todas()].sort((a,b)=>b.criadaEm-a.criadaEm).slice(0,5);
-  $("#feed").innerHTML=lista.map(v=>`<div class="feed-item${v.id===novoId?" novo":""}"><span class="av">${esc(iniciais(v.nome))}</span><div><b>${esc(v.nome)}</b><small>${esc(CATS[v.cat].r)} · ${v.exemplo?"exemplo":"acabou de entrar"}</small></div></div>`).join("");
+  $("#feed").innerHTML=lista.map(v=>`<div class="feed-item${v.id===novoId?" novo":""}"><span class="av">${logoV(v)}</span><div><b>${esc(v.nome)}</b><small>${esc(CATS[v.cat].r)} · ${v.exemplo?"exemplo":"acabou de entrar"}</small></div></div>`).join("");
 }
 $("#btn-tela").onclick=async()=>{try{const el=$("#v-telao");if(document.fullscreenElement)await document.exitFullscreen();else await el.requestFullscreen()}catch(e){toast("Tela cheia não está disponível aqui. Use o F11 do navegador.")}};
 
@@ -2640,7 +2669,7 @@ async function carregarRemotas(){
     for(let i=criadas.length-1;i>=0;i--){const c=criadas[i];if(c.remota&&!ids.has(c.id)&&Date.now()-c.criadaEm>60000){criadas.splice(i,1);mudou=true}}
     for(const x of j.vitrines){
       if(pendentesTirar.has(x&&x.id))continue;
-      const ex=criadas.find(c=>c.id===(x&&x.id));if(ex){ex.remota=true;{const nv=vitrineRemota(x);if(nv){for(const k of ["nome","desc","itens","horario","pag","status","statusEm","oferta","zap","plano","perguntas"]){if(JSON.stringify(ex[k])!==JSON.stringify(nv[k])){ex[k]=nv[k];mudou=true}}if(nv.foto&&ex.foto!==nv.foto&&!String(ex.foto||"").startsWith("data:")){ex.foto=nv.foto;mudou=true}}}if(typeof x.nota==="number"&&(ex.nota!==x.nota||ex.viz!==x.viz)){ex.nota=x.nota;ex.viz=Number(x.viz)||0;mudou=true}continue}
+      const ex=criadas.find(c=>c.id===(x&&x.id));if(ex){ex.remota=true;{const nv=vitrineRemota(x);if(nv){for(const k of ["nome","desc","itens","horario","pag","status","statusEm","oferta","zap","plano","perguntas","endereco","domicilio"]){if(JSON.stringify(ex[k])!==JSON.stringify(nv[k])){ex[k]=nv[k];mudou=true}}if(nv.foto&&ex.foto!==nv.foto&&!String(ex.foto||"").startsWith("data:")){ex.foto=nv.foto;mudou=true}}}if(typeof x.nota==="number"&&(ex.nota!==x.nota||ex.viz!==x.viz)){ex.nota=x.nota;ex.viz=Number(x.viz)||0;mudou=true}continue}
       const v=vitrineRemota(x);if(!v)continue;
       criadas.push(v);mudou=true;if(!novo||v.criadaEm>novo.criadaEm)novo=v;
     }
@@ -2740,7 +2769,7 @@ function renderEntrada(){
   const c=$("#ent-cont");if(c)c.textContent=lista.length;
   const el=$("#ent-flutua");if(!el)return;
   const top=lista.filter(v=>v.nota).sort((a,b)=>dist(a)-dist(b)).slice(0,2);
-  el.innerHTML=top.map((v,i)=>`<div class="ent-card c${i}"><span class="ent-card-av">${esc(iniciais(v.nome))}</span><span class="ent-card-txt"><b>${esc(v.nome)}</b><small>★ ${v.nota.toFixed(1).replace(".",",")} · ${esc(CATS[v.cat].r)} · ${fmtDist(dist(v))}</small></span><span class="zap">${icZap}</span></div>`).join("");
+  el.innerHTML=top.map((v,i)=>`<div class="ent-card c${i}"><span class="ent-card-av">${logoV(v)}</span><span class="ent-card-txt"><b>${esc(v.nome)}</b><small>★ ${v.nota.toFixed(1).replace(".",",")} · ${esc(CATS[v.cat].r)} · ${fmtDist(dist(v))}</small></span><span class="zap">${icZap}</span></div>`).join("");
 }
 function renderPlanosEntrada(){
   const el=$("#ent-planos-lista");if(!el)return;
@@ -2757,7 +2786,7 @@ function renderPlanosEntrada(){
 const cardMini=v=>{
   const pad=CATS[v.cat].p;
   return `<button type="button" class="mini" data-abrir-mapa="${esc(v.id)}">
-    <span class="mini-capa${v.foto?"":" p"+pad}"${v.foto?` style="background-image:url('${v.foto}')"`:""}><span class="mini-av">${esc(iniciais(v.nome))}</span></span>
+    <span class="mini-capa${v.foto?"":" p"+pad}"${v.foto?` style="background-image:url('${v.foto}')"`:""}><span class="mini-av">${logoV(v)}</span></span>
     <b>${esc(v.nome)}</b><small>${esc(CATS[v.cat].r)} · ${fmtDist(dist(v))}</small>
     ${ofertaAtiva(v)?`<span class="mini-of">Oferta: ${esc(ofertaAtiva(v).texto)}</span>`:fechadoHoje(v)?`<span class="mini-of fech">${esc(statusDe(v).txt)}</span>`:""}
     <span class="mini-meta">${v.nota?`★ ${v.nota.toFixed(1).replace(".",",")}`:"novo no bairro"}${v.hoje?` · <i>atende hoje</i>`:""}</span>
@@ -3052,6 +3081,7 @@ const fechadoHoje=v=>["ferias","fechado"].includes(statusDe(v).tipo);
 function abertoAgora(v){const s=statusDe(v).tipo;return s==="aberto"||(s==="semhorario"&&v.hoje)}
 function horarioTxt(h){
   if(!h||!Array.isArray(h.dias)||!h.dias.length)return "";
+  if(h.dias.length===7)return `todos os dias, ${horaCurta(h.abre)} às ${horaCurta(h.fecha)}`;
   const ds=[...h.dias].sort((a,b)=>a-b),grupos=[];
   for(const d of ds){const g=grupos[grupos.length-1];if(g&&d===g[1]+1)g[1]=d;else grupos.push([d,d])}
   const dias=grupos.map(([a,b])=>a===b?DIAS_N[a]:b===a+1?`${DIAS_N[a]} e ${DIAS_N[b]}`:`${DIAS_N[a]} a ${DIAS_N[b]}`).join(", ");
@@ -3066,15 +3096,20 @@ function seloStatusHTML(v){
 }
 function pillsHTML(v){
   const of=ofertaAtiva(v);
-  return `${seloStatusHTML(v)}${of?`<span class="st st-oferta">Oferta do dia: ${esc(of.texto)}${of.preco?" · "+brl(of.preco):""}</span>`:""}${aceitaFiado(v)?`<span class="st st-fiado">Fiado pra quem é do bairro</span>`:""}`;
+  return `${seloStatusHTML(v)}${v.domicilio?`<span class="st st-dom">Vai até você</span>`:""}${of?`<span class="st st-oferta">Oferta do dia: ${esc(of.texto)}${of.preco?" · "+brl(of.preco):""}</span>`:""}${aceitaFiado(v)?`<span class="st st-fiado">Fiado pra quem é do bairro</span>`:""}`;
 }
 function extrasVitrineHTML(v){
   const of=ofertaAtiva(v),h=horarioTxt(v.horario),pg=(v.pag||[]).filter(p=>PAGS[p]);
   return `${of?`<div class="vit-oferta"><span class="rotulo">Oferta do dia · até ${new Date(of.ate).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</span><b>${esc(of.texto)}</b>${of.preco?`<em>${brl(of.preco)}</em>`:""}</div>`:""}
     ${fechadoHoje(v)?`<p class="vit-fechado">${esc(statusDe(v).txt)}: dá para mandar mensagem, mas a resposta pode demorar.</p>`:""}
-    ${h||pg.length?`<dl class="vit-info">${h?`<div><dt>Horário</dt><dd>${esc(h)}</dd></div>`:""}${pg.length?`<div><dt>Pagamento</dt><dd>${pg.map(p=>p==="fiado"?"fiado (pra quem é do bairro)":PAGS[p].toLowerCase()).join(", ")}</dd></div>`:""}</dl>`:""}`;
+    <dl class="vit-info">${enderecoHTML(v)}${h?`<div><dt>Horário</dt><dd>${esc(h)}</dd></div>`:""}${pg.length?`<div><dt>Pagamento</dt><dd>${pg.map(p=>p==="fiado"?"fiado (pra quem é do bairro)":PAGS[p].toLowerCase()).join(", ")}</dd></div>`:""}</dl>`;
 }
 
+function enderecoHTML(v){
+  const e=(v.endereco||"").trim(),onde=[e,v.regiao].filter(Boolean).join(", ");
+  const mapa=e?` <a class="end-mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(onde)}">Abrir no mapa</a>`:"";
+  return `<div><dt>Endereço</dt><dd>${e?esc(e)+(v.regiao?` · ${esc(v.regiao)}`:"")+mapa:`Atende em ${esc(v.regiao||"região do bairro")}. Endereço combinado pelo WhatsApp.`}${v.domicilio?`<br><b class="vai">Também vai até você.</b>`:""}</dd></div>`;
+}
 /* ---------- favoritos e vistos ---------- */
 const favs=()=>new Set(LS.get("vitrine-favs",[]));
 const ehFav=id=>favs().has(id);
@@ -3141,6 +3176,7 @@ function renderFiltros(){
     Object.entries(CATS).filter(([id])=>cont[id]).sort((a,b)=>cont[b[0]]-cont[a[0]]).map(([id,c])=>`<button type="button" class="fchip${fUI.cat===id?" on":""}" data-fcat="${id}" aria-pressed="${fUI.cat===id}">${esc(c.r)} <small>${cont[id]}</small></button>`).join("");
   document.querySelectorAll("#filtros [data-f]").forEach(b=>{const on=!!fUI[b.dataset.f];b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   const o=$("#f-ordem");if(o)o.value=fUI.ordem;
+  requestAnimationFrame(atualizarSetas);
 }
 function limparFiltros(){Object.assign(fUI,{cat:null,aberto:false,hoje:false,fiado:false,oferta:false,favs:false});qEl.value="";filtro=interpretar("");renderTudo()}
 function vazioHTML(){
@@ -3155,7 +3191,7 @@ function renderVistosMapa(){
   const el=$("#vistos-mapa");if(!el)return;
   const l=vistos().slice(0,6);
   el.hidden=!l.length||!!(qEl.value||"").trim();
-  el.innerHTML=l.length?`<span class="rotulo">Vistos recentemente</span><div class="vistos-linha">${l.map(v=>`<button type="button" class="visto" data-abrir-mapa="${esc(v.id)}"><span class="mini-av">${esc(iniciais(v.nome))}</span>${esc(v.nome)}</button>`).join("")}</div>`:"";
+  el.innerHTML=l.length?`<span class="rotulo">Vistos recentemente</span><div class="vistos-linha">${l.map(v=>`<button type="button" class="visto" data-abrir-mapa="${esc(v.id)}"><span class="mini-av">${logoV(v)}</span>${esc(v.nome)}</button>`).join("")}</div>`:"";
 }
 let remotasCarregadas=false;const T0_REMOTAS=Date.now();
 const esqueleto=()=>COM_SERVIDOR&&servidorVitrines&&!remotasCarregadas&&Date.now()-T0_REMOTAS<9000;
@@ -3221,7 +3257,7 @@ function completudeHTML(v){
   return `<div class="compl${c.pct===100?" ok":""}"><div class="compl-cab"><b>Vitrine ${c.pct}% completa</b>${c.pct===100?"<span>Tudo certo!</span>":""}</div><span class="compl-barra" aria-hidden="true"><i style="width:${c.pct}%"></i></span>${c.faltam.length?`<small>Falta: ${esc(c.faltam.join(", "))}. Vitrine completa passa mais confiança.</small>`:""}</div>`;
 }
 function dadosEditaveis(v){
-  const o={};["nome","cat","desc","regiao","itens","x","y","zap","hoje","storyTit","storySub","perguntas","horario","pag","status","statusEm","oferta"].forEach(k=>{if(v[k]!==undefined)o[k]=v[k]});
+  const o={};["nome","cat","desc","regiao","itens","x","y","zap","hoje","storyTit","storySub","perguntas","horario","pag","status","statusEm","oferta","endereco","domicilio"].forEach(k=>{if(v[k]!==undefined)o[k]=v[k]});
   o.zap=soDigitosZap(o.zap||"");return o;
 }
 async function salvarEdicao(v,patch,{silencioso=false}={}){
@@ -3241,7 +3277,7 @@ async function abrirGerenciar(id){
   if(!v){toast("Ela aparece no mapa em alguns segundos.");return}
   const st=v.status==="ferias"?"ferias":(v.status==="fechado_hoje"&&v.statusEm===hojeISO())?"fechado_hoje":"aberto",of=ofertaAtiva(v);
   abrirSheet(`<div class="ger" data-ger="${esc(v.id)}">
-    <div class="ger-cab"><span class="mini-av">${esc(iniciais(v.nome))}</span><div><span class="rotulo">Gerenciar vitrine</span><h2>${esc(v.nome)}</h2><small>${esc(CATS[v.cat].r)}${statusDe(v).txt?" · "+esc(statusDe(v).txt):""}</small></div></div>
+    <div class="ger-cab"><span class="mini-av">${logoV(v)}</span><div><span class="rotulo">Gerenciar vitrine</span><h2>${esc(v.nome)}</h2><small>${esc(CATS[v.cat].r)}${statusDe(v).txt?" · "+esc(statusDe(v).txt):""}</small></div></div>
     ${completudeHTML(v)}
     <section class="ger-sec"><h3>Hoje</h3>
       <div class="seg3" role="radiogroup" aria-label="Situação de hoje">${[["aberto","Atendendo normal"],["fechado_hoje","Fechado hoje"],["ferias","De férias"]].map(([k,t])=>`<label><input type="radio" name="ger-status" value="${k}"${st===k?" checked":""}><span>${t}</span></label>`).join("")}</div>
@@ -3329,6 +3365,7 @@ function abrirCartaz(id){
       <div class="cartaz-corpo"><div class="cartaz-qr">${qr||`<b>${esc(url)}</b>`}</div>
         <ul>${v.itens.slice(0,4).map(i=>`<li><span>${esc(i.nome)}</span><b>${esc(precoItemTxt(i))}</b></li>`).join("")}</ul></div>
       <p class="cartaz-cam"><b>Aponte a câmera do celular</b> para ver a vitrine, as avaliações e chamar no WhatsApp.</p>
+      ${v.endereco?`<p class="cartaz-info"><b>${esc(v.endereco)}</b></p>`:""}
       ${h||aceitaFiado(v)?`<p class="cartaz-info">${h?"Horário: "+esc(h):""}${h&&aceitaFiado(v)?" · ":""}${aceitaFiado(v)?"Fiado pra quem é do bairro":""}</p>`:""}
       <p class="cartaz-url">${esc(url.replace(/^https?:\/\//,""))}</p>
     </div>
@@ -3452,7 +3489,7 @@ function renderExtrasEd(){
   document.querySelectorAll("#dias-ed [data-dia]").forEach(b=>{const on=h.dias.includes(+b.dataset.dia);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   $("#h-abre").value=h.abre||"08:00";$("#h-fecha").value=h.fecha||"18:00";
   document.querySelectorAll("#pag-ed input").forEach(i=>{i.checked=(rascunho.pag||[]).includes(i.value)});
-  $("#ed-zap").value=formatarZap(rascunho.zap||"");
+  $("#ed-zap").value=formatarZap(rascunho.zap||"");$("#ed-end").value=rascunho.endereco||"";$("#ed-dom").checked=!!rascunho.domicilio;
 }
 function lerHorarioEd(){
   const dias=[...document.querySelectorAll("#dias-ed [data-dia].on")].map(b=>+b.dataset.dia);
@@ -3513,7 +3550,7 @@ function extrasRemotos(d){
   d=d||{};const hh=/^\d{2}:\d{2}$/;
   const h=d.horario&&Array.isArray(d.horario.dias)?{dias:[...new Set(d.horario.dias.map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<7))],abre:hh.test(d.horario.abre)?d.horario.abre:"08:00",fecha:hh.test(d.horario.fecha)?d.horario.fecha:"18:00"}:null;
   const of=d.oferta&&typeof d.oferta.texto==="string"&&Number(d.oferta.ate)>Date.now()?{texto:String(d.oferta.texto).slice(0,60),preco:Number(d.oferta.preco)>0?Number(d.oferta.preco):null,ate:Number(d.oferta.ate)}:null;
-  return {horario:h&&h.dias.length?h:null,pag:[...new Set((Array.isArray(d.pag)?d.pag:[]).filter(p=>PAGS[p]))],status:["aberto","fechado_hoje","ferias"].includes(d.status)?d.status:"aberto",statusEm:/^\d{4}-\d{2}-\d{2}$/.test(d.statusEm||"")?d.statusEm:null,oferta:of};
+  return {horario:h&&h.dias.length?h:null,pag:[...new Set((Array.isArray(d.pag)?d.pag:[]).filter(p=>PAGS[p]))],status:["aberto","fechado_hoje","ferias"].includes(d.status)?d.status:"aberto",statusEm:/^\d{4}-\d{2}-\d{2}$/.test(d.statusEm||"")?d.statusEm:null,oferta:of,endereco:typeof d.endereco==="string"?d.endereco.replace(/[\u0000-\u001f]/g," ").trim().slice(0,120):"",domicilio:d.domicilio===true};
 }
 
 /* ---------- resposta do comerciante às avaliações ---------- */
@@ -3560,6 +3597,109 @@ async function fiadoApagarCliente(cid){
   if(!(await confirmar({tit:`Apagar ${c.nome} do caderninho?`,txt:saldoCli(c)>0?`Ainda tem ${brl(saldoCli(c))} anotado. O histórico some deste celular.`:"O histórico some deste celular.",sim:"Apagar",nao:"Manter"})))return;
   d.clientes.splice(i,1);gravarFiado(d);abrirFiado();
   toastAcao(`${c.nome} saiu do caderninho.`,"Desfazer",()=>{const d2=lerFiado();d2.clientes.splice(i,0,c);gravarFiado(d2);if(!sheet.hidden&&sheetCorpo.querySelector(".fiado"))abrirFiado()});
+}
+
+/* ---------- setas para rolar os filtros ---------- */
+function atualizarSetas(){
+  document.querySelectorAll(".rolagem").forEach(r=>{
+    const l=r.querySelector(".filtros-linha");if(!l)return;
+    const fim=l.scrollLeft+l.clientWidth>=l.scrollWidth-4;
+    r.querySelector(".esq").hidden=l.scrollLeft<=4;r.querySelector(".dir").hidden=fim;
+    r.classList.toggle("tem-mais",!fim);r.classList.toggle("tem-antes",l.scrollLeft>4);
+  });
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".seta-rol");if(!b)return;
+  const l=b.parentElement.querySelector(".filtros-linha");l.scrollBy({left:(b.classList.contains("dir")?1:-1)*l.clientWidth*.7,behavior:"smooth"});
+});
+document.querySelectorAll(".rolagem .filtros-linha").forEach(l=>{
+  l.addEventListener("scroll",atualizarSetas,{passive:true});
+  l.addEventListener("wheel",e=>{if(l.scrollWidth>l.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();l.scrollLeft+=e.deltaY}},{passive:false});
+});
+window.addEventListener("resize",atualizarSetas);
+
+/* ---------- Logos gerados: cor e símbolo de acordo com o negócio ----------
+   Sem logo próprio, cada vitrine ganha um símbolo da categoria, refinado pelo que o
+   comerciante descreveu (pizza, barbearia, hortifrúti…), e um tom de cor só dela. */
+const GLIFOS={
+  raio:"M13 2 4 14h7l-1 8 9-12h-7z",
+  gota:"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",
+  panela:"M3 10h18M5 10v6a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6M8 7c0-1 1-2 1-3M12 7c0-1 1-2 1-3M16 7c0-1 1-2 1-3",
+  bolo:"M4 21h16M5 21v-7h14v7M5 17c2 1 4-1 7 0s5-1 7 0M12 14v-3M12 8c-1 0-1.5-1-1.5-1.8S12 5 12 5s1.5 1.2 1.5 2.2S13 8 12 8z",
+  cupcake:"M6 12h12l-2 9H8zM6 12a6 6 0 0 1 12 0M12 6V4",
+  esmalte:"M9 10h6v10a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1zM10 10V7h4v3M11 7V3h2v4",
+  tesoura:"M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.5 7.5 20 19M8.5 16.5 20 5",
+  navalha:"M3 17 14 6l4 4-11 11H3zM14 6l2-2 4 4-2 2",
+  agulha:"M4 20 18 6M16 4l4 4-2 2-4-4zM6 14c-3 1-3 5 0 6s6-2 8 0",
+  balde:"M5 8h14l-1.5 12h-11zM8 8a4 4 0 0 1 8 0M3 8h18",
+  cabide:"M12 7a2 2 0 1 1 2-2M12 7v2l-9 7a1 1 0 0 0 .6 1.8h16.8A1 1 0 0 0 21 16l-9-7",
+  novelo:"M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0M5 9c4 0 9 3 11 10M9 4.5c0 5 3 9 10 9.5M4.5 14c3-3 8-4 13-2",
+  pata:"M5 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M10 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 9a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 12c-3 0-6 4-6 6.5S8 21 12 19.5s6 1.5 6-1S15 12 12 12z",
+  livro:"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7",
+  nota:"M9 18V5l11-2v13M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M14 16a3 3 0 1 0 6 0a3 3 0 1 0-6 0",
+  chave:"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z",
+  carrinho:"M3 4h2l2.5 11h11L21 7H6.5M7.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0M15.5 20a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0-3 0",
+  pao:"M5 11a7 4 0 0 1 14 0v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 11v3M12 10v4M15 11v3",
+  maca:"M12 7c-3-2-8 0-8 5 0 5 3 9 5 9 1 0 2-.5 3-.5s2 .5 3 .5c2 0 5-4 5-9 0-5-5-7-8-5zM12 7c0-2 1-4 3-4",
+  garrafa:"M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3zM8 13h8",
+  burger:"M4 11a8 6 0 0 1 16 0zM3 14h18M6 17v1a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1z",
+  pizza:"M12 21 3 8c6-3 12-3 18 0zM5 10.5c4-1.8 10-1.8 14 0M10 13h.01M14 15h.01M12 17.5h.01",
+  acai:"M4 10h16l-2 8a3 3 0 0 1-3 2H9a3 3 0 0 1-3-2zM8 10a4 4 0 0 1 8 0",
+  balao:"M12 3a6 6 0 0 1 6 6c0 4-3 7-6 7s-6-3-6-7a6 6 0 0 1 6-6zM11 18h2l-1-2zM12 18c0 2-2 2-2 4",
+  camera:"M4 8h3l2-3h6l2 3h3v11H4zM8.5 13.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0",
+  folha:"M5 19c0-9 6-14 15-14 0 9-5 15-14 15zM5 19l8-8",
+  haltere:"M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12",
+  coracao:"M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z",
+  caminhao:"M2 6h11v10H2zM13 10h4l4 4v2h-8M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0M15 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+  carro:"M5 16v2M19 16v2M3 16h18v-4l-2-5H5l-2 5zM3 12h18M7 14h.01M17 14h.01",
+  celular:"M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2",
+  monitor:"M3 4h18v12H3zM8 20h8M12 16v4",
+  rolo:"M4 4h13v5H4zM17 6h3v6h-8v3M11 15h2v6h-2z",
+  tijolo:"M3 5h18v14H3zM3 10h18M3 14.5h18M9 5v5M15 10v4.5M9 14.5V19",
+  doc:"M6 2h9l5 5v15H6zM14 2v6h6M9 13h7M9 17h7",
+  loja:"M3 9h18l-1.5-5h-15zM4 9v11h16V9M9 20v-6h6v6"
+};
+const LOGO_CAT={
+  eletricista:["raio","#F5C979"],encanador:["gota","#8EC9F5"],marmita:["panela","#F4A68A"],bolos:["bolo","#F2A7C3"],
+  beleza:["esmalte","#C9B8F2"],costura:["agulha","#B5D98C"],limpeza:["balde","#9DE8EE"],bazar:["cabide","#E8C39E"],
+  artesanato:["novelo","#F7B267"],pet:["pata","#A8DDB5"],aulas:["livro","#A7B8F5"],reparos:["chave","#3FCDCA"],
+  mercado:["carrinho","#B9E28C"],lanches:["burger","#F6B26B"],festas:["balao","#F49AC1"],saude:["folha","#9FD8C8"],
+  cuidador:["coracao","#F4B6B6"],fretes:["caminhao","#C4CDD6"],mecanica:["carro","#B8C4CE"],informatica:["celular","#9EC9FF"],
+  construcao:["tijolo","#E0B48A"],documentos:["doc","#D6D0F5"],outros:["loja","#08BDB8"]
+};
+const LOGO_PALAVRAS=[
+  [/pizza/,"pizza"],[/hamburg|burger|x-salada|x-tudo|lanchonete/,"burger"],[/acai/,"acai"],[/padaria|pao frances|paes /,"pao"],
+  [/hortifruti|frutas|verdura|legume|sacolao/,"maca"],[/adega|bebida|cerveja|vinho/,"garrafa"],[/barbear|barba/,"navalha"],
+  [/cabelo|cabeleir|corte de|escova|tranca|tranças/,"tesoura"],[/unha|manicure|esmalte/,"esmalte"],[/brigadeiro|docinho|cupcake|confeit/,"cupcake"],
+  [/violao|musica|canto|piano|guitarra/,"nota"],[/fotograf|filmag/,"camera"],[/personal|academia|treino|pilates/,"haltere"],
+  [/pintor|pintura/,"rolo"],[/notebook|computador|impressora/,"monitor"],[/celular|iphone|android/,"celular"],
+  [/carreto|mudanca|frete/,"caminhao"],[/idoso|baba|cuidador/,"coracao"]
+];
+function hashTxt(t){let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+function clarear(hex,f){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=x=>Math.round(x+(255-x)*f);return "#"+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function escurecer(hex,f){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,m=x=>Math.round(x*(1-f));return "#"+[m(r),m(g),m(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const logoCache=new Map();
+function logoDe(v){
+  const txt=norm([v.nome,v.desc,...(v.itens||[]).map(i=>i.nome)].join(" ")),k=v.cat+"|"+txt+"|"+v.id;
+  if(logoCache.has(k))return logoCache.get(k);
+  const [g0,c0]=LOGO_CAT[v.cat]||LOGO_CAT.outros;
+  const achado=LOGO_PALAVRAS.find(([re])=>re.test(txt));
+  const h=hashTxt(v.nome||v.id);
+  const cor=[c0,clarear(c0,.18),escurecer(c0,.08)][h%3];
+  const r={glifo:achado?achado[1]:g0,cor,cor2:clarear(cor,.45),giro:[-8,0,8][(h>>3)%3]};
+  logoCache.set(k,r);return r;
+}
+function logoV(v){
+  const l=logoDe(v);
+  return `<svg class="logo-v" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" fill="${l.cor}"/><circle cx="${h48(v)}" cy="40" r="16" fill="${l.cor2}" opacity=".55"/><g transform="translate(12 12) rotate(${l.giro} 12 12)"><path d="${GLIFOS[l.glifo]}" fill="none" stroke="#081D1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+}
+function h48(v){return 8+hashTxt(v.id||v.nome)%32}
+function capaFundo(v){const l=logoDe(v);return `background:repeating-linear-gradient(135deg,${l.cor} 0 26px,${l.cor2} 26px 52px)`}
+function glifoCanvas(ctx,v,cx,cy,tam){
+  const l=logoDe(v);
+  ctx.save();ctx.translate(cx-tam/2,cy-tam/2);ctx.scale(tam/24,tam/24);
+  ctx.translate(12,12);ctx.rotate(l.giro*Math.PI/180);ctx.translate(-12,-12);
+  ctx.strokeStyle="#081D1E";ctx.lineWidth=2;ctx.lineCap="round";ctx.lineJoin="round";ctx.stroke(new Path2D(GLIFOS[l.glifo]));ctx.restore();
 }
 async function abrirMinhas(){
   if(!logado())return abrirAuth("entrar");
@@ -4094,7 +4234,7 @@ function promptIA(frase,nome,nImgs){
   return `Você é a IA do Vitrine, um app que monta a página de comerciantes e autônomos de bairro no Brasil.
 A partir ${nImgs?"das fotos anexadas e ":""}da frase do comerciante, monte a página.${nImgs?"\nPrimeiro leia com atenção todo texto visível nas fotos (etiquetas, cardápio, placa, papel colado, letra à mão), depois entenda o que a foto mostra.":""}
 Responda APENAS com um objeto JSON válido, sem nenhum texto antes ou depois, exatamente neste formato:
-{"texto_lido": "o texto principal das fotos, como está, até 400 caracteres (num panfleto ou cardápio grande, só os produtos e preços em destaque; vazio se não houver)", "nome": "nome curto do negócio", "categoria": "uma destas chaves: ${Object.keys(CATS).join(", ")}", "descricao": "1 ou 2 frases simples e calorosas, até 180 caracteres", "itens": [{"nome": "produto ou serviço", "preco": 80, "origem": "foto | frase | estimado", "unidade": "a_partir | un | kg | hora | fixo"}], "atende_hoje": true, "horario": {"dias": [1, 2, 3, 4, 5], "abre": "08:00", "fecha": "18:00"}, "pagamentos": ["pix", "dinheiro", "cartao", "fiado"], "titulo_story": "chamada curta para story, até 30 caracteres", "sub_story": "complemento, até 50 caracteres", "perguntas_agendamento": ["2 ou 3 perguntas curtas que o comerciante faria a um cliente antes de agendar"], "fotos": [{"indice": 0, "tipo": "texto | produto | servico | fachada | outro"}]}
+{"texto_lido": "o texto principal das fotos, como está, até 400 caracteres (num panfleto ou cardápio grande, só os produtos e preços em destaque; vazio se não houver)", "nome": "nome curto do negócio", "categoria": "uma destas chaves: ${Object.keys(CATS).join(", ")}", "descricao": "1 ou 2 frases simples e calorosas, até 180 caracteres", "itens": [{"nome": "produto ou serviço", "preco": 80, "origem": "foto | frase | estimado", "unidade": "a_partir | un | kg | hora | fixo"}], "atende_hoje": true, "endereco": "rua e número ou ponto de referência, só se aparecer na foto ou na frase; senão vazio", "horario": {"dias": [1, 2, 3, 4, 5], "abre": "08:00", "fecha": "18:00"}, "pagamentos": ["pix", "dinheiro", "cartao", "fiado"], "titulo_story": "chamada curta para story, até 30 caracteres", "sub_story": "complemento, até 50 caracteres", "perguntas_agendamento": ["2 ou 3 perguntas curtas que o comerciante faria a um cliente antes de agendar"], "fotos": [{"indice": 0, "tipo": "texto | produto | servico | fachada | outro"}]}
 Regras:
 - Português do Brasil, tom simples e próximo, como se fosse um vizinho falando.
 - Se o comerciante informou um nome, use-o no nome do negócio (ex.: "Zé" + elétrica = "Zé Elétrica"). Se não informou, crie um nome simpático e curto.
@@ -4130,7 +4270,7 @@ function normalizarIA(r,frase,nome){
   let itens=Array.isArray(r.itens)?r.itens.map(i=>({nome:String((i&&i.nome)||"").trim().slice(0,40),preco:Math.round(Number(String(i&&i.preco).replace(",","."))*100)/100,origem:["foto","frase","estimado"].includes(i&&i.origem)?i.origem:"estimado",un:({a_partir:"apartir",un:"un",kg:"kg",hora:"hora",fixo:"fixo"})[i&&i.unidade]||"apartir"})).filter(i=>i.nome&&i.preco>0).slice(0,5):[];
   if(!itens.length)itens=base.itens;
   return {cat,nome:(String(r.nome||"").trim().slice(0,40))||base.nome,desc:(String(r.descricao||"").trim().slice(0,240))||base.desc,itens,
-    hoje:typeof r.atende_hoje==="boolean"?r.atende_hoje:base.hoje,...extrasRemotos({horario:r.horario,pag:r.pagamentos}),regiao:"Santa Adélia e região",
+    hoje:typeof r.atende_hoje==="boolean"?r.atende_hoje:base.hoje,...extrasRemotos({horario:r.horario,pag:r.pagamentos,endereco:r.endereco}),regiao:"Santa Adélia e região",
     storyTit:String(r.titulo_story||"").trim().slice(0,40)||null,storySub:String(r.sub_story||"").trim().slice(0,60)||null,textoLido:String(r.texto_lido||"").trim().slice(0,400),
     perguntas:(Array.isArray(r.perguntas_agendamento)?r.perguntas_agendamento:[]).map(p=>String(p||"").trim().slice(0,90)).filter(Boolean).slice(0,3),
     fotosIA:(Array.isArray(r.fotos)?r.fotos:[]).map(f=>({i:Number(f&&f.indice),tipo:String(f&&f.tipo||"")})).filter(f=>Number.isInteger(f.i)&&f.i>=0&&f.i<3),
