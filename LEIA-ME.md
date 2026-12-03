@@ -12,6 +12,8 @@ vitrine-site/
     ├── apagar.js          ← tira uma vitrine do mapa (moderação com senha, ou o próprio dono logado)
     ├── config.js          ← entrega ao navegador os dados públicos (contas, número do estande)
     ├── minhas.js          ← "Minhas vitrines" de quem entrou na conta
+    ├── editar.js          ← o dono edita a vitrine publicada (horário, fechado hoje, oferta do dia)
+    ├── pedidos.js         ← mural "Preciso de…"
     ├── plano.js           ← depois de trocar de plano, atualiza o plano gravado nas vitrines da conta
     ├── denunciar.js       ← recebe denúncias de vitrines e mensagens da Ouvidoria (com protocolo)
     ├── ouvidoria.js       ← painel do grupo: listar, resolver, arquivar e devolver vitrine ao mapa
@@ -94,6 +96,21 @@ Não precisa de configuração nova.
 - **3 denúncias abertas de pessoas diferentes** tiram a vitrine do mapa sozinhas. O IP nunca é guardado: só um resumo (hash) para contar pessoas diferentes.
 - **Moderação:** no **Telão → Moderar vitrines**, digite a senha e clique em **Carregar** (Denúncias e ouvidoria). Dá para marcar como **Resolvida**, **Arquivar**, **Reabrir** e **Devolver ao mapa** (devolve a vitrine e arquiva as denúncias dela).
 - Sem o banco, o site mostra o protocolo como demonstração e a mensagem fica só no navegador.
+
+## Fotos com muito texto (panfleto, encarte, cardápio)
+
+- A IA lê só as ofertas em destaque (3 a 5 itens) e não copia o panfleto inteiro.
+- As fotos vão com até 1500 px no lado maior, para dar para ler preço pequeno.
+- Se a resposta da IA vier cortada, o site mostra "Modo demonstração" e o log da Vercel diz `JSON da IA inválido max_tokens`.
+- Fora do site publicado (arquivo no computador), a foto **não é lida**. O resultado aparece como "Rascunho pronto, sem a IA", com um aviso amarelo: nome e itens são exemplos tirados da frase, não da foto.
+- Se no site publicado aparecer o aviso amarelo, ele mostra o motivo e o detalhe do erro (ex.: "Falta configurar ANTHROPIC_API_KEY na Vercel").
+
+## Novidades da v4 (o que configurar)
+
+- **SQL:** rode o `supabase.sql` inteiro de novo no SQL Editor (pode repetir). Ele cria o bloco **7** (tabela `pedidos`, do mural "Preciso de…") e o bloco **8** (resposta às avaliações). Sem eles o site funciona, mas o mural e as respostas ficam só no aparelho.
+- **Arquivos novos na raiz:** `manifest.webmanifest`, `sw.js` e os ícones `icone-*.png` (para instalar na tela inicial). Suba junto com o resto.
+- **Rotas novas:** `api/editar.js` (o dono edita a vitrine, fechado hoje, oferta do dia) e `api/pedidos.js` (mural).
+- **Caderninho de fiado:** fica só no celular de quem anota (localStorage). Nada vai para o servidor.
 
 ## Contas (e-mail e senha)
 

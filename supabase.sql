@@ -67,3 +67,25 @@ create index if not exists avaliacoes_vitrine on public.avaliacoes (vitrine_id, 
 alter table public.avaliacoes enable row level security;
 grant select, insert, update on public.avaliacoes to service_role;
 grant usage, select on all sequences in schema public to service_role;
+
+-- 7. Mural "Preciso de…": pedidos dos moradores (o WhatsApp só aparece para quem tem vitrine).
+--    Pode rodar só este bloco se o resto já foi rodado antes.
+create table if not exists public.pedidos (
+  id          bigint generated always as identity primary key,
+  cat         text not null default 'outros',
+  texto       text not null,
+  regiao      text,
+  zap         text,
+  autor_id    uuid references auth.users(id) on delete set null,
+  oculto      boolean not null default false,
+  criado_em   timestamptz not null default now()
+);
+create index if not exists pedidos_recentes on public.pedidos (criado_em desc) where not oculto;
+alter table public.pedidos enable row level security;
+grant select, insert, update on public.pedidos to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
+-- 8. Resposta do comerciante às avaliações.
+--    Pode rodar só este bloco se o resto já foi rodado antes.
+alter table public.avaliacoes add column if not exists resposta text;
+alter table public.avaliacoes add column if not exists resposta_em timestamptz;

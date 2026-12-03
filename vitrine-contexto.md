@@ -220,6 +220,7 @@ Um site que funciona no PC e no navegador do celular, sem app.
 | Áudio, painel Pro, depoimentos | Simulados ou de exemplo, sinalizados na tela |
 | Conta | **E-mail e senha** (Supabase Auth), com plano escolhido no cadastro (sem cobrança no protótipo). Sem conta: tela de entrada com criar conta, entrar, planos e modo visitante (vê o mapa, chama no WhatsApp, denuncia). Criar vitrine, agendar, avaliar e painel pedem conta. Sem servidor: modo demonstração, sinalizado. Google opcional (`LOGIN_GOOGLE=1`). A página institucional antiga virou "Sobre o projeto" (#sobre), para a banca. |
 | Recursos por plano | Básico: 3 vitrines/mês. Pro: 5/mês e painel (bloqueado no Básico, com botão de upgrade). Premium: ilimitado, destaque no mapa (primeiro na lista, selo e pino dourado) e agendamento com perguntas personalizadas pela IA. Upgrade simulado, sem cobrança, libera na hora; limite conferido também no servidor. |
+| v4 · comodidades | Morador: favoritos, compartilhar, filtros à vista, vistos, aberto agora, mural "Preciso de…". Comerciante: gerenciar (fechado hoje/férias, oferta do dia no Pro), editar, baixar story/post, cartaz com QR, responder avaliações, caderninho de fiado (só no aparelho). 9 categorias novas; agendamento com perguntas por plano. Interface: aviso antes de sair, Desfazer, A+, instalar na tela inicial, aviso sem conexão. |
 | Pagamento | Fora do protótipo |
 
 ### 7.5 Vitrines de exemplo
