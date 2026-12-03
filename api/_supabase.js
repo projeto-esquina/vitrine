@@ -134,6 +134,8 @@ function limparExtras(v) {
     status: ["aberto", "fechado_hoje", "ferias"].includes(v.status) ? v.status : "aberto",
     statusEm: /^\d{4}-\d{2}-\d{2}$/.test(v.statusEm || "") ? v.statusEm : null,
     oferta,
+    endereco: String(v.endereco || "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, 120),
+    domicilio: v.domicilio === true,
   };
 }
 
