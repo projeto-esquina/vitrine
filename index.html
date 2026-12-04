@@ -1202,6 +1202,29 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
 
 .campo-erro{display:block;color:#B42318;font-weight:700;font-size:13px;margin-top:6px}.campo-erro:empty{display:none}:root[data-tema="escuro"] .campo-erro{color:#FDA29B}input[aria-invalid="true"]{border-color:#B42318!important}
 .aviso-demo{display:grid;gap:6px;margin-top:14px;max-width:640px;padding:14px 16px;border-radius:16px;background:#FFF4E5;border:1px solid #F5C979;color:#5C3B00;font-size:15px;line-height:1.4}.aviso-demo b{font-size:16px}.aviso-demo p{margin:0}.aviso-demo small{opacity:.8}.aviso-demo .btn{justify-self:start;margin-top:4px;min-height:44px}:root[data-tema="escuro"] .aviso-demo{background:#2B2210;border-color:#7A5A1A;color:#FBE3B3}
+.doc{max-width:720px;margin:0 auto;padding:24px var(--gut-r) 60px var(--gut);line-height:1.6}
+.doc-volta{display:inline-block;margin-bottom:14px}
+.doc h1{font-size:clamp(32px,6vw,46px);letter-spacing:-.025em;margin:6px 0 12px}
+.doc h2{font-size:22px;letter-spacing:-.01em;margin:32px 0 8px;scroll-margin-top:90px}
+.doc h3{font-size:17px;margin:18px 0 6px}
+.doc p,.doc li{font-size:16px;color:var(--texto)}
+.doc ul{padding-left:22px;display:grid;gap:6px;margin:8px 0}
+.doc a,.doc .lk{color:var(--violeta-txt);font-weight:700}
+.doc .lk{background:none;border:0;padding:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-align:left}
+.doc-aviso{padding:14px 16px;border-radius:14px;background:var(--sup-2);border:1px solid var(--linha);font-size:15px!important;color:var(--texto-2)!important}
+.doc-indice{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 6px;font-size:14px}
+.doc-indice .lk{text-decoration:none}
+.doc-tab{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+.doc-tab th,.doc-tab td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid var(--linha)}
+.doc-tab th{font-size:13px;color:var(--texto-2);text-transform:uppercase;letter-spacing:.04em}
+.doc-fim{margin-top:28px}
+.auth-aceite{align-items:flex-start;margin-top:0;font-weight:500;line-height:1.4}
+.auth-aceite input{margin-top:1px;flex:none}
+.auth-aceite a{color:var(--violeta-txt);font-weight:700}
+.criar-priv{display:block;margin-top:10px;max-width:520px}
+.criar-priv a{color:var(--violeta-txt);font-weight:700}
+@media (max-width:520px){.doc-tab thead{display:none}.doc-tab td{display:block;border:0;padding:4px 0}.doc-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--linha)}.doc-tab td:last-child{color:var(--texto-2);font-size:14px}}
+
 
 /* ===== v4 · comodidades ===== */
 html.letra-g body{zoom:1.15}
@@ -1516,7 +1539,7 @@ html.letra-g body{zoom:1.15}
       </div>
 
       <div class="ent-rod">
-        <a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#telao">Telão da feira</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button>
+        <a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><a href="#telao">Telão da feira</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button>
         <span class="fim">Protótipo · UFABC · Feira EI2026</span>
       </div>
     </div>
@@ -1542,7 +1565,7 @@ html.letra-g body{zoom:1.15}
     <div class="casa-faixa" id="casa-faixa"></div>
     <div class="casa-sec"><h2>Novidades no bairro</h2><a href="#mapa" class="link-btn">Ver no mapa →</a></div>
     <div class="casa-novas" id="casa-novas"></div>
-    <div class="casa-rodape"><a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button></div>
+    <div class="casa-rodape"><a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button></div>
   </div>
 </section>
 
@@ -1788,11 +1811,122 @@ html.letra-g body{zoom:1.15}
     <div class="l-rodape-top">
       <div><span class="logo" data-logo></span><p class="marca">O comércio local nunca teve tanta visibilidade.</p></div>
       <div><h4>Navegação</h4><ul><li><button class="lk" data-ir="como-funciona">Como funciona</button></li><li><button class="lk" data-ir="por-que">Por que funciona</button></li><li><button class="lk" data-ir="planos">Planos</button></li><li><button class="lk" data-ir="feira">Na feira</button></li><li><button class="lk" data-ir="duvidas">Perguntas frequentes</button></li></ul></div>
-      <div><h4>Produto</h4><ul><li><a href="#mapa">Mapa do bairro</a></li><li><a href="#criar">Criar minha vitrine</a></li><li><a href="#telao">Telão da feira</a></li><li><a href="#painel">Painel Pro (exemplo)</a></li><li><button class="lk" data-ouvidoria>Ouvidoria e denúncias</button></li></ul></div>
+      <div><h4>Produto</h4><ul><li><a href="#mapa">Mapa do bairro</a></li><li><a href="#criar">Criar minha vitrine</a></li><li><a href="#telao">Telão da feira</a></li><li><a href="#painel">Painel Pro (exemplo)</a></li><li><a href="#privacidade">Política de privacidade</a></li><li><a href="#termos">Termos de uso</a></li><li><button class="lk" data-ouvidoria>Ouvidoria e denúncias</button></li></ul></div>
     </div>
     <div class="l-rodape-base"><span>Protótipo · UFABC · ESMA002-23 Inovações para Engenharia · Feira EI2026</span><button class="lk" data-ir="topo" style="font-size:12px">Voltar ao topo ↑</button></div>
   </div></footer>
   <button class="l-ajuda" id="l-ajuda" type="button" data-ir="duvidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Precisa de ajuda?</button>
+</section>
+
+
+<!-- POLÍTICA DE PRIVACIDADE -->
+<section class="view v-doc" id="v-privacidade" hidden>
+  <article class="doc">
+    <a href="#inicio" class="link-btn doc-volta">← Voltar</a>
+    <span class="rotulo">Versão 1 · 4 de dezembro de 2026</span>
+    <h1>Política de privacidade</h1>
+    <p class="doc-aviso">O Vitrine é um protótipo acadêmico da disciplina ESMA002-23 Inovações para Engenharia (UFABC). Este texto explica de forma simples como tratamos seus dados. Antes de qualquer uso comercial, ele deve ser revisado por um profissional de direito.</p>
+    <nav class="doc-indice" aria-label="Nesta página"><button type="button" class="lk" data-rolar="pv-quem">Quem somos</button><button type="button" class="lk" data-rolar="pv-dados">Dados que coletamos</button><button type="button" class="lk" data-rolar="pv-para">Para que usamos</button><button type="button" class="lk" data-rolar="pv-compart">Com quem compartilhamos</button><button type="button" class="lk" data-rolar="pv-aparelho">O que fica só no seu aparelho</button><button type="button" class="lk" data-rolar="pv-tempo">Por quanto tempo</button><button type="button" class="lk" data-rolar="pv-direitos">Seus direitos</button><button type="button" class="lk" data-rolar="pv-seguranca">Segurança</button></nav>
+
+    <h2 id="pv-quem">1. Quem somos</h2>
+    <p>O Vitrine é um mapa de comércio e serviços do bairro, feito por estudantes da UFABC para a Feira EI2026. A equipe do projeto é a responsável (controladora) pelos dados tratados no site. Para falar com a gente sobre seus dados, use a <button type="button" class="lk" data-ouvidoria="dados">Ouvidoria, opção “Meus dados (LGPD)”</button>.</p>
+
+    <h2 id="pv-dados">2. Dados que coletamos</h2>
+    <h3>Quando você cria uma conta</h3>
+    <ul><li>Nome, e-mail e o plano escolhido.</li><li>Sua senha é guardada cifrada pelo serviço de login (Supabase). A equipe não tem acesso a ela.</li><li>Se você entrar com o Google, recebemos nome e e-mail da sua conta Google.</li></ul>
+    <h3>Quando você cria uma vitrine</h3>
+    <ul><li>Nome do negócio, descrição, itens e preços, fotos, WhatsApp, horário, formas de pagamento e a posição que você marcou no mapa.</li><li>Endereço ou ponto de referência, <b>só se você preencher</b>. Se deixar em branco, a vitrine mostra apenas o bairro.</li><li>As fotos e a frase que você escreve são enviadas à inteligência artificial (Claude, da Anthropic) para ler os textos e montar a vitrine.</li></ul>
+    <h3>Quando você usa o site</h3>
+    <ul><li><b>Avaliações:</b> nota, comentário e primeiro nome (opcional).</li><li><b>Mural “Preciso de…”:</b> o pedido, a categoria e, se você quiser, seu WhatsApp. O número aparece só para quem tem vitrine no mapa, para poder te responder.</li><li><b>Denúncias e Ouvidoria:</b> o que você escrever e um contato, se você quiser deixar.</li><li><b>Proteção contra abuso:</b> o endereço de internet (IP) de quem avalia, denuncia ou publica é guardado só como um código embaralhado, que não permite saber quem você é. Ele serve para evitar avaliações repetidas e uso abusivo.</li></ul>
+    <p>Não usamos cookies de propaganda nem rastreadores de anúncios, e não vendemos dados.</p>
+
+    <h2 id="pv-para">3. Para que usamos</h2>
+    <table class="doc-tab"><thead><tr><th>Uso</th><th>Base na LGPD</th></tr></thead><tbody>
+      <tr><td>Criar sua conta, publicar e mostrar sua vitrine no mapa, agendar e avaliar</td><td>Execução do serviço que você pediu (art. 7º, V)</td></tr>
+      <tr><td>Checagem de golpes, denúncias, limites contra abuso e segurança das contas</td><td>Legítimo interesse e proteção dos usuários (art. 7º, IX)</td></tr>
+      <tr><td>Mostrar seu WhatsApp no mural para quem tem vitrine</td><td>Seu consentimento, ao preencher o campo (art. 7º, I)</td></tr>
+      <tr><td>Responder pedidos da Ouvidoria e cumprir a lei</td><td>Obrigação legal e exercício de direitos (art. 7º, II e VI)</td></tr>
+    </tbody></table>
+
+    <h2 id="pv-compart">4. Com quem compartilhamos</h2>
+    <p>Usamos serviços de terceiros para o site funcionar. Eles tratam os dados só para prestar esse serviço:</p>
+    <ul><li><b>Vercel:</b> hospedagem do site.</li><li><b>Supabase:</b> banco de dados, fotos e login.</li><li><b>Anthropic (Claude):</b> leitura das fotos e escrita da vitrine.</li><li><b>Google:</b> só se você escolher entrar com o Google.</li><li><b>jsDelivr:</b> entrega de bibliotecas usadas pelo site.</li></ul>
+    <p>Esses serviços podem guardar dados em servidores fora do Brasil. Quando você toca em “Chamar no WhatsApp” ou “Abrir no mapa”, você sai do Vitrine e passa a valer a política do WhatsApp ou do Google Maps.</p>
+    <p><b>O que é público:</b> tudo o que está na vitrine (inclusive WhatsApp e endereço, se preenchidos), as avaliações com o primeiro nome e a resposta do comerciante.</p>
+
+    <h2 id="pv-aparelho">5. O que fica só no seu aparelho</h2>
+    <p>Algumas coisas ficam guardadas apenas no navegador do seu celular ou computador e não são enviadas para nós: favoritos, vitrines vistas, tema escuro, letra maior e o <b>Caderninho de fiado</b>, com nomes, valores e telefones dos seus clientes. Se você limpar os dados do navegador ou trocar de aparelho, essas informações somem.</p>
+
+    <h2 id="pv-tempo">6. Por quanto tempo guardamos</h2>
+    <ul><li><b>Vitrine:</b> enquanto estiver no mapa. Quando você toca em “Tirar do mapa”, ela deixa de aparecer na hora.</li><li><b>Conta:</b> até você pedir para apagar.</li><li><b>Denúncias e Ouvidoria:</b> até 6 meses depois de resolvidas.</li><li>Por ser um protótipo, a base de dados pode ser apagada ao fim do projeto. Avisaremos no site antes.</li></ul>
+
+    <h2 id="pv-direitos">7. Seus direitos</h2>
+    <p>Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados, acesso a eles, correção, anonimização ou exclusão, portabilidade, informação sobre com quem compartilhamos e revogação do consentimento.</p>
+    <p>Muita coisa você faz sozinho: editar ou tirar sua vitrine do mapa em <b>Minhas vitrines</b>. Para o resto, inclusive <b>apagar a conta</b>, use a <button type="button" class="lk" data-ouvidoria="dados">Ouvidoria, opção “Meus dados (LGPD)”</button>. Você recebe um número de protocolo e respondemos em até 15 dias. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h2 id="pv-seguranca">8. Segurança</h2>
+    <p>As chaves de acesso ficam só no servidor, o banco tem regras de acesso por usuário, o site usa conexão segura (HTTPS) e senhas não ficam visíveis para a equipe. Nenhum sistema é 100% seguro. Se acontecer um incidente que possa te afetar, avisaremos no site.</p>
+
+    <h2>9. Idade</h2>
+    <p>O Vitrine é para maiores de 18 anos.</p>
+
+    <h2>10. Mudanças</h2>
+    <p>Se esta política mudar, atualizamos a data no topo e avisamos no site.</p>
+    <p class="doc-fim">Veja também os <a href="#termos">Termos de uso</a>.</p>
+  </article>
+</section>
+
+<!-- TERMOS DE USO -->
+<section class="view v-doc" id="v-termos" hidden>
+  <article class="doc">
+    <a href="#inicio" class="link-btn doc-volta">← Voltar</a>
+    <span class="rotulo">Versão 1 · 4 de dezembro de 2026</span>
+    <h1>Termos de uso</h1>
+    <p class="doc-aviso">O Vitrine é um protótipo acadêmico da disciplina ESMA002-23 Inovações para Engenharia (UFABC). Ao usar o site, você concorda com estas regras. Antes de qualquer uso comercial, elas devem ser revisadas por um profissional de direito.</p>
+
+    <h2>1. O que é o Vitrine</h2>
+    <p>Um mapa do comércio e dos serviços do bairro. O comerciante tira uma foto, a inteligência artificial monta a vitrine, e os vizinhos encontram, avaliam e chamam pelo WhatsApp. O Vitrine <b>aproxima as pessoas</b>: não vende, não entrega, não recebe pagamentos e não presta os serviços anunciados.</p>
+
+    <h2>2. Sua conta</h2>
+    <ul><li>Você precisa ter 18 anos ou mais.</li><li>Use dados verdadeiros e guarde sua senha. O que for feito com a sua conta é responsabilidade sua.</li><li>Sem conta, dá para ver o mapa como visitante. Criar vitrine, agendar, avaliar e pedir no mural pedem conta.</li></ul>
+
+    <h2>3. Planos</h2>
+    <p>Os planos Básico, Pro e Premium e os preços mostrados são parte do protótipo. <b>Nenhum plano é cobrado</b> durante o protótipo, e os recursos de cada plano podem mudar. Se um dia houver cobrança, ela só acontecerá com aviso e aceite prévios.</p>
+
+    <h2>4. Regras para vitrines</h2>
+    <p>O comerciante é responsável pelo que anuncia e pelo serviço que presta, inclusive pelas regras do Código de Defesa do Consumidor. É proibido anunciar:</p>
+    <ul><li>produtos ou serviços ilegais, armas, drogas, medicamentos que exigem receita, animais silvestres ou produtos falsificados;</li><li>conteúdo enganoso: preço falso, promessa que não vai cumprir, ou pedido de pagamento adiantado fora do que foi combinado;</li><li>fotos, marcas ou textos de outras pessoas sem autorização;</li><li>dados pessoais de terceiros;</li><li>conteúdo ofensivo, discriminatório, violento ou sexual.</li></ul>
+
+    <h2>5. Textos feitos pela IA</h2>
+    <p>A inteligência artificial pode errar ao ler fotos e montar textos. <b>Confira nome, itens e preços antes de publicar.</b> Preços marcados como “estimado” não vieram da sua foto nem da sua frase. A checagem de golpes é uma ajuda automática: não garante que um anúncio é seguro.</p>
+
+    <h2>6. Negociação entre morador e comerciante</h2>
+    <p>Preço, pagamento, entrega, prazo e garantia são combinados diretamente entre vocês, fora do Vitrine. Antes de pagar adiantado, leia as dicas de segurança de cada vitrine. Se algo der errado, use <b>Denunciar</b> na vitrine ou a <button type="button" class="lk" data-ouvidoria="reclamacao">Ouvidoria</button>.</p>
+
+    <h2>7. Avaliações e respostas</h2>
+    <p>Avalie só o que você viveu de verdade. Podemos remover avaliações falsas, repetidas ou ofensivas. O comerciante pode responder publicamente, com respeito.</p>
+
+    <h2>8. Denúncias e moderação</h2>
+    <p>Podemos tirar do mapa, sem aviso prévio, vitrines com sinais de golpe ou que recebam denúncias de pessoas diferentes, e podemos bloquear contas que quebrem estas regras. Quem teve a vitrine tirada do mapa pode pedir revisão pela Ouvidoria.</p>
+
+    <h2>9. Caderninho de fiado</h2>
+    <p>O caderninho é uma ferramenta de anotação que fica só no aparelho do comerciante. Ele não é título de cobrança e o Vitrine não confere os valores. Cobre com educação e em particular: o Código de Defesa do Consumidor proíbe expor quem deve ao ridículo ou a constrangimento.</p>
+
+    <h2>10. Mural “Preciso de…”</h2>
+    <p>Escreva só o que você precisa, sem dados de outras pessoas, links ou propaganda. O WhatsApp que você deixar aparece só para quem tem vitrine no mapa.</p>
+
+    <h2>11. Seu conteúdo</h2>
+    <p>Fotos e textos continuam sendo seus. Ao publicar, você autoriza o Vitrine a mostrá-los no site, no telão da feira e nas artes de divulgação geradas para você, enquanto a vitrine estiver no mapa.</p>
+
+    <h2>12. Disponibilidade</h2>
+    <p>Por ser um protótipo, o site pode ficar fora do ar, mudar ou perder dados, e pode ser encerrado ao fim do projeto. Não guarde no Vitrine informações que você não pode perder.</p>
+
+    <h2>13. Privacidade</h2>
+    <p>O uso dos seus dados está explicado na <a href="#privacidade">Política de privacidade</a>.</p>
+
+    <h2>14. Mudanças e lei aplicável</h2>
+    <p>Se estes termos mudarem, atualizamos a data no topo e avisamos no site. Valem as leis do Brasil, incluindo o Código de Defesa do Consumidor, o Marco Civil da Internet e a LGPD.</p>
+  </article>
 </section>
 
 <!-- MAPA -->
@@ -1878,6 +2012,7 @@ html.letra-g body{zoom:1.15}
       </div>
       <div class="criar-acoes">
         <button class="btn btn-amarelo" id="btn-criar">Criar minha vitrine</button>
+        <small class="dica criar-priv">A foto e a frase vão para a IA montar a vitrine. Ao publicar, você segue os <a href="#termos" target="_blank" rel="noopener">Termos de uso</a>. Veja a <a href="#privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</small>
         <span class="dica" id="criar-erro"></span>
         <p class="conta-aviso" id="conta-aviso" hidden></p>
         <div class="cota" id="cota" hidden></div>
@@ -2845,6 +2980,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
       </fieldset>
       <div class="so-cad plano-resumo" id="plano-resumo" aria-live="polite">${resumoPlano(planoSel)}</div>
       <p class="dica so-cad auth-nota">Protótipo: nenhum plano é cobrado. Dá para trocar depois em Minhas vitrines.</p>
+      <label class="chk so-cad auth-aceite"><input type="checkbox" id="au-aceite"><span>Tenho 18 anos ou mais e concordo com os <a href="#termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="#privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
       <p class="auth-erro" id="auth-erro" role="alert"></p>
       <button type="submit" class="btn btn-agua auth-enviar" id="auth-enviar">Criar conta</button>
       <p class="dica so-ent auth-esqueci">Esqueceu a senha? Fale com a equipe no estande.</p>
@@ -2880,6 +3016,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
     if(m==="cadastro"&&nome.length<2){erro("Escreva seu nome.");f.nome.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro("Confira o e-mail.");f.email.focus();return}
     if(pw.length<6){erro("A senha precisa ter pelo menos 6 caracteres.");senha.focus();return}
+    if(m==="cadastro"&&!$("#au-aceite").checked){erro("Para criar a conta, marque que concorda com os Termos de uso e a Política de privacidade.");$("#au-aceite").focus();return}
     const btn=$("#auth-enviar"),txt=btn.textContent;btn.disabled=true;btn.textContent=m==="cadastro"?"Criando conta…":"Entrando…";
     try{
       await contaPronta;
@@ -3398,7 +3535,7 @@ async function abrirMural({texto=""}={}){
     ${estaLogado()?`<form class="mural-form" id="mural-form">
       <div class="campo"><label for="mu-cat">Tipo de serviço</label><select id="mu-cat">${Object.entries(CATS).map(([id,c])=>`<option value="${id}"${(catPal?catPal[0]:"outros")===id?" selected":""}>${esc(c.r)}</option>`).join("")}</select></div>
       <div class="campo"><label for="mu-txt">O que você precisa?</label><textarea id="mu-txt" maxlength="160" rows="2" placeholder="Ex.: chaveiro pra abrir o portão ainda hoje">${esc(texto)}</textarea></div>
-      <div class="campo"><label for="mu-zap">Seu WhatsApp (opcional)</label><input id="mu-zap" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 98888-1234"><small class="dica">Só quem tem vitrine no Vitrine vê seu número, para te responder.</small><small class="campo-erro" id="mu-erro" role="alert"></small></div>
+      <div class="campo"><label for="mu-zap">Seu WhatsApp (opcional)</label><input id="mu-zap" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 98888-1234"><small class="dica">Só quem tem vitrine no Vitrine vê seu número, para te responder. <a href="#privacidade" target="_blank" rel="noopener">Privacidade</a></small><small class="campo-erro" id="mu-erro" role="alert"></small></div>
       <button type="submit" class="btn btn-agua">Publicar pedido</button></form>`
     :`<div class="aval-entrar"><b>Entre para pedir no mural.</b><p class="dica">Assim cada pedido tem uma pessoa de verdade por trás.</p><div class="aval-entrar-acoes"><button type="button" class="btn btn-azul" data-auth="cadastro">Criar conta</button><button type="button" class="btn btn-fantasma" data-auth="entrar">Entrar</button></div></div>`}
     <h3 class="mural-tit">Pedidos recentes</h3><div id="mural-lista"><p class="dica">Carregando…</p></div></div>`);
@@ -3755,6 +3892,7 @@ document.addEventListener("click",async e=>{
   const fdl=e.target.closest("[data-fiado-del]");if(fdl){e.preventDefault();fiadoApagar(fdl.dataset.fiadoDel);return}
   const fac=e.target.closest("[data-fiado-apagar-cli]");if(fac){e.preventDefault();fiadoApagarCliente(fac.dataset.fiadoApagarCli);return}
   const rsp=e.target.closest("[data-responder]");if(rsp){e.preventDefault();abrirResposta(rsp);return}
+  const rl=e.target.closest("[data-rolar]");if(rl){e.preventDefault();document.getElementById(rl.dataset.rolar)?.scrollIntoView({behavior:"smooth",block:"start"});return}
   if(e.target.closest("[data-instalar]")){e.preventDefault();instalarApp();return}
   if(e.target.closest("#btn-letra")){const on=!document.documentElement.classList.contains("letra-g");aplicarLetra(on);try{localStorage.setItem("vitrine-letra",on?"1":"0")}catch(err){}toast(on?"Letra maior ligada.":"Letra no tamanho normal.");return}
   const up=e.target.closest("[data-upgrade]");
@@ -4096,7 +4234,7 @@ if(COM_SERVIDOR){
 }
 
 /* ---------- Rotas ---------- */
-const VIEWS=["inicio","mapa","criar","telao","painel","sobre"];
+const VIEWS=["inicio","mapa","criar","telao","painel","sobre","privacidade","termos"];
 /* Sem conta: criar vitrine e painel pedem conta; o mapa abre como visitante. */
 const PRECISA_CONTA={criar:"Crie sua conta grátis para montar sua vitrine. Leva 30 segundos.",painel:"Entre na sua conta para ver o painel do seu negócio."};
 function rota(reaplicar){
