@@ -1224,6 +1224,7 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
 .criar-priv{display:block;margin-top:10px;max-width:520px}
 .criar-priv a{color:var(--violeta-txt);font-weight:700}
 @media (max-width:520px){.doc-tab thead{display:none}.doc-tab td{display:block;border:0;padding:4px 0}.doc-tab tr{display:block;padding:10px 0;border-bottom:1px solid var(--linha)}.doc-tab td:last-child{color:var(--texto-2);font-size:14px}}
+.auth-google-aceite{display:block;margin-top:-6px;text-align:center;line-height:1.4}.auth-google-aceite a{color:var(--violeta-txt);font-weight:700}
 
 
 /* ===== v4 · comodidades ===== */
@@ -2986,6 +2987,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
       <p class="dica so-ent auth-esqueci">Esqueceu a senha? Fale com a equipe no estande.</p>
       <div class="auth-ou" id="auth-ou" hidden><span>ou</span></div>
       <button type="button" class="btn btn-fantasma auth-google" id="auth-google" data-google hidden>${G_LOGO} Continuar com o Google</button>
+      <small class="dica auth-google-aceite" id="auth-google-aceite" hidden>Ao continuar com o Google, você declara ter 18 anos ou mais e concorda com os <a href="#termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="#privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</small>
       <p class="aviso-sim auth-demo" id="auth-demo" hidden>Modo demonstração: sem servidor de contas, qualquer e-mail e senha entram. A senha não é guardada e a conta fica só neste aparelho.</p>
     </form></div>`);
   pendente=depois;
@@ -3005,7 +3007,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
   }));
   $("#auth").dataset.plano=planoSel;
   $("#au-olho").onclick=()=>{const ver=senha.type==="password";senha.type=ver?"text":"password";$("#au-olho").textContent=ver?"Ocultar":"Mostrar";$("#au-olho").setAttribute("aria-pressed",ver)};
-  const extras=()=>{const d=$("#auth-demo");if(!d)return;d.hidden=modoConta!=="demo";$("#auth-google").hidden=$("#auth-ou").hidden=!(comGoogle&&modoConta==="real")};
+  const extras=()=>{const d=$("#auth-demo");if(!d)return;d.hidden=modoConta!=="demo";$("#auth-google").hidden=$("#auth-ou").hidden=$("#auth-google-aceite").hidden=!(comGoogle&&modoConta==="real")};
   extras();contaPronta.then(extras);
   f.onsubmit=async ev=>{
     ev.preventDefault();
