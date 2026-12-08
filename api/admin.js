@@ -5,11 +5,12 @@
 //   acao "plano"    → { id, plano } troca o plano de uma conta (e das vitrines dela)
 //   acao "excluir"  → { id } tira as vitrines da conta do mapa e apaga a conta
 //   acao "vitrine"  → { id, oculta } tira do mapa ou devolve uma vitrine
+//   acao "editar"   → { id, vitrine } o admin edita qualquer vitrine (modo admin no app)
 //   acao "manifestacoes" → denúncias e ouvidoria; "manifestacao" { id, status }; "restaurar" { vitrine_id }
 // (Antes a moderação ficava no Telão, com a rota /api/ouvidoria: agora tudo passa por aqui, com login de admin.)
 // Quem é admin: conta logada com e-mail em ADMIN_EMAILS (Vercel, separados por vírgula).
 // Enquanto ADMIN_EMAILS não existir: conta logada + a senha do grupo (MODERACAO_SENHA).
-const { configurado, banco, excedeu, ipDe, corpo, senhaConfere, usuarioDoToken, diagnosticar, LIMITE_VITRINES, inicioMesISO } = require("./_supabase");
+const { configurado, banco, excedeu, ipDe, corpo, senhaConfere, usuarioDoToken, diagnosticar, LIMITE_VITRINES, inicioMesISO, limparVitrine } = require("./_supabase");
 
 const URL_BASE = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const CHAVE = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || "";
@@ -174,6 +175,20 @@ module.exports = async function handler(req, res) {
       await banco(`vitrines?id=eq.${vid}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ oculta: false }) });
       await banco(`manifestacoes?vitrine_id=eq.${vid}&tipo=eq.denuncia&status=eq.aberta`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ status: "arquivada" }) });
       return res.status(200).json({ ok: true });
+    }
+
+    if (b.acao === "editar") {
+      const id = String(b.id || "");
+      if (!/^v[a-z0-9]{4,20}$/.test(id)) return res.status(400).json({ erro: "Vitrine inválida" });
+      const atual = (await banco(`vitrines?select=dados&id=eq.${id}`) || [])[0];
+      if (!atual) return res.status(404).json({ erro: "Essa vitrine não existe mais" });
+      const anterior = atual.dados || {};
+      const dados = limparVitrine({ ...anterior, ...(b.vitrine || {}) });
+      if (!dados) return res.status(400).json({ erro: "Deixe pelo menos um item com preço" });
+      dados.plano = anterior.plano || "gratis";
+      if (dados.plano === "gratis") dados.oferta = null;
+      await banco(`vitrines?id=eq.${id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ dados }) });
+      return res.status(200).json({ ok: true, dados });
     }
 
     if (b.acao === "vitrine") {

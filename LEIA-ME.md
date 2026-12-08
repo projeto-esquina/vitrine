@@ -170,6 +170,13 @@ O botão **Continuar com o Google** só aparece com a variável `LOGIN_GOOGLE=1`
 | `Error 400: redirect_uri_mismatch` | A redirect URI no Google não é idêntica à Callback URL do Supabase |
 | "Acesso bloqueado: app em teste" | O app está em Testing: publique em Audience |
 
+### Modo admin dentro do app (v5.0)
+
+Quem é admin vê o selo **Modo admin** no topo do app. Na vitrine aberta aparece uma barra com **Editar vitrine**, **Ver denúncias** e **Tirar do mapa**. Tocar no selo abre o painel ou esconde os controles.
+
+- **Com `ADMIN_EMAILS`:** entrou com um desses e-mails, o modo admin liga sozinho.
+- **Sem `ADMIN_EMAILS`:** abra `#admin`, digite a senha do grupo (`MODERACAO_SENHA`) e o modo admin liga nesta aba. A senha fica só na memória da aba: ao recarregar, digite de novo.
+
 ## Mapa real (v4.5)
 
 Não precisa de configuração nem de chave.

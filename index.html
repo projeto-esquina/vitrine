@@ -1814,6 +1814,21 @@ html.ver-landing .casa{display:none!important}
   .mapa.mapa-real{height:44vh;min-height:300px}
   .mapa-painel .busca{margin-top:4px!important}
 }
+
+/* v5.0 · modo admin no app */
+.modo-admin-bt{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 10px;border-radius:99px;border:0;background:#F5C979;color:#081D1E;font:inherit;font-weight:800;font-size:13px;cursor:pointer;flex:none}
+.modo-admin-bt svg{width:17px;height:17px}
+.modo-admin-bt.desligado{background:transparent;color:var(--top-txt-2);border:1.5px dashed var(--top-btn-borda)}
+@media (max-width:520px){.modo-admin-bt span{display:none}.modo-admin-bt{padding:0 9px}}
+.adm-barra{grid-column:1/-1;display:grid;gap:10px;padding:12px 14px;border-radius:16px;background:rgba(245,201,121,.16);border:1.5px solid rgba(217,169,63,.55);margin-bottom:4px}
+.adm-barra-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8A5A00}
+:root[data-tema="escuro"] .adm-barra-tag{color:#F5C979}
+.adm-barra-tag svg{width:16px;height:16px}
+.adm-barra-txt{font-size:14px;color:var(--texto-2)}
+.adm-barra-acoes{display:flex;flex-wrap:wrap;gap:8px}
+.adm-barra-den{display:grid;gap:8px}
+.adm-den-item{padding:10px 12px;border-radius:12px;background:var(--sup);border:1px solid var(--linha);font-size:14px}
+.adm-den-item b{display:block}.adm-den-item span{font-size:12.5px;color:var(--texto-2)}.adm-den-item p{margin:6px 0 0}
 </style>
 <script>try{if(localStorage.getItem("vitrine-letra")==="1")document.documentElement.classList.add("letra-g")}catch(e){}</script>
 <script>(function(){var l=false,v=false;try{if(localStorage.getItem("vitrine-conta-demo"))l=true;else for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||"")){l=true;break}}}catch(e){}try{v=sessionStorage.getItem("vitrine-visitante")==="1"}catch(e){}var c=document.documentElement.classList;c.add(l?"logado":"deslogado");if(!l&&v)c.add("visitante")})()</script>
@@ -1829,7 +1844,7 @@ html.ver-landing .casa{display:none!important}
       <a href="#criar" data-v="criar" class="cta">Criar minha vitrine</a>
     </nav>
     <nav class="lp-nav" aria-label="Nesta página"><button type="button" data-ir="como-funciona">Como funciona</button><button type="button" data-ir="por-que">Por que funciona</button><button type="button" data-ir="planos">Planos</button><button type="button" data-ir="feira">Na feira</button><button type="button" data-ir="duvidas">Dúvidas</button></nav>
-    <div class="top-dir"><button type="button" class="btn-entrar" id="btn-entrar">Entrar</button><button type="button" class="btn-criar-conta" id="btn-criar-conta" data-auth="cadastro">Criar conta</button><button type="button" class="conta-btn" id="conta-btn" hidden aria-label="Minha conta"></button><button class="tema-btn letra-btn" id="btn-letra" type="button" aria-pressed="false" aria-label="Letra maior" title="Letra maior">A+</button><button class="tema-btn" id="tema-btn" type="button" aria-label="Mudar para o tema escuro" title="Mudar tema"><svg class="ic-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ic-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+    <div class="top-dir"><button type="button" class="btn-entrar" id="btn-entrar">Entrar</button><button type="button" class="btn-criar-conta" id="btn-criar-conta" data-auth="cadastro">Criar conta</button><button type="button" class="modo-admin-bt" id="modo-admin-bt" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg><span>Modo admin</span></button><button type="button" class="conta-btn" id="conta-btn" hidden aria-label="Minha conta"></button><button class="tema-btn letra-btn" id="btn-letra" type="button" aria-pressed="false" aria-label="Letra maior" title="Letra maior">A+</button><button class="tema-btn" id="tema-btn" type="button" aria-label="Mudar para o tema escuro" title="Mudar tema"><svg class="ic-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ic-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
   </div>
 </header>
 
@@ -2830,7 +2845,7 @@ const porId=id=>todas().find(v=>v.id===id);
 
 function verVitrine(id,opcoes){
   const v=porId(id);if(!v)return;marcarVisto(id);
-  abrirSheet(`<div class="sheet-grid">${ehMinha(v)?`<div class="minha-faixa"><b>Esta vitrine é sua.</b><span>Oferta do dia, fechado hoje, cartaz e edição.</span><button type="button" class="btn btn-agua" data-gerenciar="${esc(v.id)}">Gerenciar</button></div>`:""}${vitrineHTML(v,{selo:v.exemplo?'<span class="selo">exemplo</span>':(recente(v)?'<span class="selo">acabou de entrar</span>':"")})}
+  abrirSheet(`<div class="sheet-grid">${modoAdmin()?barraAdminHTML(v):""}${ehMinha(v)?`<div class="minha-faixa"><b>Esta vitrine é sua.</b><span>Oferta do dia, fechado hoje, cartaz e edição.</span><button type="button" class="btn btn-agua" data-gerenciar="${esc(v.id)}">Gerenciar</button></div>`:""}${vitrineHTML(v,{selo:v.exemplo?'<span class="selo">exemplo</span>':(recente(v)?'<span class="selo">acabou de entrar</span>':"")})}
     <div class="story-caixa"><span class="rotulo">Story deste negócio</span><canvas id="story-sheet" width="1080" height="1920" style="max-width:220px"></canvas><button type="button" class="btn btn-fantasma" data-baixar="story" data-vid="${esc(v.id)}" style="margin-top:8px">Postar story</button></div>
     <section class="aval" id="aval" aria-labelledby="aval-tit"><h3 id="aval-tit">Avaliações dos vizinhos</h3><div id="aval-corpo"><p class="dica">Carregando…</p></div></section></div>`);
   desenharStory($("#story-sheet"),v);
@@ -3338,7 +3353,7 @@ function aplicarClasses(){
   c.toggle("logado",on);c.toggle("deslogado",!on);c.toggle("visitante",!on&&visitante());
   const pf=on&&logado()?perfilConta():null;["cliente","profissional","ambos"].forEach(p=>c.toggle("perfil-"+p,pf===p));
 }
-function aplicarEstado(){atualizarVoce();aplicarClasses();renderConta();renderCasa();aplicarPlanoUI();rota(true)}
+function aplicarEstado(){atualizarVoce();aplicarClasses();aplicarModoAdmin();renderConta();renderCasa();aplicarPlanoUI();rota(true)}
 function authHeader(){return sessao&&sessao.access_token?{Authorization:"Bearer "+sessao.access_token}:{}}
 function carregarScript(src){return new Promise((ok,erro)=>{const t=document.createElement("script");t.src=src;t.async=true;t.onload=ok;t.onerror=erro;document.head.appendChild(t)})}
 async function iniciarLogin(){
@@ -3711,7 +3726,7 @@ async function sair(){
   if(rotaAtual==="criar"&&criarSujo()&&!(await confirmar({tit:"Sair da conta e descartar a vitrine?",txt:"Você está montando uma vitrine. Se sair da conta agora, o que preencheu será perdido.",sim:"Sair e descartar",nao:"Continuar montando"})))return;
   if(sb&&modoConta==="real"){try{await sb.auth.signOut()}catch(e){}}
   try{localStorage.removeItem(CHAVE_DEMO)}catch(e){}
-  sessao=null;souAdmin=false;voceFonte="ufabc";voceGeo={...UFABC};geoTentado=false;favsSincronizados=false;for(const r of Object.values(mapasReais))r.ajustado=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
+  sessao=null;souAdmin=false;adminOk=false;adminSenha="";adminDados=null;voceFonte="ufabc";voceGeo={...UFABC};geoTentado=false;favsSincronizados=false;for(const r of Object.values(mapasReais))r.ajustado=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
   if(location.hash!=="#inicio")history.replaceState(null,"",location.pathname+location.search+"#inicio");
   aplicarEstado();window.scrollTo(0,0);toast("Você saiu da sua conta.");
 }
@@ -4038,8 +4053,13 @@ async function salvarEdicao(v,patch,{silencioso=false}={}){
   if(v.remota&&COM_SERVIDOR&&servidorVitrines){
     try{
       const tok=LS.get("vitrine-minhas",{})[v.id]||null;
+      if(modoAdmin()&&!ehMinha(v)&&!tok){
+        const ra=await pedirAdmin({acao:"editar",id:v.id,vitrine:dadosEditaveis(v)});
+        if(!ra.ok){toast(ra.j.erro||"Não deu para salvar no servidor.");return false}
+      }else{
       const r=await fetch("/api/editar",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify({id:v.id,token:tok,vitrine:dadosEditaveis(v)})});
       if(!r.ok){const j=await r.json().catch(()=>({}));toast(j.erro||"Não deu para salvar no servidor: a mudança ficou só neste celular.");return false}
+      }
     }catch(e){toast("Sem conexão: a mudança ficou só neste celular.");return false}
   }
   if(!silencioso)toast("Pronto, vitrine atualizada.");
@@ -4854,11 +4874,17 @@ if(COM_SERVIDOR){
 /* ---------- Painel admin (v4.4) ----------
    Quem é admin: conta com e-mail em ADMIN_EMAILS na Vercel. Sem essa variável, a conta logada
    entra com a senha do grupo (MODERACAO_SENHA). O servidor confere tudo em /api/admin. */
-let souAdmin=false,adminDados=null,adminSenha="",adminAba="contas";
+let souAdmin=false,adminDados=null,adminSenha="",adminAba="contas",adminOk=false,modoAdminLigado=true;
+/* Modo admin dentro do app: para quem é admin (ADMIN_EMAILS) ou abriu o painel com a senha do grupo nesta aba.
+   A senha fica só na memória da aba (some ao recarregar); nada vai para o armazenamento do navegador. */
+const ehAdmin=()=>logado()&&(souAdmin||adminOk);
+const modoAdmin=()=>ehAdmin()&&modoAdminLigado;
+function aplicarModoAdmin(){document.documentElement.classList.toggle("modo-admin",modoAdmin());const b=$("#modo-admin-bt");if(b){b.hidden=!ehAdmin();b.classList.toggle("desligado",!modoAdminLigado)}}
 const admFiltro={q:"",perfil:"",plano:"",vq:"",vst:""};
 async function checarAdmin(){
   souAdmin=false;if(!logado()||sessao.demo||!sessao.access_token)return;
   try{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify({acao:"sou"})});if(r.ok)souAdmin=!!(await r.json()).admin}catch(e){}
+  aplicarModoAdmin();
 }
 async function pedirAdmin(dados){
   const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify({...dados,...(adminSenha?{senha:adminSenha}:{})})});
@@ -4876,7 +4902,7 @@ async function carregarAdmin(){
   let res;
   try{res=await pedirAdmin({acao:"tudo"})}catch(e){el.innerHTML=`<div class="adm-aviso"><b>Sem conexão com o servidor.</b><small>O painel admin só funciona no site publicado, com o Supabase ligado.</small></div>`;return}
   if(!res.ok){
-    if(res.j.precisaSenha){
+    if(res.j.precisaSenha){adminOk=false;aplicarModoAdmin();
       el.innerHTML=`<form class="adm-senha" id="adm-senha-form"><div class="campo"><label for="adm-senha">Senha do grupo</label><input id="adm-senha" type="password" autocomplete="off" placeholder="A mesma de Moderar vitrines"></div>
         ${adminSenha?`<p class="auth-erro" role="alert">Senha errada.</p>`:""}<button type="submit" class="btn btn-agua">Abrir o painel</button>
         <small class="dica">Para entrar sem senha, cadastre os e-mails dos administradores na variável ADMIN_EMAILS da Vercel.</small></form>`;
@@ -4886,7 +4912,7 @@ async function carregarAdmin(){
     el.innerHTML=`<div class="adm-aviso"><b>${esc(res.j.erro||"Não deu para abrir o painel agora.")}</b>${res.j.motivo?`<small>${esc(res.j.motivo)}</small>`:""}</div>`;
     return;
   }
-  adminDados=res.j;renderAdmin();
+  adminDados=res.j;adminOk=true;aplicarModoAdmin();renderAdmin();
 }
 function renderAdmin(){
   const el=$("#admin-corpo"),d=adminDados;if(!el||!d)return;
@@ -5036,6 +5062,44 @@ document.addEventListener("click",e=>{if(e.target.closest("#adm-atualizar")){e.p
 
 {const fb=document.getElementById("lp-feira");if(fb&&Date.now()>Date.parse("2026-12-10T03:00:00Z"))fb.hidden=true}
 document.addEventListener("click",e=>{if(e.target.closest("[data-topo]")){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}});
+
+/* ---------- Modo admin no app (v5.0) ---------- */
+function barraAdminHTML(v){
+  const tag=`<span class="adm-barra-tag">${ESCUDO_ADM}Modo admin</span>`;
+  if(v.exemplo)return `<div class="adm-barra">${tag}<span class="adm-barra-txt">Vitrine de exemplo: ela fica só no site, não está no banco.</span></div>`;
+  if(!v.remota)return `<div class="adm-barra">${tag}<span class="adm-barra-txt">Vitrine só deste aparelho: ainda não foi para o banco.</span></div>`;
+  return `<div class="adm-barra">${tag}<div class="adm-barra-acoes"><button type="button" class="adm-acao" data-editar="${esc(v.id)}">Editar vitrine</button><button type="button" class="adm-acao" data-adm-den="${esc(v.id)}">Ver denúncias</button><button type="button" class="adm-acao perigo" data-adm-tirar="${esc(v.id)}">Tirar do mapa</button></div><div class="adm-barra-den" id="adm-barra-den" hidden></div></div>`;
+}
+const ESCUDO_ADM=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg>`;
+function abrirMenuAdmin(){
+  abrirSheet(`<div class="auth"><h2 class="auth-tit">Modo admin</h2>
+    <p class="auth-motivo">${modoAdminLigado?"Você está vendo o app com os controles do grupo: na vitrine aberta, editar, ver denúncias e tirar do mapa.":"Os controles do grupo estão escondidos. O app aparece como para qualquer pessoa."}</p>
+    <div class="c2-agora" style="margin-top:18px"><a href="#admin" class="btn btn-agua" data-fechar-sheet>Abrir o painel admin</a>
+    <div class="c2-saidas"><button type="button" class="lk" id="ma-alternar">${modoAdminLigado?"Esconder os controles":"Mostrar os controles"}</button></div></div></div>`);
+  $("#ma-alternar").onclick=()=>{modoAdminLigado=!modoAdminLigado;aplicarModoAdmin();fecharSheet();toast(modoAdminLigado?"Controles de admin à mostra.":"Controles de admin escondidos.")};
+}
+document.addEventListener("click",async e=>{
+  if(e.target.closest("#modo-admin-bt")){e.preventDefault();abrirMenuAdmin();return}
+  const ti=e.target.closest("[data-adm-tirar]");
+  if(ti&&modoAdmin()){
+    e.preventDefault();e.stopPropagation();const v=porId(ti.dataset.admTirar);if(!v)return;
+    if(!(await confirmar({tit:`Tirar ${v.nome} do mapa?`,txt:"A vitrine some do mapa e do Telão para todo mundo. Dá para devolver depois no painel admin (aba Vitrines).",sim:"Tirar do mapa",nao:"Cancelar"})))return;
+    ti.disabled=true;
+    const r=await pedirAdmin({acao:"vitrine",id:v.id,oculta:true}).catch(()=>({ok:false,j:{}}));
+    if(!r.ok){ti.disabled=false;toast(r.j.erro||"Não deu para tirar agora.");return}
+    const i=criadas.findIndex(c=>c.id===v.id);if(i>=0)criadas.splice(i,1);if(sel===v.id)sel=null;
+    fecharSheet();renderTudo();renderFeed();toast(`${v.nome} saiu do mapa.`);return;
+  }
+  const dn=e.target.closest("[data-adm-den]");
+  if(dn&&modoAdmin()){
+    e.preventDefault();e.stopPropagation();const box=$("#adm-barra-den");if(!box)return;
+    box.hidden=false;box.innerHTML=`<small>Carregando…</small>`;
+    const r=await pedirAdmin({acao:"manifestacoes"}).catch(()=>({ok:false,j:{}}));
+    if(!r.ok){box.innerHTML=`<small>${esc(r.j.erro||"Não deu para carregar agora.")}</small>`;return}
+    const da=(r.j.itens||[]).filter(m=>m.vitrine_id===dn.dataset.admDen);
+    box.innerHTML=da.length?da.map(m=>`<div class="adm-den-item"><b>${esc(NOMES_MOTIVO[m.motivo]||NOMES_TIPO[m.tipo]||m.tipo)}</b><span>${esc(m.protocolo)} · ${new Date(m.criada_em).toLocaleDateString("pt-BR")} · ${esc(m.status)}</span>${m.mensagem?`<p>${esc(m.mensagem)}</p>`:""}</div>`).join("")+`<a href="#admin" class="link-btn" data-fechar-sheet>Resolver no painel admin →</a>`:`<small>Nenhuma denúncia para esta vitrine.</small>`;
+  }
+});
 
 /* ---------- Rotas ---------- */
 const VIEWS=["inicio","mapa","criar","telao","painel","privacidade","termos","admin"];
