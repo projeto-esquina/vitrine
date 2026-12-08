@@ -40,13 +40,14 @@ Projeto da disciplina **ESMA002-23 · Inovações para Engenharia** da **UFABC**
 | IA que monta a vitrine | Real quando hospedado na Vercel com a chave, ou aberto pelo Claude. Sem isso, modo demonstração |
 | Story e post | Reais, gerados como imagem no navegador |
 | Busca | Real, com interpretação simples de palavras |
-| Mapa | Ilustrado, não geográfico |
+| Mapa | Real (OpenStreetMap), com o endereço do cadastro e distâncias reais |
 | Vitrines criadas | Com o Supabase ligado, aparecem para todo mundo no mapa e no telão. Sem ele, ficam só no navegador de quem criou |
 | Áudio, painel Pro e depoimentos | Simulados ou de exemplo, sinalizados na tela |
 | Conta | E-mail e senha (Supabase); sem servidor, modo demonstração. Google opcional |
 | Pagamento | Ainda não existe |
 
 ## Versões
+- **v4.5 (08/12/2026):** **mapa real** (OpenStreetMap, via Leaflet) no Mapa do bairro, no Telão e na escolha de onde a vitrine atende: o endereço do cadastro vira ponto no mapa (Nominatim), a vitrine aparece numa área aproximada (90 a 170 m do endereço, nunca a casa), o "você" é o endereço da conta, a UFABC ou a localização do aparelho (botão "Perto de mim"), e as distâncias são reais. Vitrines antigas ganham coordenadas em volta da UFABC. **Busca nova:** nome, itens, categoria com sinônimos, bairro, plural, acento e erro de digitação, preço ("até R$ 50", "50 reais"), "hoje", "aberto agora", "perto", "barato" e "vai até em casa". Botões "Postar story" e "Postar no feed" (no celular, abrem a janela de compartilhar).
 - **v4.4 (07/12/2026):** **Painel admin** (`#admin`): contas por perfil e plano, receita simulada, vitrines no mapa, denúncias abertas, lista de contas (busca e filtros, trocar plano, excluir conta, uso de vitrines no mês) e lista de vitrines (tirar do mapa ou devolver). Acesso pela variável `ADMIN_EMAILS` (ou, sem ela, conta + senha do grupo); link em Minha conta e no Telão. "Minha conta" reorganizada: perfil e endereço, plano e vitrines em seções, uma ação principal e as saídas embaixo.
 - **v4.3 (07/12/2026):** no cadastro a pessoa diz como vai usar o Vitrine (cliente, profissional ou os dois) e informa CEP e endereço (a rua preenche sozinha pelo ViaCEP); a casa do app, Minha conta e o cadastro se adaptam ao perfil (cliente não vê plano, vitrines, painel nem fiado; ao tentar criar vitrine, recebe o convite para virar "os dois"); contas antigas aparecem com o aviso "Complete seu cadastro"; o endereço da conta não aparece para ninguém (Política de privacidade atualizada). Favicon, Instagram @app_vitrine nos rodapés, rodapés centralizados e fim da barra de rolagem horizontal no plano Premium.
 - **v4.2 (04/12/2026):** Política de privacidade (#privacidade) e Termos de uso (#termos), com links no rodapé, no cadastro (caixa obrigatória "Tenho 18 anos ou mais e concordo…"), na tela Criar e no mural. Pedidos sobre dados vão pela Ouvidoria, opção "Meus dados (LGPD)".

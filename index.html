@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <meta name="theme-color" content="#08BDB8">
 <link rel="apple-touch-icon" href="/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1564,6 +1565,24 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 .adm-aviso{margin-top:20px;padding:16px 18px;border-radius:16px;border:1px solid var(--linha);background:var(--sup);max-width:640px}
 .adm-aviso small{display:block;color:var(--texto-2);margin-top:4px;line-height:1.45}
 .adm-senha{margin-top:20px;max-width:420px;display:grid;gap:10px}
+
+/* v4.5 · mapa real (Leaflet + OpenStreetMap) */
+.mapa.mapa-real{position:relative;height:clamp(380px,64vh,660px);isolation:isolate;z-index:0;background:#dfe7e8}
+:root[data-tema="escuro"] .mapa.mapa-real,#mapa-telao.mapa-real{background:#0e1a1c}
+#mapa-telao.mapa-real{height:min(74vh,760px)}
+#mapa-picker.mapa-real{height:300px}
+.mapa-rolagem:has(.mapa-real){overflow:visible}
+.mapa-real .leaflet-container,.mapa-real.leaflet-container{font:inherit}
+.mapa-real svg.pin-svg{display:block;width:1px!important;height:1px!important;min-width:0!important;overflow:visible}
+.mapa-real .pin-ic{background:none;border:0}
+.mapa-real .pin .et rect{filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
+.mapa-ctl button{font:inherit;font-weight:800;font-size:13px;padding:9px 12px;border-radius:10px;border:1px solid var(--linha);background:var(--sup);color:var(--texto);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);display:inline-flex;align-items:center;gap:6px}
+.mapa-ctl button svg{width:16px!important;height:16px!important;min-width:0!important;display:inline-block!important;flex:none}
+.tiles-escuros .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.88) saturate(.55)}
+.mapa-real .leaflet-control-attribution{font-size:10px}
+:root[data-tema="escuro"] .mapa-real .leaflet-control-attribution,#mapa-telao .leaflet-control-attribution{background:rgba(8,29,30,.75);color:#9DE8EE}
+:root[data-tema="escuro"] .mapa-real .leaflet-control-attribution a,#mapa-telao .leaflet-control-attribution a{color:#68D9D7}
+:root[data-tema="escuro"] .mapa-real .leaflet-bar a{background:#0C3B3F;color:#F3FBFA;border-color:#1d4a4e}
 </style>
 <script>try{if(localStorage.getItem("vitrine-letra")==="1")document.documentElement.classList.add("letra-g")}catch(e){}</script>
 <script>(function(){var l=false,v=false;try{if(localStorage.getItem("vitrine-conta-demo"))l=true;else for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||"")){l=true;break}}}catch(e){}try{v=sessionStorage.getItem("vitrine-visitante")==="1"}catch(e){}var c=document.documentElement.classList;c.add(l?"logado":"deslogado");if(!l&&v)c.add("visitante")})()</script>
@@ -1930,7 +1949,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 
     <h2 id="pv-dados">2. Dados que coletamos</h2>
     <h3>Quando você cria uma conta</h3>
-    <ul><li>Nome, e-mail e o plano escolhido.</li><li>Como você vai usar o Vitrine (cliente, profissional ou os dois) e seu endereço com CEP. <b>O endereço da conta não aparece para ninguém</b>: ele serve para mostrar o que tem perto de você. Para preencher a rua pelo CEP, o site consulta o serviço público ViaCEP, que recebe só o CEP.</li><li>Sua senha é guardada cifrada pelo serviço de login (Supabase). A equipe não tem acesso a ela.</li><li>Se você entrar com o Google, recebemos nome e e-mail da sua conta Google.</li></ul>
+    <ul><li>Nome, e-mail e o plano escolhido.</li><li>Como você vai usar o Vitrine (cliente, profissional ou os dois) e seu endereço com CEP. <b>O endereço da conta não aparece para ninguém</b>: ele serve para mostrar o que tem perto de você. Para preencher a rua pelo CEP, o site consulta o serviço público ViaCEP, que recebe só o CEP. Para achar o ponto no mapa, a rua, o número, o bairro e a cidade (nunca o seu nome) são consultados no OpenStreetMap. Nas vitrines, o pino fica numa área aproximada, não no seu endereço.</li><li>Sua senha é guardada cifrada pelo serviço de login (Supabase). A equipe não tem acesso a ela.</li><li>Se você entrar com o Google, recebemos nome e e-mail da sua conta Google.</li></ul>
     <h3>Quando você cria uma vitrine</h3>
     <ul><li>Nome do negócio, descrição, itens e preços, fotos, WhatsApp, horário, formas de pagamento e a posição que você marcou no mapa.</li><li>Endereço ou ponto de referência, <b>só se você preencher</b>. Se deixar em branco, a vitrine mostra apenas o bairro.</li><li>As fotos e a frase que você escreve são enviadas à inteligência artificial (Claude, da Anthropic) para ler os textos e montar a vitrine.</li></ul>
     <h3>Quando você usa o site</h3>
@@ -2063,7 +2082,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
       <div>
         <div class="mapa-caixa">
           <div class="mapa-rolagem"><div class="mapa" id="mapa-main"></div></div>
-          <div class="mapa-legenda"><span id="legenda-cont"></span><span>Toque num pino para ver a vitrine</span></div>
+          <div class="mapa-legenda"><span id="legenda-cont"></span><span id="legenda-voce">Toque num pino para ver a vitrine</span></div>
         </div>
       </div>
     </div>
@@ -2143,7 +2162,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
         <div class="story-caixa">
           <span class="rotulo">Story pronto</span>
           <canvas id="story" width="1080" height="1920" aria-label="Prévia do story"></canvas>
-          <span class="dica">Para Instagram e status do WhatsApp</span><button type="button" class="btn btn-fantasma baixar-arte" data-baixar="story">Baixar story</button>
+          <span class="dica">Para Instagram e status do WhatsApp</span><button type="button" class="btn btn-fantasma baixar-arte" data-baixar="story">Postar story</button>
         </div>
         <div class="card ajustes">
           <span class="rotulo">Ajustar antes de publicar</span>
@@ -2167,7 +2186,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
             <small class="dica">Atende em casa e prefere não mostrar o endereço? Deixe em branco: a vitrine mostra só o bairro.</small></div>
           <div class="campo"><label for="ed-zap">WhatsApp da vitrine</label><input id="ed-zap" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 98888-1234"></div>
           <div class="campo"><span class="rotulo">Perguntas do agendamento · criadas pela nossa IA</span><div class="perg-ed" id="perg-ed"></div><small class="dica">O assistente da vitrine faz essas perguntas antes de mandar o pedido no seu WhatsApp.</small></div>
-          <div class="story-caixa post-caixa"><span class="rotulo">Post para o feed</span><canvas id="post" width="1080" height="1080" aria-label="Prévia do post"></canvas><button type="button" class="btn btn-fantasma baixar-arte" data-baixar="post">Baixar post</button></div>
+          <div class="story-caixa post-caixa"><span class="rotulo">Post para o feed</span><canvas id="post" width="1080" height="1080" aria-label="Prévia do post"></canvas><button type="button" class="btn btn-fantasma baixar-arte" data-baixar="post">Postar no feed</button></div>
           <p class="aviso-ia" id="aviso-ia">No protótipo a nossa IA é simulada: o texto sai de modelos prontos a partir da sua frase.</p>
         </div>
       </div>
@@ -2239,6 +2258,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 <div id="dlg" class="dlg-fundo" hidden><div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dlg-tit" aria-describedby="dlg-txt"><h3 id="dlg-tit"></h3><p id="dlg-txt"></p><div class="dlg-acoes"><button type="button" class="btn btn-fantasma" id="dlg-nao"></button><button type="button" class="btn btn-agua" id="dlg-sim"></button></div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2317,8 +2337,32 @@ const EXEMPLOS=[
 const criadas=[];          // vitrines criadas nesta sessão (protótipo, em memória)
 const todas=()=>[...EXEMPLOS,...criadas];
 const precoMin=v=>Math.min(...v.itens.map(i=>i.preco).filter(n=>n>0));
-const dist=v=>Math.round(Math.hypot(v.x-VOCE.x,v.y-VOCE.y)*2.1);
-const fmtDist=m=>m<1000?(Math.max(10,Math.round(m/10)*10))+" m":(m/1000).toFixed(1).replace(".",",")+" km";
+/* ---------- Mapa real (v4.5) ----------
+   Cada vitrine tem lat/lng. As antigas (só x,y do mapa ilustrado) viram coordenadas em volta da UFABC (Santo André),
+   na mesma posição relativa do desenho. "Você" é o endereço da conta, a localização do aparelho (se a pessoa deixar)
+   ou a UFABC. A distância é a real, em linha reta. */
+const UFABC={lat:-23.64466,lng:-46.52842};
+const GEO_CAIXA={lat0:-23.64016,lat1:-23.65616,lng0:-46.54118,lng1:-46.51918}; // x 0..1000 e y 0..640 do desenho
+const geoDeXY=(x,y)=>({lat:GEO_CAIXA.lat0+(GEO_CAIXA.lat1-GEO_CAIXA.lat0)*(y/640),lng:GEO_CAIXA.lng0+(GEO_CAIXA.lng1-GEO_CAIXA.lng0)*(x/1000)});
+const temGeo=o=>!!o&&Number.isFinite(+o.lat)&&Number.isFinite(+o.lng)&&Math.abs(+o.lat)>0.01&&Math.abs(+o.lng)>0.01;
+const geoDe=v=>temGeo(v)?{lat:+v.lat,lng:+v.lng}:geoDeXY(v.x??500,v.y??320);
+let voceGeo={...UFABC},voceFonte="ufabc"; // "conta" | "aparelho" | "ufabc"
+function metros(a,b){const R=6371e3,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lng-a.lng)*r;const h=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(h)))}
+const dist=v=>Math.round(metros(voceGeo,geoDe(v)));
+/* ponto aproximado (90 a 170 m do endereço, sempre o mesmo para a mesma conta): o mapa nunca mostra a casa de ninguém */
+function aproximar(g,semente){
+  let h=2166136261;for(const c of String(semente||"vitrine"))h=Math.imul(h^c.charCodeAt(0),16777619);
+  const ang=((h>>>0)%360)*Math.PI/180,d=90+((h>>>9)%80);
+  return {lat:+(g.lat+d*Math.cos(ang)/111320).toFixed(5),lng:+(g.lng+d*Math.sin(ang)/(111320*Math.cos(g.lat*Math.PI/180))).toFixed(5)};
+}
+function atualizarVoce(){
+  if(voceFonte==="aparelho")return;
+  const e=logado()?enderecoConta():null;
+  const novo=e&&temGeo(e)?{lat:+e.lat,lng:+e.lng}:{...UFABC},fonte=e&&temGeo(e)?"conta":"ufabc";
+  if(novo.lat!==voceGeo.lat||novo.lng!==voceGeo.lng){voceGeo=novo;voceFonte=fonte;for(const r of Object.values(mapasReais))r.ajustado=false}
+  else voceFonte=fonte;
+}
+const fmtDist=m=>m<1000?(Math.max(10,Math.round(m/10)*10))+" m":m<100000?(m/1000).toFixed(1).replace(".",",")+" km":Math.round(m/1000)+" km";
 const recente=v=>!v.exemplo&&Date.now()-v.criadaEm<10*60*1000;
 
 /* ---------- Mapa ---------- */
@@ -2363,36 +2407,169 @@ function pinSVG(v,{rotulo=true,sel=false,apagado=false,cai=false}={}){
 }
 
 /* ---------- Busca ---------- */
+/* ---------- Busca (v4.5) ----------
+   Entende: nome do negócio, itens do catálogo, categoria (com sinônimos), descrição e bairro; plural, acento e
+   erro de digitação ("eletrecista", "manicuri"); preço ("até R$ 50", "50 reais", "menos de 30"); "hoje",
+   "aberto agora", "perto", "barato", "vai até em casa". Todas as palavras precisam combinar; se nada combina
+   com todas, mostra o que combina com alguma e avisa. */
+const PARADAS=new Set("de do da dos das pra pro para um uma uns umas o a os as e ou em no na nos nas que com por quero queria preciso precisando procuro procurando alguem algum alguma tem tinha onde tipo bom boa bons boas melhor melhores me eu meu minha favor fazer faz faca qual quem como ser sera ate vai vem vao atende atendem atender".split(" "));
+const raizT=t=>{if(t.length<=3)return t;if(/(oes|aes)$/.test(t))return t.slice(0,-3)+"ao";if(/ais$/.test(t))return t.slice(0,-3)+"al";if(/eis$/.test(t))return t.slice(0,-3)+"el";if(/ns$/.test(t))return t.slice(0,-2)+"m";if(/[rzs]es$/.test(t)&&t.length>5)return t.slice(0,-2);if(/s$/.test(t))return t.slice(0,-1);return t};
+const tokensDe=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean).map(raizT);
+function lev(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let ant=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const at=[i];let menor=i;for(let j=1;j<=b.length;j++){at[j]=Math.min(ant[j]+1,at[j-1]+1,ant[j-1]+(a[i-1]===b[j-1]?0:1));if(at[j]<menor)menor=at[j]}if(menor>max)return max+1;ant=at}
+  return ant[b.length];
+}
+function casaTermo(t,tok){
+  if(tok===t)return 1;
+  if(t.length<3)return 0;
+  if(tok.startsWith(t))return .85;
+  if(t.length>=4&&tok.length>=4&&t.startsWith(tok)&&tok.length>=t.length-2)return .8;
+  if(t.length>=5&&tok.includes(t))return .6;
+  if(t.length>=4){const max=t.length>=8?2:1;if(Math.abs(t.length-tok.length)<=max&&lev(t,tok,max)<=max)return .65}
+  return 0;
+}
+const CAT_CHAVES=Object.fromEntries(Object.entries(CATS).map(([id,c])=>[id,[...c.k,c.r].map(k=>norm(k).trim()).filter(Boolean)]));
+function catsDoTermo(t,frase){
+  const r=new Set();
+  for(const [id,ks] of Object.entries(CAT_CHAVES))for(const k of ks){
+    if(k.includes(" ")){if(frase.includes(k)&&k.split(" ").map(raizT).includes(t))r.add(id);continue}
+    const kr=raizT(k);
+    if(t===kr||t===k||(kr.length>=4&&t.startsWith(kr))||(t.length>=4&&kr.startsWith(t))||(t.length>=5&&kr.length>=5&&lev(t,kr,t.length>=8?2:1)<=(t.length>=8?2:1))){r.add(id);break}
+  }
+  return r;
+}
 function interpretar(q){
-  const n=norm(q).trim();
-  const f={texto:n,cats:null,hoje:false,perto:false,max:null,termos:[]};
+  let n=norm(q).replace(/\s+/g," ").trim();
+  const f={texto:n,cats:null,catsPorTermo:{},hoje:false,aberto:false,perto:false,barato:false,domicilio:false,max:null,termos:[],_modo:null};
   if(!n)return f;
-  const mm=n.match(/(?:ate|max|maximo|<)\s*(?:r\$)?\s*(\d+)/);if(mm)f.max=+mm[1];
-  f.hoje=/\bhoje\b|agora/.test(n);
-  f.perto=/\bperto\b|aqui|proximo/.test(n);
-  const limpo=n.replace(/(?:ate|max|maximo)\s*(?:r\$)?\s*\d+/,"").replace(/\b(hoje|agora|perto|aqui|proximo|de|do|da|um|uma|pra|para|r\$)\b/g," ").trim();
-  const cats=new Set();
-  for(const [id,c] of Object.entries(CATS))if(c.k.some(k=>limpo.includes(k)))cats.add(id);
-  if(cats.size)f.cats=cats;
-  f.termos=limpo.split(/\s+/).filter(t=>t.length>2);
+  const preco=n.match(/(?:ate|max(?:imo)?|no maximo|menos de|abaixo de|<)\s*(?:r\$\s*)?(\d+(?:[.,]\d+)?)/)||n.match(/(\d+(?:[.,]\d+)?)\s*(?:reais|real|conto|pila)\b/)||n.match(/r\$\s*(\d+(?:[.,]\d+)?)/);
+  if(preco){f.max=parseFloat(preco[1].replace(",","."));n=n.replace(preco[0]," ")}
+  const flag=(re,k)=>{if(re.test(n)){f[k]=true;n=n.replace(re," ")}};
+  flag(/\b(aberto|aberta|abertos|abertas)( agora)?\b|\bagora\b/g,"aberto");
+  flag(/\bhoje\b/g,"hoje");
+  flag(/\bperto( de mim| daqui)?\b|\baqui\b|\bproxim[oa]s?( de mim)?\b|\bna regiao\b/g,"perto");
+  flag(/\bbarat[oa]s?\b|\bem conta\b|\beconomic[oa]\b|\bmais em conta\b/g,"barato");
+  flag(/\b(atende|atendem|vai|vem|vao)( ate)?( em| na| a)? (casa|domicilio|voce|mim)\b|\bdomicilio\b|\bem casa\b/g,"domicilio");
+  n=n.replace(/\b(reais|real|r\$)\b/g," ").replace(/\s+/g," ").trim();
+  f.consulta=n.split(" ").filter(t=>t&&!PARADAS.has(t)&&!/^\d+$/.test(t)).join(" ");
+  const termos=[...new Set(n.split(/[^a-z0-9]+/).filter(t=>t&&!PARADAS.has(t)&&!/^\d+$/.test(t)).map(raizT))];
+  f.termos=termos;
+  const todasCats=new Set();
+  for(const t of termos){const c=catsDoTermo(t,n);if(c.size){f.catsPorTermo[t]=c;c.forEach(x=>todasCats.add(x))}}
+  if(todasCats.size)f.cats=todasCats;
   return f;
 }
-function combina(v,f){
-  if(f.hoje&&!v.hoje)return false;
+function indiceBusca(v){
+  const campos=[[v.nome,6],[(v.itens||[]).map(i=>i.nome).join(" "),4],[CATS[v.cat].r,3],[v.desc,2],[`${v.regiao||""} ${v.endereco||""}`,1.5],[ofertaAtiva(v)?ofertaAtiva(v).texto:"",3]];
+  const idx=[];for(const [txt,peso] of campos)for(const tok of tokensDe(txt))idx.push([tok,peso]);
+  return idx;
+}
+function pontuar(v,f){
+  if(!f.termos.length)return 1;
+  const idx=indiceBusca(v);let total=0,acertos=0;
+  for(const t of f.termos){
+    let melhor=0;
+    for(const [tok,peso] of idx){const c=casaTermo(t,tok);if(c*peso>melhor)melhor=c*peso}
+    if(f.catsPorTermo[t]&&f.catsPorTermo[t].has(v.cat))melhor=Math.max(melhor,3.6);
+    if(melhor>0){acertos++;total+=melhor}
+  }
+  if(!acertos)return 0;
+  if(acertos===f.termos.length)return total;
+  return modoBusca(f)==="ou"?total*acertos/f.termos.length*.5:0;
+}
+function passaFlags(v,f){
+  if(f.hoje&&!(v.hoje&&!fechadoHoje(v))&&!abertoAgora(v))return false;
+  if(f.aberto&&!abertoAgora(v))return false;
   if(f.max!=null&&precoMin(v)>f.max)return false;
-  if(f.perto&&dist(v)>800)return false;
-  if(f.cats)return f.cats.has(v.cat);
-  if(f.termos.length){const hay=norm([v.nome,CATS[v.cat].r,v.desc,...v.itens.map(i=>i.nome)].join(" "));return f.termos.some(t=>hay.includes(t))}
+  if(f.perto&&dist(v)>2000)return false;
+  if(f.domicilio&&!v.domicilio)return false;
   return true;
 }
+function modoBusca(f){
+  if(f._modo)return f._modo;
+  f._modo="e";
+  if(f.termos.length<2)return f._modo;
+  if(todas().some(v=>passaFlags(v,f)&&pontuar(v,f)>0))return f._modo;
+  f._modo="ou";
+  if(!todas().some(v=>passaFlags(v,f)&&pontuar(v,f)>0))f._modo="e";
+  return f._modo;
+}
+function combina(v,f){return passaFlags(v,f)&&(modoBusca(f),pontuar(v,f)>0)}
 function descreverFiltro(f){
   const p=[];
-  if(f.cats)p.push([...f.cats].map(c=>CATS[c].r.toLowerCase()).join(", "));
-  else if(f.termos.length)p.push(`“${f.termos.join(" ")}”`);
+  if(f.termos.length){
+    const t0=f.termos[0],umaCat=f.termos.length===1&&f.catsPorTermo[t0]&&f.catsPorTermo[t0].size===1;
+    p.push(umaCat?CATS[[...f.catsPorTermo[t0]][0]].r.toLowerCase():`“${f.consulta||f.termos.join(" ")}”`);
+  }
   if(f.hoje)p.push("atende hoje");
-  if(f.perto)p.push("até 800 m");
+  if(f.aberto)p.push("aberto agora");
+  if(f.perto)p.push("até 2 km de você");
   if(f.max!=null)p.push("até "+brl(f.max));
-  return p.length?"Entendi: "+p.join(" · "):"";
+  if(f.domicilio)p.push("vai até você");
+  if(f.barato)p.push("mais barato primeiro");
+  if(!p.length)return "";
+  return (modoBusca(f)==="ou"?"Não achei com todas as palavras. O mais parecido com: ":"Entendi: ")+p.join(" · ");
+}
+
+/* ---------- Mapa real: Leaflet (v4.5) ---------- */
+const mapasReais={};
+const temaEscuro=()=>document.documentElement.getAttribute("data-tema")==="escuro";
+/* Imagens do OpenStreetMap (sem chave). No escuro, o mesmo mapa com um filtro que inverte as cores. */
+const URL_TILES="https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+const IC_ALVO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>`;
+function novoMapa(el,{escuro=null,zoom=15,ctl=true}={}){
+  el.innerHTML="";el.classList.add("mapa-real");el.classList.toggle("tiles-escuros",escuro==null?temaEscuro():!!escuro);
+  const m=L.map(el,{zoomControl:ctl,attributionControl:true,scrollWheelZoom:true,tap:true}).setView([voceGeo.lat,voceGeo.lng],zoom);
+  m.attributionControl.setPrefix(false);
+  const camada=L.tileLayer(URL_TILES,{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'}).addTo(m);
+  return {m,camada,escuro,grupo:L.layerGroup().addTo(m),voce:null,ajustado:false};
+}
+function criarMapaReal(id,opts={}){
+  const el=document.getElementById(id);if(!el||!window.L)return false;
+  try{
+    const r=novoMapa(el,opts);r.id=id;mapasReais[id]=r;
+    let zAnt=r.m.getZoom();r.m.on("zoomend",()=>{const z=r.m.getZoom();if(r.m.getSize().x<700&&(z>=16)!==(zAnt>=16))renderMapas();zAnt=z});
+    if(id==="mapa-main"){
+      const Ctl=L.Control.extend({onAdd(){const d=L.DomUtil.create("div","mapa-ctl");d.innerHTML=`<button type="button">${IC_ALVO}Perto de mim</button>`;L.DomEvent.disableClickPropagation(d);d.querySelector("button").onclick=usarLocalizacao;return d}});
+      new Ctl({position:"topright"}).addTo(r.m);
+    }
+    return true;
+  }catch(e){console.error(e);el.classList.remove("mapa-real");return false}
+}
+new MutationObserver(()=>{for(const r of [...Object.values(mapasReais),pickerReal].filter(Boolean))if(r.escuro==null)r.m.getContainer().classList.toggle("tiles-escuros",temaEscuro())}).observe(document.documentElement,{attributes:true,attributeFilter:["data-tema"]});
+const iconeVoce=()=>L.divIcon({className:"pin-ic",html:`<svg class="pin-svg" aria-hidden="true"><g class="voce"><circle class="h" r="26"/><circle class="p" r="8"/><text x="14" y="26">VOCÊ</text></g></svg>`,iconSize:[0,0],iconAnchor:[0,0]});
+const iconePin=(v,o)=>L.divIcon({className:"pin-ic",html:`<svg class="pin-svg">${pinSVG({...v,x:0,y:0},o)}</svg>`,iconSize:[0,0],iconAnchor:[0,0]});
+function renderMapasReais(lista,ok){
+  for(const [id,r] of Object.entries(mapasReais)){
+    const principal=id==="mapa-main";
+    if(!r.voce)r.voce=L.marker([voceGeo.lat,voceGeo.lng],{icon:iconeVoce(),interactive:false,keyboard:false,zIndexOffset:-500}).addTo(r.m);
+    else r.voce.setLatLng([voceGeo.lat,voceGeo.lng]);
+    r.grupo.clearLayers();
+    const rot=r.m.getSize().x>=700||r.m.getZoom()>=16; // tela estreita: nomes só de perto (ou no pino escolhido)
+    for(const v of lista){
+      const g=geoDe(v),s=principal&&v.id===sel;
+      L.marker([g.lat,g.lng],{icon:iconePin(v,{rotulo:rot||s,sel:s,apagado:principal&&!ok.has(v.id),cai:v.id===ultimaCaida}),keyboard:false,zIndexOffset:s?2000:(planoDe(v)==="premium"?300:0)}).addTo(r.grupo);
+    }
+    if(!r.ajustado&&r.m.getSize().x>0){ajustarVista(r,lista);r.ajustado=true}
+  }
+}
+function ajustarVista(r,lista){
+  const telao=r.id==="mapa-telao",base=telao?UFABC:voceGeo;
+  const perto=lista.map(v=>({g:geoDe(v),d:metros(base,geoDe(v))})).filter(x=>x.d<(telao?25000:8000)).sort((a,b)=>a.d-b.d).slice(0,telao?500:12);
+  const pts=perto.map(x=>[x.g.lat,x.g.lng]);pts.push([base.lat,base.lng]);
+  if(pts.length>1)r.m.fitBounds(pts,{padding:[60,60],maxZoom:16,animate:false});else r.m.setView([base.lat,base.lng],15,{animate:false});
+}
+function mostrarMapaReal(id){const r=mapasReais[id];if(!r)return;setTimeout(()=>{r.m.invalidateSize();if(!r.ajustado){ajustarVista(r,todas());r.ajustado=true}},60)}
+function usarLocalizacao(){
+  if(!navigator.geolocation){toast("Seu navegador não informa a localização.");return}
+  toast("Procurando você no mapa…");
+  navigator.geolocation.getCurrentPosition(p=>{
+    voceGeo={lat:+p.coords.latitude.toFixed(5),lng:+p.coords.longitude.toFixed(5)};voceFonte="aparelho";
+    for(const r of Object.values(mapasReais))r.ajustado=false;
+    renderTudo();toast("Pronto: as distâncias agora são a partir de onde você está.");
+  },()=>toast("Não deu para pegar sua localização. Confira a permissão do navegador."),{timeout:10000,maximumAge:300000});
 }
 
 /* ---------- Estado de UI ---------- */
@@ -2406,13 +2583,16 @@ function renderMapas(){
     const rot=m.opts.rotulos!==false;
     m.pins.innerHTML=[...lista].sort((a,b)=>a.y-b.y).map(v=>pinSVG(v,{rotulo:rot,sel:v.id===sel&&id==="mapa-main",apagado:id==="mapa-main"&&!ok.has(v.id),cai:v.id===ultimaCaida})).join("");
   }
+  if(window.L)renderMapasReais(lista,ok);
+  {const lv=$("#legenda-voce");if(lv)lv.textContent={conta:"Distâncias a partir do seu endereço",aparelho:"Distâncias a partir de onde você está",ufabc:"Distâncias a partir da UFABC"}[voceFonte]}
   $("#hero-cont").textContent=lista.length+(lista.length===1?" vitrine":" vitrines");
   $("#tel-cont").textContent=lista.length;
   $("#legenda-cont").textContent=`${ok.size} de ${lista.length} vitrines`;
   renderEntrada();renderCasa();
 }
 function renderResultados(){
-  const lista=todas().filter(v=>combina(v,filtro)&&combinaUI(v)).sort(cmpUI((a,b)=>(prio(b)-prio(a))||(filtro.hoje||filtro.perto||filtro.cats? dist(a)-dist(b) : (recente(b)-recente(a))||dist(a)-dist(b))));
+  const base=todas().filter(v=>combina(v,filtro)&&combinaUI(v)),sc=new Map(base.map(v=>[v.id,pontuar(v,filtro)]));
+  const lista=base.sort(cmpUI((a,b)=>(filtro.termos.length?Math.round((sc.get(b.id)-sc.get(a.id))*2):0)||(filtro.barato?precoMin(a)-precoMin(b):0)||(prio(b)-prio(a))||(filtro.termos.length||filtro.hoje||filtro.perto||filtro.aberto?dist(a)-dist(b):(recente(b)-recente(a))||dist(a)-dist(b))));
   renderFiltros();renderVistosMapa();
   $("#filtro-ativo").textContent=descreverFiltro(filtro);
   const r=$("#resultados");
@@ -2455,7 +2635,7 @@ const porId=id=>todas().find(v=>v.id===id);
 function verVitrine(id,opcoes){
   const v=porId(id);if(!v)return;marcarVisto(id);
   abrirSheet(`<div class="sheet-grid">${ehMinha(v)?`<div class="minha-faixa"><b>Esta vitrine é sua.</b><span>Oferta do dia, fechado hoje, cartaz e edição.</span><button type="button" class="btn btn-agua" data-gerenciar="${esc(v.id)}">Gerenciar</button></div>`:""}${vitrineHTML(v,{selo:v.exemplo?'<span class="selo">exemplo</span>':(recente(v)?'<span class="selo">acabou de entrar</span>':"")})}
-    <div class="story-caixa"><span class="rotulo">Story deste negócio</span><canvas id="story-sheet" width="1080" height="1920" style="max-width:220px"></canvas></div>
+    <div class="story-caixa"><span class="rotulo">Story deste negócio</span><canvas id="story-sheet" width="1080" height="1920" style="max-width:220px"></canvas><button type="button" class="btn btn-fantasma" data-baixar="story" data-vid="${esc(v.id)}" style="margin-top:8px">Postar story</button></div>
     <section class="aval" id="aval" aria-labelledby="aval-tit"><h3 id="aval-tit">Avaliações dos vizinhos</h3><div id="aval-corpo"><p class="dica">Carregando…</p></div></section></div>`);
   desenharStory($("#story-sheet"),v);
   carregarAvaliacoes(v);
@@ -2604,6 +2784,7 @@ function selecionar(id,doMapa){
   if(!doMapa){
     const v=porId(id),rol=document.querySelector("#v-mapa .mapa-rolagem");
     if(v&&rol&&rol.scrollWidth>rol.clientWidth){rol.scrollTo({left:v.x/W*rol.scrollWidth-rol.clientWidth/2,behavior:"smooth"})}
+    const r=mapasReais["mapa-main"];if(v&&r){const g=geoDe(v);r.m.panTo([g.lat,g.lng],{animate:true})}
   }
 }
 
@@ -2715,9 +2896,25 @@ async function reduzir(file){
   }catch(e){return null}
 }
 document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#frase").value=b.dataset.ex;$("#frase").focus()});
-const picker=criarMapa("mapa-picker",{voce:false,onPick:(x,y)=>{pick={x,y};desenharPick()}});
-function desenharPick(){picker.extra.innerHTML=pick?`<g class="pick" transform="translate(${pick.x} ${pick.y})"><circle r="60" style="fill:var(--violeta);opacity:.2;stroke:none"/><circle r="9"/><text x="14" y="-12">AQUI</text></g>`:""}
-function pinsPicker(){picker.pins.innerHTML=todas().map(v=>pinSVG(v,{rotulo:false,apagado:true})).join("")}
+const picker=window.L?null:criarMapa("mapa-picker",{voce:false,onPick:(x,y)=>{pick={x,y};desenharPick()}});
+let pickerReal=null,pickMarker=null;
+function garantirPicker(){
+  if(pickerReal||!window.L)return;
+  try{pickerReal=novoMapa($("#mapa-picker"),{zoom:16});pickerReal.m.on("click",e=>{pick={lat:+e.latlng.lat.toFixed(5),lng:+e.latlng.lng.toFixed(5),manual:true};desenharPick()})}catch(e){console.error(e)}
+}
+function pickPadrao(){const e=logado()?enderecoConta():null,base=e&&temGeo(e)?{lat:+e.lat,lng:+e.lng}:voceGeo;return {...aproximar(base,(sessao&&sessao.user&&sessao.user.id)||"vitrine"),manual:false}}
+const iconePick=()=>L.divIcon({className:"pin-ic",html:`<svg class="pin-svg"><g class="pick"><circle r="46" style="fill:var(--violeta);opacity:.2;stroke:none"/><circle r="9"/><text x="14" y="-12">AQUI</text></g></svg>`,iconSize:[0,0],iconAnchor:[0,0]});
+function desenharPick(){
+  if(window.L&&!picker){garantirPicker();if(!pickerReal)return;const p=temGeo(pick)?pick:pickPadrao();
+    if(!pickMarker){pickMarker=L.marker([p.lat,p.lng],{draggable:true,icon:iconePick(),zIndexOffset:3000}).addTo(pickerReal.m);pickMarker.on("dragend",()=>{const ll=pickMarker.getLatLng();pick={lat:+ll.lat.toFixed(5),lng:+ll.lng.toFixed(5),manual:true}})}
+    else pickMarker.setLatLng([p.lat,p.lng]);
+    if(!pick||!pick.manual)pickerReal.m.setView([p.lat,p.lng],16,{animate:false});return}
+  picker.extra.innerHTML=pick?`<g class="pick" transform="translate(${pick.x} ${pick.y})"><circle r="60" style="fill:var(--violeta);opacity:.2;stroke:none"/><circle r="9"/><text x="14" y="-12">AQUI</text></g>`:""}
+function pinsPicker(){
+  if(window.L&&!picker){garantirPicker();if(!pickerReal)return;pickerReal.grupo.clearLayers();
+    for(const v of todas()){const g=geoDe(v);L.marker([g.lat,g.lng],{icon:iconePin(v,{rotulo:false,apagado:true}),interactive:false,keyboard:false}).addTo(pickerReal.grupo)}
+    setTimeout(()=>{pickerReal.m.invalidateSize();desenharPick()},60);return}
+  picker.pins.innerHTML=todas().map(v=>pinSVG(v,{rotulo:false,apagado:true})).join("")}
 
 function gerarVitrine(frase,nome){
   const n=norm(frase);
@@ -2771,8 +2968,9 @@ $("#btn-criar").onclick=()=>{
   if(frase.length<8){$("#criar-erro").textContent="Escreva uma frase sobre o que você faz, ou toque num exemplo.";$("#frase").focus();return}
   $("#criar-erro").textContent="";
   const g=gerarVitrine(frase,$("#nome").value);
-  const pos=pick||{x:Math.round(380+Math.random()*300),y:Math.round(140+Math.random()*120)};
-  rascunho={id:"v"+Date.now().toString(36),...g,frase,x:pos.x,y:pos.y,zap:$("#zap").value.trim(),foto:null,nota:null,viz:0,exemplo:false,criadaEm:Date.now()};
+  const pos=window.L?(temGeo(pick)?pick:pickPadrao()):(pick||{x:Math.round(380+Math.random()*300),y:Math.round(140+Math.random()*120)});
+  rascunho={id:"v"+Date.now().toString(36),...g,frase,x:pos.x??500,y:pos.y??320,...(temGeo(pos)?{lat:pos.lat,lng:pos.lng}:{}),zap:$("#zap").value.trim(),foto:null,nota:null,viz:0,exemplo:false,criadaEm:Date.now()};
+  {const ec=logado()?enderecoConta():null;if(ec&&(ec.bairro||ec.cidade))rascunho.regiao=[ec.bairro,ec.cidade].filter(Boolean).join(", ").slice(0,60)}
   rascunho.storyTit=tituloStory(rascunho);
   animarGeracao();
 };
@@ -2884,7 +3082,7 @@ function vitrineRemota(x){
   if(!itens.length)return null;
   const foto=typeof x.foto_url==="string"&&/^https:\/\/[^\s'"()\\]+$/.test(x.foto_url)?x.foto_url:null;
   return {id:x.id,nome:txt(d.nome,60)||"Sem nome",cat:CATS[d.cat]?d.cat:"outros",desc:txt(d.desc,300),regiao:txt(d.regiao,60),itens,
-    x:num(d.x,0,W,500),y:num(d.y,0,H,320),zap:String(d.zap||"").replace(/\D/g,"").slice(0,15),hoje:d.hoje===true,
+    x:num(d.x,0,W,500),y:num(d.y,0,H,320),...(temGeo(d)&&Math.abs(d.lat)<35&&Math.abs(d.lng)<75?{lat:+d.lat,lng:+d.lng}:{}),zap:String(d.zap||"").replace(/\D/g,"").slice(0,15),hoje:d.hoje===true,
     storyTit:d.storyTit?txt(d.storyTit,40):null,storySub:d.storySub?txt(d.storySub,60):null,
     perguntas:(Array.isArray(d.perguntas)?d.perguntas:[]).map(p=>txt(p,90)).filter(Boolean).slice(0,3),
     plano:PLANOS[d.plano]?d.plano:"gratis",...extrasRemotos(d),foto,nota:typeof x.nota==="number"?x.nota:null,viz:Number(x.viz)||0,exemplo:false,remota:true,criadaEm:Date.parse(x.criada_em)||Date.now()};
@@ -2903,7 +3101,7 @@ async function carregarRemotas(){
     for(let i=criadas.length-1;i>=0;i--){const c=criadas[i];if(c.remota&&!ids.has(c.id)&&Date.now()-c.criadaEm>60000){criadas.splice(i,1);mudou=true}}
     for(const x of j.vitrines){
       if(pendentesTirar.has(x&&x.id))continue;
-      const ex=criadas.find(c=>c.id===(x&&x.id));if(ex){ex.remota=true;{const nv=vitrineRemota(x);if(nv){for(const k of ["nome","desc","itens","horario","pag","status","statusEm","oferta","zap","plano","perguntas","endereco","domicilio"]){if(JSON.stringify(ex[k])!==JSON.stringify(nv[k])){ex[k]=nv[k];mudou=true}}if(nv.foto&&ex.foto!==nv.foto&&!String(ex.foto||"").startsWith("data:")){ex.foto=nv.foto;mudou=true}}}if(typeof x.nota==="number"&&(ex.nota!==x.nota||ex.viz!==x.viz)){ex.nota=x.nota;ex.viz=Number(x.viz)||0;mudou=true}continue}
+      const ex=criadas.find(c=>c.id===(x&&x.id));if(ex){ex.remota=true;{const nv=vitrineRemota(x);if(nv){for(const k of ["nome","desc","itens","horario","pag","status","statusEm","oferta","zap","plano","perguntas","endereco","domicilio","lat","lng","regiao"]){if(JSON.stringify(ex[k])!==JSON.stringify(nv[k])){ex[k]=nv[k];mudou=true}}if(nv.foto&&ex.foto!==nv.foto&&!String(ex.foto||"").startsWith("data:")){ex.foto=nv.foto;mudou=true}}}if(typeof x.nota==="number"&&(ex.nota!==x.nota||ex.viz!==x.viz)){ex.nota=x.nota;ex.viz=Number(x.viz)||0;mudou=true}continue}
       const v=vitrineRemota(x);if(!v)continue;
       criadas.push(v);mudou=true;if(!novo||v.criadaEm>novo.criadaEm)novo=v;
     }
@@ -2950,7 +3148,7 @@ function aplicarClasses(){
   c.toggle("logado",on);c.toggle("deslogado",!on);c.toggle("visitante",!on&&visitante());
   const pf=on&&logado()?perfilConta():null;["cliente","profissional","ambos"].forEach(p=>c.toggle("perfil-"+p,pf===p));
 }
-function aplicarEstado(){aplicarClasses();renderConta();renderCasa();aplicarPlanoUI();rota(true)}
+function aplicarEstado(){atualizarVoce();aplicarClasses();renderConta();renderCasa();aplicarPlanoUI();rota(true)}
 function authHeader(){return sessao&&sessao.access_token?{Authorization:"Bearer "+sessao.access_token}:{}}
 function carregarScript(src){return new Promise((ok,erro)=>{const t=document.createElement("script");t.src=src;t.async=true;t.onload=ok;t.onerror=erro;document.head.appendChild(t)})}
 async function iniciarLogin(){
@@ -2975,7 +3173,7 @@ async function iniciarLogin(){
         }
       });
       try{const {data}=await sb.auth.getSession();sessao=data.session}catch(e){}
-      aplicarEstado();resolverConta();carregarMinhasIds().then(()=>renderTudo());checarAdmin();return;
+      aplicarEstado();resolverConta();carregarMinhasIds().then(()=>renderTudo());checarAdmin();completarGeo();return;
     }
   }
   modoConta="demo";
@@ -3048,6 +3246,34 @@ function lerPerfil(f,lerEnd){
   if(!end.numero)return{erro:"Escreva o número da casa (ou s/n).",el:f.querySelector("[name=numero]")};
   return{perfil:r.value,end};
 }
+/* Endereço → coordenadas (Nominatim/OpenStreetMap). Só rua, número, bairro, cidade e CEP: nunca o nome da pessoa. */
+async function geocodificar(e){
+  if(!e)return null;
+  const cep=String(e.cep||"").replace(/^(\d{5})(\d{3})$/,"$1-$2");
+  const tentativas=[
+    [{street:`${e.numero||""} ${e.rua||""}`.trim(),city:e.cidade,state:e.uf},"rua"],
+    [{street:e.rua,city:e.cidade,state:e.uf},"rua"],
+    [{postalcode:cep,country:"Brasil"},"cep"],
+    [{q:[e.bairro,e.cidade,e.uf].filter(Boolean).join(", ")},"bairro"],
+  ];
+  for(const [t,nivel] of tentativas){
+    const campos=Object.entries(t).filter(([,x])=>x&&String(x).trim());
+    if(!campos.length||(nivel==="rua"&&!e.rua))continue;
+    try{
+      const q=new URLSearchParams({format:"jsonv2",limit:"1",countrycodes:"br",...Object.fromEntries(campos)});
+      const r=await fetch("https://nominatim.openstreetmap.org/search?"+q,{headers:{"Accept-Language":"pt-BR"}});
+      if(!r.ok)continue;const j=await r.json();
+      if(j&&j[0]&&temGeo({lat:j[0].lat,lng:j[0].lon}))return {lat:+(+j[0].lat).toFixed(5),lng:+(+j[0].lon).toFixed(5),geoNivel:nivel};
+    }catch(err){}
+  }
+  return null;
+}
+let geoTentado=false;
+async function completarGeo(){
+  const e=logado()?enderecoConta():null;if(!e||temGeo(e)||geoTentado)return;
+  geoTentado=true;const g=await geocodificar(e);
+  if(g&&await salvarMeta({endereco:{...e,...g}}))renderTudo();
+}
 async function salvarMeta(patch){
   if(!logado())return false;
   if(modoConta==="real"&&sb&&!sessao.demo){
@@ -3077,6 +3303,7 @@ function abrirPerfil(){
     const r=lerPerfil(f,lerEnd);
     if(r.erro){$("#pf-erro").textContent=r.erro;r.el&&r.el.focus();return}
     const b=f.querySelector("[type=submit]");b.disabled=true;b.textContent="Salvando…";
+    {const g=await geocodificar(r.end);if(g)Object.assign(r.end,g)}
     if(await salvarMeta({perfil:r.perfil,endereco:r.end})){fecharSheet();toast("Perfil salvo.")}
     else{b.disabled=false;b.textContent="Salvar"}
   };
@@ -3234,6 +3461,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
     const btn=$("#auth-enviar"),txt=btn.textContent;btn.disabled=true;btn.textContent=m==="cadastro"?"Criando conta…":"Entrando…";
     try{
       await contaPronta;
+      if(pf){const g=await geocodificar(pf.end);if(g)Object.assign(pf.end,g)}
       if(modoConta==="real"){
         if(m==="cadastro"){
           const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:nome,plano:planoFinal,perfil:pf.perfil,endereco:pf.end},emailRedirectTo:location.origin+"/"}});
@@ -3278,7 +3506,7 @@ function msgAuth(e){
 function concluirLogin(m){
   const p=pendente;resetCriacao();
   try{sessionStorage.removeItem(CHAVE_VISIT)}catch(e){}
-  fecharSheet();aplicarEstado();carregarMinhasIds().then(()=>renderTudo());checarAdmin();
+  fecharSheet();aplicarEstado();carregarMinhasIds().then(()=>renderTudo());checarAdmin();completarGeo();
   toast(m==="cadastro"?`Conta criada. Boas-vindas, ${nomeConta()}!`:`Oi, ${nomeConta()}! Você entrou na sua conta.`);
   if(typeof p==="function")setTimeout(p,80);
   else if(typeof p==="string")location.hash=p;
@@ -3293,7 +3521,7 @@ async function sair(){
   if(rotaAtual==="criar"&&criarSujo()&&!(await confirmar({tit:"Sair da conta e descartar a vitrine?",txt:"Você está montando uma vitrine. Se sair da conta agora, o que preencheu será perdido.",sim:"Sair e descartar",nao:"Continuar montando"})))return;
   if(sb&&modoConta==="real"){try{await sb.auth.signOut()}catch(e){}}
   try{localStorage.removeItem(CHAVE_DEMO)}catch(e){}
-  sessao=null;souAdmin=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
+  sessao=null;souAdmin=false;voceFonte="ufabc";voceGeo={...UFABC};geoTentado=false;for(const r of Object.values(mapasReais))r.ajustado=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
   if(location.hash!=="#inicio")history.replaceState(null,"",location.pathname+location.search+"#inicio");
   aplicarEstado();window.scrollTo(0,0);toast("Você saiu da sua conta.");
 }
@@ -3639,8 +3867,8 @@ async function abrirGerenciar(id){
       :`<form class="ger-oferta" id="ger-oferta"><input name="texto" maxlength="60" placeholder="Ex.: Bolo de pote 3 por R$ 20" aria-label="Texto da oferta"><input name="preco" inputmode="decimal" placeholder="R$ (opcional)" aria-label="Preço da oferta"><button type="submit" class="btn btn-agua">Publicar até o fim do dia</button></form>`}
     </section>
     <section class="ger-sec"><h3>Divulgar</h3><div class="ger-grade">
-      <button type="button" class="btn btn-fantasma" data-baixar="story" data-vid="${esc(v.id)}">Baixar story</button>
-      <button type="button" class="btn btn-fantasma" data-baixar="post" data-vid="${esc(v.id)}">Baixar post</button>
+      <button type="button" class="btn btn-fantasma" data-baixar="story" data-vid="${esc(v.id)}">Postar story</button>
+      <button type="button" class="btn btn-fantasma" data-baixar="post" data-vid="${esc(v.id)}">Postar no feed</button>
       <button type="button" class="btn btn-fantasma" data-cartaz="${esc(v.id)}">Cartaz com QR para imprimir</button>
       <button type="button" class="btn btn-fantasma" data-compartilhar="${esc(v.id)}">Compartilhar link</button></div></section>
     <section class="ger-sec"><h3>Editar</h3><button type="button" class="btn btn-agua" data-editar="${esc(v.id)}">Editar nome, itens, horário e pagamento</button></section>
@@ -4625,15 +4853,17 @@ function rota(reaplicar){
   if(v==="admin")carregarAdmin();
   if(v==="criar"){renderCota();atualizarUsoRemoto()}
   if(v==="criar"&&etF.hidden===false)pinsPicker();
-  if(v==="mapa"&&sel){setTimeout(()=>selecionar(sel,false),50)}
+  if(v==="mapa")mostrarMapaReal("mapa-main");
+  if(v==="telao")mostrarMapaReal("mapa-telao");
+  if(v==="mapa"&&sel){setTimeout(()=>selecionar(sel,false),120)}
   window.scrollTo(0,0);
 }
 function renderTudo(){renderMapas();renderResultados();pinsPicker()}
 window.addEventListener("hashchange",aoMudarHash);
 
 criarMapa("mapa-cta",{rotulos:false,slice:true,voce:false});
-criarMapa("mapa-main");
-criarMapa("mapa-telao");
+if(!criarMapaReal("mapa-main"))criarMapa("mapa-main");
+if(!criarMapaReal("mapa-telao",{escuro:true,ctl:false}))criarMapa("mapa-telao");
 criarMapa("mapa-entrada",{rotulos:false,slice:true});
 
 /* ---------- Página inicial ---------- */
@@ -4799,7 +5029,7 @@ async function novaCriacao(){
   if(frase.length<8){$("#criar-erro").textContent="Escreva uma frase sobre o que você faz, grave um áudio ou toque num exemplo.";$("#frase").focus();return}
   $("#criar-erro").textContent="";
   const nome=$("#nome").value;
-  const pos=pick||{x:Math.round(380+Math.random()*300),y:Math.round(140+Math.random()*120)};
+  const pos=window.L?(temGeo(pick)?pick:pickPadrao()):(pick||{x:Math.round(380+Math.random()*300),y:Math.round(140+Math.random()*120)});
   mostrarEtapa(etG);
   const lis=[...document.querySelectorAll("#etapas li")];lis.forEach(l=>l.className="");
   const t0=performance.now(),crono=$("#cronometro");
@@ -4811,7 +5041,8 @@ async function novaCriacao(){
   if(minha!==geracao)return; // saiu da tela ou trocou de conta no meio
   if(res.motivo==="moderacao"){mostrarEtapa(etF);$("#criar-erro").textContent="Nossa IA não aceitou essa foto ou frase"+(res.msg?": "+res.msg:"")+". Tente outra.";return}
   const g=res.ok?normalizarIA(res.dados,frase,nome):gerarVitrine(frase,nome);
-  rascunho={id:"v"+Date.now().toString(36),...g,frase,x:pos.x,y:pos.y,zap:$("#zap").value.trim(),foto:null,nota:null,viz:0,exemplo:false,criadaEm:Date.now()};
+  rascunho={id:"v"+Date.now().toString(36),...g,frase,x:pos.x??500,y:pos.y??320,...(temGeo(pos)?{lat:pos.lat,lng:pos.lng}:{}),zap:$("#zap").value.trim(),foto:null,nota:null,viz:0,exemplo:false,criadaEm:Date.now()};
+  {const ec=logado()?enderecoConta():null;if(ec&&(ec.bairro||ec.cidade))rascunho.regiao=[ec.bairro,ec.cidade].filter(Boolean).join(", ").slice(0,60)}
   if(!rascunho.storyTit)rascunho.storyTit=tituloStory(rascunho);
   rascunho.fotosTipo=tiposDasFotos(g.fotosIA,papeis);
   rascunho.foto=escolherCapa(rascunho.fotosTipo);

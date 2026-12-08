@@ -171,6 +171,17 @@ O botão **Continuar com o Google** só aparece com a variável `LOGIN_GOOGLE=1`
 | `Error 400: redirect_uri_mismatch` | A redirect URI no Google não é idêntica à Callback URL do Supabase |
 | "Acesso bloqueado: app em teste" | O app está em Testing: publique em Audience |
 
+## Mapa real (v4.5)
+
+Não precisa de configuração nem de chave.
+
+- **Mapa:** Leaflet com as imagens do OpenStreetMap (no tema escuro e no Telão, as mesmas imagens com as cores invertidas). Carrega do jsDelivr; se a internet bloquear, o site volta para o mapa ilustrado.
+- **Endereço → ponto:** no cadastro e em "Editar perfil", o site procura o endereço no Nominatim (OpenStreetMap). Contas antigas com CEP são localizadas sozinhas no próximo acesso.
+- **Privacidade:** a vitrine aparece numa área aproximada (90 a 170 m do endereço da conta, sempre igual para a mesma conta). Se o profissional tocar ou arrastar o pino em "Onde você atende?", vale o ponto que ele escolheu.
+- **"Você":** o endereço da conta; sem endereço, a UFABC; com o botão **Perto de mim**, a localização do aparelho (o navegador pede permissão).
+- **Vitrines antigas** (criadas no mapa ilustrado) ganham coordenadas em volta da UFABC, na mesma posição do desenho.
+- **Telão:** mostra as vitrines até 25 km da UFABC, enquadradas sozinhas.
+
 ## Limite de funções da Vercel
 
 No plano grátis (Hobby), a Vercel aceita **no máximo 12 funções** em `api/` (os arquivos que começam com `_` não contam). Com 13, o deploy falha. Antes de criar uma rota nova, junte com uma existente.

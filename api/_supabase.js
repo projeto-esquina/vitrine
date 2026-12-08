@@ -114,8 +114,16 @@ function limparVitrine(v) {
     storyTit: txt(v.storyTit, 40) || null,
     storySub: txt(v.storySub, 60) || null,
     perguntas: (Array.isArray(v.perguntas) ? v.perguntas : []).map(p => txt(p, 90)).filter(Boolean).slice(0, 3),
+    ...geo(v),
     ...limparExtras(v),
   };
+}
+
+// Ponto no mapa real (v4.5): latitude e longitude dentro do Brasil, com 5 casas (~1 m).
+function geo(v) {
+  const lat = Number(v.lat), lng = Number(v.lng);
+  return Number.isFinite(lat) && Number.isFinite(lng) && lat > -34 && lat < 6 && lng > -74 && lng < -34
+    ? { lat: Math.round(lat * 1e5) / 1e5, lng: Math.round(lng * 1e5) / 1e5 } : {};
 }
 
 // Horário, formas de pagamento, situação do dia e oferta do dia (v4).
