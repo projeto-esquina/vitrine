@@ -3304,7 +3304,7 @@ async function trocarPlano(id){
     const {data,error}=await sb.auth.updateUser({data:{plano:id}});
     if(error){toast("Não deu para trocar o plano agora.");return false}
     if(data&&data.user)sessao.user=data.user;
-    try{await fetch("/api/plano",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:"{}"})}catch(e){}
+    try{await fetch("/api/minhas",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:"{}"})}catch(e){}
   }else{
     sessao.user.user_metadata.plano=id;
     try{const d=JSON.parse(localStorage.getItem(CHAVE_DEMO)||"{}");d.plano=id;localStorage.setItem(CHAVE_DEMO,JSON.stringify(d))}catch(e){}

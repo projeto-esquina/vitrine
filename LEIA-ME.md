@@ -11,10 +11,10 @@ vitrine-site/
     ├── vitrines.js        ← devolve as vitrines publicadas para o mapa e o telão
     ├── apagar.js          ← tira uma vitrine do mapa (moderação com senha, ou o próprio dono logado)
     ├── config.js          ← entrega ao navegador os dados públicos (contas, número do estande)
-    ├── minhas.js          ← "Minhas vitrines" de quem entrou na conta
+    ├── minhas.js          ← "Minhas vitrines" de quem entrou na conta (e, ao trocar de plano, atualiza o plano das vitrines)
+    ├── admin.js           ← painel admin (contas, planos, vitrines)
     ├── editar.js          ← o dono edita a vitrine publicada (horário, fechado hoje, oferta do dia)
     ├── pedidos.js         ← mural "Preciso de…"
-    ├── plano.js           ← depois de trocar de plano, atualiza o plano gravado nas vitrines da conta
     ├── denunciar.js       ← recebe denúncias de vitrines e mensagens da Ouvidoria (com protocolo)
     ├── ouvidoria.js       ← painel do grupo: listar, resolver, arquivar e devolver vitrine ao mapa
     ├── avaliacoes.js      ← avaliações dos vizinhos (ler e enviar; 1 por pessoa por vitrine)
@@ -144,7 +144,7 @@ Sem conta, a pessoa vê só a tela de entrada: **Criar conta grátis**, **Já te
 
 - O plano fica na conta e é gravado em cada vitrine publicada (`dados.plano`), pelo servidor, a partir da conta, e não do que o navegador manda.
 - O limite de vitrines é conferido no site e no `/api/publicar` (conta as vitrines da conta no mês, horário de Brasília).
-- Ao trocar de plano, `/api/plano` atualiza o plano das vitrines da conta e os recursos liberam na hora. Não precisa de SQL novo, mas o bloco **4** (`dono_id`) é necessário.
+- Ao trocar de plano, `/api/minhas` (POST) atualiza o plano das vitrines da conta e os recursos liberam na hora. Não precisa de SQL novo, mas o bloco **4** (`dono_id`) é necessário.
 - No modo demonstração, a contagem de vitrines é por aparelho.
 - Nas vitrines de exemplo: Zé Elétrica e Unhas da Lu são Premium; Bolos da Tê e Marmita da Cida são Pro.
 
@@ -170,6 +170,10 @@ O botão **Continuar com o Google** só aparece com a variável `LOGIN_GOOGLE=1`
 |---|---|
 | `Error 400: redirect_uri_mismatch` | A redirect URI no Google não é idêntica à Callback URL do Supabase |
 | "Acesso bloqueado: app em teste" | O app está em Testing: publique em Audience |
+
+## Limite de funções da Vercel
+
+No plano grátis (Hobby), a Vercel aceita **no máximo 12 funções** em `api/` (os arquivos que começam com `_` não contam). Com 13, o deploy falha. Antes de criar uma rota nova, junte com uma existente.
 
 ## Painel admin (v4.4)
 
