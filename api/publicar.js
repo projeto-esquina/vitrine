@@ -18,7 +18,9 @@ module.exports = async function handler(req, res) {
   const idPedido = String((b.vitrine || {}).id || "");
   const id = /^v[a-z0-9]{4,20}$/.test(idPedido) ? idPedido : "v" + crypto.randomBytes(6).toString("hex");
   const token = crypto.randomBytes(16).toString("hex");
-  const dono = await usuarioDoToken(req); // quem entrou na conta (ou null)
+  const dono = await usuarioDoToken(req); // quem entrou na conta
+  if (!dono) return res.status(401).json({ erro: "Entre na sua conta para publicar no mapa" });
+  if (excedeu("pubu:" + dono.id, 10, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitas vitrines seguidas, tente em alguns minutos" });
   // Plano da conta: vai junto com a vitrine (destaque no mapa e agendamento do Premium) e limita vitrines por mês.
   dados.plano = dono ? dono.plano : "gratis";
   if (dono && LIMITE_VITRINES[dono.plano] !== Infinity) {

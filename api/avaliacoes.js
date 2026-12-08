@@ -47,15 +47,19 @@ module.exports = async function handler(req, res) {
     if (req.method !== "POST") return res.status(405).json({ erro: "Use GET, POST ou PATCH" });
     const ip = ipDe(req);
     if (excedeu("aval:" + ip, 10, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitas avaliações seguidas" });
+    const quem = await usuarioDoToken(req);
+    if (!quem) return res.status(401).json({ erro: "Entre na sua conta para avaliar" });
     let b;
     try { b = corpo(req); } catch (e) { return res.status(400).json({ erro: "Pedido inválido" }); }
     const vid = String(b.vitrine_id || "");
     const nota = Number(b.nota);
     if (!/^v[a-z0-9]{4,20}$/.test(vid) || !Number.isInteger(nota) || nota < 1 || nota > 5) return res.status(400).json({ erro: "Avaliação inválida" });
+    const alvo = (await banco(`vitrines?select=dono_id&id=eq.${vid}`) || [])[0];
+    if (alvo && alvo.dono_id && alvo.dono_id === quem.id) return res.status(403).json({ erro: "Você não pode avaliar a própria vitrine" });
     try {
       await banco("avaliacoes", {
         method: "POST", headers: { Prefer: "return=minimal" },
-        body: JSON.stringify({ vitrine_id: vid, nota, texto: txt(b.texto, 300) || null, autor: txt(b.autor, 30) || null, apos_contato: b.apos_contato === true, ip_hash: hashIp(ip) }),
+        body: JSON.stringify({ vitrine_id: vid, nota, texto: txt(b.texto, 300) || null, autor: txt(b.autor, 30) || null, apos_contato: b.apos_contato === true, ip_hash: hashIp("conta:" + quem.id) }),
       });
     } catch (e) {
       if (String(e.message).includes("23505")) return res.status(409).json({ erro: "Você já avaliou esta vitrine" });

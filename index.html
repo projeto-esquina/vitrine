@@ -3065,6 +3065,7 @@ async function publicarNoServidor(v){
     const r=await fetch("/api/publicar",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},
       body:JSON.stringify({vitrine:dados,foto:typeof foto==="string"&&foto.startsWith("data:")?foto:null})});
     if(r.status===404||r.status===503){servidorVitrines=false;return}
+    if(r.status===401){toast("Sua sessão expirou: entre de novo na conta para a vitrine ir para o mapa de todo mundo.");return}
     if(r.status===403){toast("Você chegou no limite de vitrines do seu plano neste mês: ela ficou só neste celular.");return}
     if(!r.ok){toast("A vitrine ficou só neste celular por enquanto: o servidor não respondeu.");return}
     const j=await r.json();
@@ -4374,7 +4375,7 @@ function protocoloLocal(){const d=new Date();const p=n=>String(n).padStart(2,"0"
 async function enviarManifestacao(dados){
   if(servidorVitrines){
     try{
-      const r=await fetch("/api/denunciar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(dados)});
+      const r=await fetch("/api/denunciar",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify(dados)});
       if(r.ok){const j=await r.json();return {ok:true,protocolo:j.protocolo,ocultada:!!j.ocultada,real:true}}
       if(r.status===429)return {ok:false,erro:"Muitas mensagens seguidas. Tente de novo em alguns minutos."};
       if(r.status===400){const j=await r.json().catch(()=>({}));return {ok:false,erro:j.erro||"Confira os campos."}}
@@ -4572,7 +4573,7 @@ async function enviarAvaliacao(v,nota,texto,autor){
   const a={nota,texto:String(texto||"").trim().slice(0,300),autor:String(autor||"").trim().slice(0,30),apos_contato:fezContato(v.id),criada_em:new Date().toISOString()};
   if(!v.exemplo&&v.remota&&servidorVitrines){
     try{
-      const r=await fetch("/api/avaliacoes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({vitrine_id:v.id,...a})});
+      const r=await fetch("/api/avaliacoes",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify({vitrine_id:v.id,...a})});
       if(r.status===409){marcarAvaliou(v.id);return {ok:false,erro:"Você já avaliou esta vitrine."}}
       if(r.status===429)return {ok:false,erro:"Muitas avaliações seguidas. Tente daqui a pouco."};
       if(r.ok){const d=await r.json();v.nota=d.media;v.viz=d.total;marcarAvaliou(v.id);renderTudo();return {ok:true}}
@@ -4959,9 +4960,10 @@ async function gerarNoServidor(frase,nome){
   const ctl=new AbortController();const limite=setTimeout(()=>ctl.abort(),75000);
   try{
     const fs=fotos.slice(0,3);
-    const r=await fetch("/api/gerar-pagina",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctl.signal,
+    const r=await fetch("/api/gerar-pagina",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},signal:ctl.signal,
       body:JSON.stringify({frase,nome:nome||"",fotos:fs})});
     if(r.status===404)return {ok:false,motivo:"sem-ia"};
+    if(r.status===401)return {ok:false,motivo:"sem-conta"};
     if(r.status===429)return {ok:false,motivo:"rate_limited"};
     if(r.status===422){const j=await r.json().catch(()=>({}));return {ok:false,motivo:"moderacao",msg:j.erro||""}}
     if(!r.ok){const j=await r.json().catch(()=>({}));return {ok:false,motivo:"erro",msg:j.erro||("código "+r.status)}}
@@ -5016,6 +5018,7 @@ function normalizarIA(r,frase,nome){
     riscoIA:(r.risco&&Array.isArray(r.risco.motivos)?r.risco.motivos:[]).map(m=>({id:String(m&&m.padrao||""),trecho:String(m&&m.trecho||"").slice(0,120)})).filter(m=>m.id&&m.trecho).slice(0,5)};
 }
 const MOTIVOS={
+  "sem-conta":"Sua sessão expirou: saia e entre de novo na sua conta para a nossa IA ler a foto. Por enquanto, a vitrine foi montada no modo demonstração.",
   "sem-ia":"Aqui o site foi aberto sem a nossa IA (arquivo no computador ou prévia). Para a nossa IA ler a foto, use o site publicado: vitrine-ufabc-ieng.vercel.app.","erro":"Não deu para falar com a nossa IA agora, então a vitrine foi montada no modo demonstração.",
   "not_granted":"Você não autorizou o uso da nossa IA, então a vitrine foi montada no modo demonstração.",
   "rate_limited":"Nossa IA está ocupada agora, então a vitrine foi montada no modo demonstração. Tente de novo em instantes.",

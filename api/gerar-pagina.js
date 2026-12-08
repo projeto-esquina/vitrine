@@ -3,6 +3,7 @@
 // A chave fica só aqui no servidor, na variável de ambiente ANTHROPIC_API_KEY (nunca no HTML).
 
 const { padroesRelevantes } = require("./_golpes");
+const { configurado, usuarioDoToken, excedeu } = require("./_supabase");
 const MODELO = process.env.VITRINE_MODELO || "claude-sonnet-5-5";
 const CATEGORIAS = "eletricista, encanador, marmita, bolos, beleza, costura, limpeza, bazar, artesanato, pet, aulas, reparos, mercado, lanches, festas, saude, cuidador, fretes, mecanica, informatica, construcao, documentos, outros";
 const MAX_FOTOS = 3;
@@ -51,6 +52,12 @@ module.exports = async function handler(req, res) {
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "?";
   if (excedeuLimite(ip)) return res.status(429).json({ erro: "Muitos pedidos, tente em alguns minutos" });
+  // Só quem tem conta usa a IA (cada pedido gasta crédito da Anthropic). Sem Supabase, o protótipo segue aberto.
+  if (configurado()) {
+    const u = await usuarioDoToken(req);
+    if (!u) return res.status(401).json({ erro: "Entre na sua conta para a nossa IA montar a vitrine" });
+    if (excedeu("ia:" + u.id, 12, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitos pedidos seguidos, tente em alguns minutos" });
+  }
 
   const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
   const frase = String(body.frase || "").trim().slice(0, 500);

@@ -182,6 +182,13 @@ Não precisa de configuração nem de chave.
 - **Vitrines antigas** (criadas no mapa ilustrado) ganham coordenadas em volta da UFABC, na mesma posição do desenho.
 - **Telão:** mostra as vitrines até 25 km da UFABC, enquadradas sozinhas.
 
+## Travas de segurança (v4.6)
+
+- **IA (`/api/gerar-pagina`)** e **publicar (`/api/publicar`)**: só com conta logada (o servidor confere o token), com limite por conta além do limite por IP. Sem o Supabase configurado, a IA segue aberta (protótipo local).
+- **Avaliações**: só com conta, uma por conta em cada vitrine, e o dono não avalia a própria vitrine.
+- **Denúncias**: qualquer pessoa denuncia, mas a vitrine só sai do mapa sozinha com **3 contas diferentes, de pelo menos 2 conexões diferentes**. Denúncia de visitante vai para a fila do grupo (Telão → Moderar vitrines, ou Painel admin).
+- Continue com o **teto de gasto** ligado na Anthropic.
+
 ## Limite de funções da Vercel
 
 No plano grátis (Hobby), a Vercel aceita **no máximo 12 funções** em `api/` (os arquivos que começam com `_` não contam). Com 13, o deploy falha. Antes de criar uma rota nova, junte com uma existente.
