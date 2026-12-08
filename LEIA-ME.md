@@ -171,6 +171,15 @@ O botão **Continuar com o Google** só aparece com a variável `LOGIN_GOOGLE=1`
 | `Error 400: redirect_uri_mismatch` | A redirect URI no Google não é idêntica à Callback URL do Supabase |
 | "Acesso bloqueado: app em teste" | O app está em Testing: publique em Audience |
 
+## Painel admin (v4.4)
+
+Endereço: `https://<seu-site>/#admin` (também em **Minha conta → Painel admin** e no **Telão**, ao lado de "Moderar vitrines").
+
+- **Quem entra:** crie na Vercel a variável `ADMIN_EMAILS` com os e-mails das contas do grupo, separados por vírgula (ex.: `ana@gmail.com,bruno@gmail.com`), e faça Redeploy. Essas contas entram direto e veem o link em Minha conta.
+- **Sem `ADMIN_EMAILS`:** qualquer conta logada abre o painel digitando a senha do grupo (`MODERACAO_SENHA`). Serve para começar, mas o certo é cadastrar os e-mails.
+- **O que tem:** contas por perfil e plano, receita simulada (se os planos fossem cobrados), vitrines no mapa e fora dele, denúncias abertas; lista de contas com busca e filtros, troca de plano, uso de vitrines no mês e **Excluir conta** (as vitrines da conta saem do mapa e a conta é apagada do Supabase, sem volta); lista de vitrines com **Tirar do mapa / Devolver ao mapa**.
+- Usa a `SUPABASE_SECRET_KEY` que já existe (a API de contas do Supabase). Nenhuma chave vai para o navegador.
+
 ## Trocar o modelo da IA
 
 Crie a variável `VITRINE_MODELO` (por exemplo `claude-haiku-5-5`, mais barato) e faça Redeploy.

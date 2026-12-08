@@ -1503,6 +1503,67 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 #casa-completar .casa-faixa{margin-top:18px}
 .perfil-cliente .casa-atalhos{grid-template-columns:repeat(2,1fr)}
 .ig{display:inline-flex;align-items:center;gap:6px}.ig svg{flex:none}
+
+/* v4.4 · Minha conta: dados em seções, uma ação principal e as saídas com o mesmo peso */
+.conta2{display:grid}
+.c2-cab{display:flex;align-items:center;gap:12px;padding:2px 48px 16px 0}
+.c2-quem{min-width:0;flex:1}
+.c2-quem b{display:block;font-size:18px}
+.c2-quem small{display:block;color:var(--texto-2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c2-chip{flex:none;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;padding:6px 10px;border-radius:99px;background:var(--sup-2);color:var(--violeta-txt);border:1px solid var(--linha)}
+.c2-sec{border-top:1px solid var(--linha);padding:16px 0}
+.c2-tit{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.c2-tit h3{margin:0;font-size:16px}
+.c2-txt{margin:2px 0 0;color:var(--texto-2);font-size:14px;line-height:1.45}
+.c2-falta{color:#B54708;font-weight:700}
+:root[data-tema="escuro"] .c2-falta{color:#FEC84B}
+.conta2 .conta-planos{margin:6px 0 8px}
+.c2-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.c2-agora{border-top:1px solid var(--linha);padding-top:18px;display:grid;gap:8px}
+.c2-agora .btn{width:100%;font-size:16px;padding:14px 18px}
+.c2-agora>small{color:var(--texto-2);font-size:13px;text-align:center}
+.c2-saidas{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;border-top:1px solid var(--linha);margin-top:10px;padding-top:4px}
+.c2-saidas .lk{background:none;border:0;font:inherit;font-weight:700;font-size:14px;color:var(--texto);cursor:pointer;padding:12px 0;text-decoration:none}
+
+/* v4.4 · Painel admin */
+.adm{max-width:1180px;margin:0 auto;padding:24px var(--gut-r) 56px var(--gut)}
+.adm-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.adm-cab h1{font-size:clamp(28px,5vw,40px);letter-spacing:-.025em;margin:4px 0 0}
+.adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.adm-kpi{background:var(--sup);border:1px solid var(--linha);border-radius:18px;padding:14px 16px;min-width:0}
+.adm-kpi .rotulo{display:block}
+.adm-kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums;color:var(--texto)}
+.adm-kpi small{display:block;color:var(--texto-2);font-size:12.5px;line-height:1.4}
+.adm-kpi .link-btn{font-size:12.5px}
+.adm-abas{display:flex;margin-top:26px;border-bottom:1px solid var(--linha)}
+.adm-aba{background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;margin:0 18px -1px 0;font:inherit;font-weight:800;font-size:15px;color:var(--texto-2);cursor:pointer}
+.adm-aba[aria-selected="true"]{color:var(--texto);border-bottom-color:var(--agua)}
+.adm-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.adm-filtros input,.adm-filtros select{background:var(--sup);border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:var(--texto)}
+.adm-filtros input{flex:1 1 220px;min-width:0}
+.adm-conta{margin:0 0 8px;color:var(--texto-2);font-size:13px}
+.adm-tab-wrap{overflow-x:auto;border:1px solid var(--linha);border-radius:16px;background:var(--sup)}
+.adm-tab{width:100%;border-collapse:collapse;font-size:14px;min-width:880px}
+.adm-tab th{text-align:left;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto-2);font-weight:600;padding:12px 14px;border-bottom:1px solid var(--linha);white-space:nowrap}
+.adm-tab td{padding:10px 14px;border-bottom:1px solid var(--linha);vertical-align:middle}
+.adm-tab tr:last-child td{border-bottom:0}
+.adm-tab td b{display:block;font-weight:700}
+.adm-tab td small{display:block;color:var(--texto-2);font-size:12.5px}
+.adm-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm-tab select{background:var(--sup-2);border:1px solid var(--linha);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;color:var(--texto)}
+.adm-st{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;white-space:nowrap}
+.adm-st i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.adm-st.on{color:var(--verde-txt)}.adm-st.on i{background:currentColor}
+.adm-st.off{color:var(--texto-2)}.adm-st.off i{border:2px solid currentColor}
+.adm-voce{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--violeta-txt);font-weight:700}
+.adm-acao{background:none;border:1px solid var(--linha);border-radius:10px;padding:7px 12px;font:inherit;font-size:13px;font-weight:700;color:var(--texto);cursor:pointer;white-space:nowrap}
+.adm-acao.perigo{color:#B42318;border-color:rgba(180,35,24,.35)}
+:root[data-tema="escuro"] .adm-acao.perigo{color:#FDA29B;border-color:rgba(253,162,155,.35)}
+.adm-acao:disabled{opacity:.5;cursor:wait}
+.adm-vazio{padding:22px;text-align:center;color:var(--texto-2)}
+.adm-aviso{margin-top:20px;padding:16px 18px;border-radius:16px;border:1px solid var(--linha);background:var(--sup);max-width:640px}
+.adm-aviso small{display:block;color:var(--texto-2);margin-top:4px;line-height:1.45}
+.adm-senha{margin-top:20px;max-width:420px;display:grid;gap:10px}
 </style>
 <script>try{if(localStorage.getItem("vitrine-letra")==="1")document.documentElement.classList.add("letra-g")}catch(e){}</script>
 <script>(function(){var l=false,v=false;try{if(localStorage.getItem("vitrine-conta-demo"))l=true;else for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||"")){l=true;break}}}catch(e){}try{v=sessionStorage.getItem("vitrine-visitante")==="1"}catch(e){}var c=document.documentElement.classList;c.add(l?"logado":"deslogado");if(!l&&v)c.add("visitante")})()</script>
@@ -1847,6 +1908,14 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 </section>
 
 
+<!-- PAINEL ADMIN -->
+<section class="view v-admin" id="v-admin" hidden>
+  <div class="adm">
+    <div class="adm-cab"><div><span class="rotulo">Gestão do Vitrine</span><h1>Painel admin</h1></div><button type="button" class="btn btn-fantasma" id="adm-atualizar">Atualizar</button></div>
+    <div id="admin-corpo"></div>
+  </div>
+</section>
+
 <!-- POLÍTICA DE PRIVACIDADE -->
 <section class="view v-doc" id="v-privacidade" hidden>
   <article class="doc">
@@ -2142,7 +2211,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
       <div class="telao-lado">
         <div class="contador"><b id="tel-cont">0</b><span>vitrines no mapa do bairro</span></div>
         <div class="telao-cta"><small>Teste em um minuto</small>Fotografe 3 objetos do estande e veja a sua vitrine surgir aqui, ao vivo.</div>
-        <div class="telao-qr"><div class="l-qr" data-qr></div><div><b>Crie a sua agora</b><small>Aponte a câmera do celular para o código.</small><button type="button" class="lk" id="qr-trocar">Trocar o link do código</button> <button type="button" class="lk" id="mod-abrir" style="margin-left:12px" hidden>Moderar vitrines</button></div></div>
+        <div class="telao-qr"><div class="l-qr" data-qr></div><div><b>Crie a sua agora</b><small>Aponte a câmera do celular para o código.</small><button type="button" class="lk" id="qr-trocar">Trocar o link do código</button> <button type="button" class="lk" id="mod-abrir" style="margin-left:12px" hidden>Moderar vitrines</button> <a href="#admin" class="lk" style="margin-left:12px">Painel admin</a></div></div>
         <div class="qr-editor" id="qr-editor" hidden><label for="qr-link">Link que o código abre</label><input id="qr-link" type="url" placeholder="https://…"><button type="button" class="btn btn-agua" id="qr-salvar">Salvar link</button></div>
         <div class="qr-editor" id="mod-painel" hidden><label for="mod-senha">Senha de moderação do grupo</label><input id="mod-senha" type="password" autocomplete="off" placeholder="A mesma da variável MODERACAO_SENHA"><div class="mod-lista" id="mod-lista"></div><div class="mod-ouv"><div class="mod-ouv-cab"><b>Denúncias e ouvidoria</b><button type="button" class="btn btn-fantasma" id="ouv-carregar">Carregar</button></div><div id="ouv-lista"></div></div></div>
         <div class="feed" id="feed"></div>
@@ -2906,7 +2975,7 @@ async function iniciarLogin(){
         }
       });
       try{const {data}=await sb.auth.getSession();sessao=data.session}catch(e){}
-      aplicarEstado();resolverConta();carregarMinhasIds().then(()=>renderTudo());return;
+      aplicarEstado();resolverConta();carregarMinhasIds().then(()=>renderTudo());checarAdmin();return;
     }
   }
   modoConta="demo";
@@ -3209,7 +3278,7 @@ function msgAuth(e){
 function concluirLogin(m){
   const p=pendente;resetCriacao();
   try{sessionStorage.removeItem(CHAVE_VISIT)}catch(e){}
-  fecharSheet();aplicarEstado();carregarMinhasIds().then(()=>renderTudo());
+  fecharSheet();aplicarEstado();carregarMinhasIds().then(()=>renderTudo());checarAdmin();
   toast(m==="cadastro"?`Conta criada. Boas-vindas, ${nomeConta()}!`:`Oi, ${nomeConta()}! Você entrou na sua conta.`);
   if(typeof p==="function")setTimeout(p,80);
   else if(typeof p==="string")location.hash=p;
@@ -3224,7 +3293,7 @@ async function sair(){
   if(rotaAtual==="criar"&&criarSujo()&&!(await confirmar({tit:"Sair da conta e descartar a vitrine?",txt:"Você está montando uma vitrine. Se sair da conta agora, o que preencheu será perdido.",sim:"Sair e descartar",nao:"Continuar montando"})))return;
   if(sb&&modoConta==="real"){try{await sb.auth.signOut()}catch(e){}}
   try{localStorage.removeItem(CHAVE_DEMO)}catch(e){}
-  sessao=null;fecharSheet();resetCriacao();
+  sessao=null;souAdmin=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
   if(location.hash!=="#inicio")history.replaceState(null,"",location.pathname+location.search+"#inicio");
   aplicarEstado();window.scrollTo(0,0);toast("Você saiu da sua conta.");
 }
@@ -3985,25 +4054,36 @@ function glifoCanvas(ctx,v,cx,cy,tam){
 }
 async function abrirMinhas(){
   if(!logado())return abrirAuth("entrar");
-  const u=sessao.user||{},nome=nomeCompleto(),pl=planoConta();
-  abrirSheet(`<div class="sheet-grid conta-sheet"><div>
-    <span class="rotulo">Minha conta</span>
-    <div class="conta-cab"><span class="conta-av">${esc(iniciais(nome||"?"))}</span><div><b>${esc(nome)}</b><small>${esc(u.email||"")}${sessao.demo?" · demonstração":""}</small></div></div>
-    <div class="minha"><span><b>${esc(PERFIS[perfilConta()].tit)}</b><small>${enderecoConta()?esc(enderecoTexto(enderecoConta())):"Endereço ainda não informado"}</small></span><span class="minha-acoes"><button type="button" class="btn btn-fantasma" data-perfil>Editar perfil</button></span></div>
-    <fieldset class="auth-planos conta-planos so-vende"><legend class="rotulo">Seu plano</legend>
-      ${Object.entries(PLANOS).map(([id,p])=>`<label class="auth-plano"><input type="radio" name="conta-plano" value="${id}"${id===pl?" checked":""}><span><b>${esc(p.curto)}</b><small>${id==="gratis"?"grátis":esc(p.preco)+esc(p.per)}</small></span></label>`).join("")}
-    </fieldset>
-    <div class="plano-resumo so-vende" id="conta-resumo" aria-live="polite">${resumoPlano(pl)}</div>
-    <p class="dica so-vende" style="margin-top:6px">No protótipo, trocar de plano não cobra nada.</p>
-    <h3 class="so-vende" style="margin-top:18px">Minhas vitrines</h3>
-    <div class="minhas so-vende" id="minhas"><p class="dica">Carregando…</p></div>
-    <div class="conta-links"><button type="button" class="btn btn-fantasma so-vende" data-fiado>Caderninho de fiado</button><button type="button" class="btn btn-fantasma" data-mural>Pedidos do bairro</button></div>
-    <button type="button" class="btn btn-fantasma" id="btn-sair" style="margin-top:18px">Sair da conta</button>
-  </div></div>`);
+  const u=sessao.user||{},nome=nomeCompleto(),pl=planoConta(),pf=perfilConta(),end=enderecoConta(),vende=pf!=="cliente";
+  abrirSheet(`<div class="conta2">
+    <div class="c2-cab"><span class="conta-av">${esc(iniciais(nome||"?"))}</span><div class="c2-quem"><b>${esc(nome)}</b><small>${esc(u.email||"")}${sessao.demo?" · demonstração":""}</small></div><span class="c2-chip">${esc(PERFIS[pf].nome)}</span></div>
+    <section class="c2-sec">
+      <div class="c2-tit"><h3>Perfil e endereço</h3><button type="button" class="link-btn" data-perfil>Editar</button></div>
+      <p class="c2-txt">${esc(PERFIS[pf].tit)}</p>
+      <p class="c2-txt${end?"":" c2-falta"}">${end?esc(enderecoTexto(end)):"Falta informar seu endereço e CEP."}</p>
+    </section>
+    ${vende?`<section class="c2-sec">
+      <div class="c2-tit"><h3>Plano</h3><small class="dica">Sem cobrança no protótipo</small></div>
+      <fieldset class="auth-planos conta-planos"><legend class="c2-sr">Seu plano</legend>
+        ${Object.entries(PLANOS).map(([id,p])=>`<label class="auth-plano"><input type="radio" name="conta-plano" value="${id}"${id===pl?" checked":""}><span><b>${esc(p.curto)}</b><small>${id==="gratis"?"grátis":esc(p.preco)+esc(p.per)}</small></span></label>`).join("")}
+      </fieldset>
+      <p class="c2-txt" id="conta-resumo" aria-live="polite">${esc(PLANO_EXTRA[pl].ganha.join(" · "))}</p>
+    </section>
+    <section class="c2-sec">
+      <div class="c2-tit"><h3>Minhas vitrines</h3></div>
+      <div class="minhas" id="minhas"><p class="dica">Carregando…</p></div>
+    </section>`:""}
+    <div class="c2-agora">
+      ${vende?`<a href="#criar" class="btn btn-agua" data-fechar-sheet>Criar uma vitrine</a><small>Uma foto e a nossa IA monta o catálogo, o post e o story.</small>`
+        :`<a href="#mapa" class="btn btn-agua" data-fechar-sheet>Encontrar quem faz</a><small>Busque no mapa do bairro e chame direto no WhatsApp.</small>`}
+      <div class="c2-saidas">${vende?`<button type="button" class="lk" data-fiado>Caderninho de fiado</button>`:""}<button type="button" class="lk" data-mural>Pedidos do bairro</button>${souAdmin?`<a href="#admin" class="lk" data-fechar-sheet>Painel admin</a>`:""}<button type="button" class="lk" id="btn-sair">Sair da conta</button></div>
+    </div>
+  </div>`);
   $("#btn-sair").onclick=sair;
-  document.querySelectorAll('[name="conta-plano"]').forEach(r=>r.addEventListener("change",()=>{$("#conta-resumo").innerHTML=resumoPlano(r.value);trocarPlano(r.value)}));
+  if(!vende)return;
+  document.querySelectorAll('[name="conta-plano"]').forEach(r=>r.addEventListener("change",()=>{$("#conta-resumo").textContent=PLANO_EXTRA[r.value].ganha.join(" · ");trocarPlano(r.value)}));
   const linha=(id,nomeV,cat,quando,oculta)=>`<div class="minha"><span><b>${esc(nomeV||"Sem nome")}</b><small>${esc((CATS[cat]||CATS.outros).r)} · ${quando}${oculta?" · fora do mapa":""}</small></span>${oculta?"":`<span class="minha-acoes"><button type="button" class="btn btn-fantasma" data-ver-minha="${esc(id)}">Ver</button><button type="button" class="btn btn-agua" data-gerenciar="${esc(id)}">Gerenciar</button></span>`}</div>`;
-  const vazio=`<p class="dica">Você ainda não publicou nenhuma vitrine com esta conta. <a href="#criar" class="link-btn" data-fechar-sheet>Criar minha vitrine</a></p>`;
+  const vazio=`<p class="dica">Você ainda não publicou nenhuma vitrine com esta conta.</p>`;
   if(sessao.demo||!sessao.access_token){
     const loc=criadas.filter(v=>v.doAparelho).sort((a,b)=>b.criadaEm-a.criadaEm);
     $("#minhas").innerHTML=(loc.length?loc.map(v=>linha(v.id,v.nome,v.cat,new Date(v.criadaEm).toLocaleDateString("pt-BR"),false)).join(""):vazio)+`<p class="dica">Modo demonstração: aparecem as vitrines criadas neste aparelho.</p>`;
@@ -4380,10 +4460,149 @@ if(COM_SERVIDOR){
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)carregarRemotas()});
 }
 
+/* ---------- Painel admin (v4.4) ----------
+   Quem é admin: conta com e-mail em ADMIN_EMAILS na Vercel. Sem essa variável, a conta logada
+   entra com a senha do grupo (MODERACAO_SENHA). O servidor confere tudo em /api/admin. */
+let souAdmin=false,adminDados=null,adminSenha="",adminAba="contas";
+const admFiltro={q:"",perfil:"",plano:"",vq:"",vst:""};
+async function checarAdmin(){
+  souAdmin=false;if(!logado()||sessao.demo||!sessao.access_token)return;
+  try{const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify({acao:"sou"})});if(r.ok)souAdmin=!!(await r.json()).admin}catch(e){}
+}
+async function pedirAdmin(dados){
+  const r=await fetch("/api/admin",{method:"POST",headers:{"Content-Type":"application/json",...authHeader()},body:JSON.stringify({...dados,...(adminSenha?{senha:adminSenha}:{})})});
+  let j={};try{j=await r.json()}catch(e){}
+  return {ok:r.ok,status:r.status,j};
+}
+const admData=d=>d?new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"2-digit"}):"—";
+const admNum=n=>Number(n||0).toLocaleString("pt-BR");
+const admQt=(n,um,varios)=>`${admNum(n)} ${Number(n)===1?um:varios}`;
+const admBRL=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+async function carregarAdmin(){
+  const el=$("#admin-corpo");if(!el)return;
+  if(!logado()){el.innerHTML="";return}
+  el.innerHTML=`<p class="dica" style="margin-top:20px">Carregando…</p>`;
+  let res;
+  try{res=await pedirAdmin({acao:"tudo"})}catch(e){el.innerHTML=`<div class="adm-aviso"><b>Sem conexão com o servidor.</b><small>O painel admin só funciona no site publicado, com o Supabase ligado.</small></div>`;return}
+  if(!res.ok){
+    if(res.j.precisaSenha){
+      el.innerHTML=`<form class="adm-senha" id="adm-senha-form"><div class="campo"><label for="adm-senha">Senha do grupo</label><input id="adm-senha" type="password" autocomplete="off" placeholder="A mesma de Moderar vitrines"></div>
+        ${adminSenha?`<p class="auth-erro" role="alert">Senha errada.</p>`:""}<button type="submit" class="btn btn-agua">Abrir o painel</button>
+        <small class="dica">Para entrar sem senha, cadastre os e-mails dos administradores na variável ADMIN_EMAILS da Vercel.</small></form>`;
+      $("#adm-senha-form").onsubmit=ev=>{ev.preventDefault();adminSenha=$("#adm-senha").value;carregarAdmin()};
+      $("#adm-senha").focus();return;
+    }
+    el.innerHTML=`<div class="adm-aviso"><b>${esc(res.j.erro||"Não deu para abrir o painel agora.")}</b>${res.j.motivo?`<small>${esc(res.j.motivo)}</small>`:""}</div>`;
+    return;
+  }
+  adminDados=res.j;renderAdmin();
+}
+function renderAdmin(){
+  const el=$("#admin-corpo"),d=adminDados;if(!el||!d)return;
+  const r=d.resumo,pf=r.perfil,pl=r.plano;
+  const kpi=(rot,val,sub)=>`<div class="adm-kpi"><span class="rotulo">${rot}</span><b>${val}</b><small>${sub}</small></div>`;
+  el.innerHTML=`<div class="adm-kpis">
+      ${kpi("Contas",admNum(r.contas),`${admQt(pf.cliente,"cliente","clientes")} · ${admQt(pf.profissional,"profissional","profissionais")} · ${admNum(pf.ambos)} os dois${pf.sem?` · ${admNum(pf.sem)} sem perfil`:""}`)}
+      ${kpi("Planos",`${admNum(pl.pro+pl.premium)} <small style="display:inline;font-size:14px;font-weight:700">${pl.pro+pl.premium===1?"pagante":"pagantes"}</small>`,`Básico ${admNum(pl.gratis)} · Pro ${admNum(pl.pro)} · Premium ${admNum(pl.premium)}`)}
+      ${kpi("Receita simulada",admBRL(r.receitaSimulada),"por mês, se os planos fossem cobrados")}
+      ${kpi("Vitrines no mapa",admNum(r.noMapa),`${admNum(r.foraDoMapa)} fora do mapa · ${admNum(r.semDono)} sem conta`)}
+      ${kpi("Denúncias abertas",admNum(r.denunciasAbertas),`${admNum(r.ouvidoriaAbertas)} na ouvidoria · <a href="#telao" class="link-btn">resolver no Telão</a>`)}
+      ${kpi("Movimento",admNum(r.avaliacoes),`${r.avaliacoes===1?"avaliação":"avaliações"} · ${admQt(r.pedidos,"pedido","pedidos")} no mural`)}
+    </div>
+    <div class="adm-abas" role="tablist">
+      <button type="button" class="adm-aba" role="tab" data-adm-aba="contas" aria-selected="${adminAba==="contas"}">Contas (${admNum(d.contas.length)})</button>
+      <button type="button" class="adm-aba" role="tab" data-adm-aba="vitrines" aria-selected="${adminAba==="vitrines"}">Vitrines (${admNum(d.vitrines.length)})</button>
+    </div>
+    <div id="adm-aba-corpo"></div>`;
+  el.querySelectorAll("[data-adm-aba]").forEach(b=>b.onclick=()=>{adminAba=b.dataset.admAba;renderAdmin()});
+  adminAba==="contas"?renderAdmContas():renderAdmVitrines();
+}
+function renderAdmContas(){
+  const box=$("#adm-aba-corpo"),d=adminDados;
+  box.innerHTML=`<div class="adm-filtros">
+      <input type="search" id="adm-q" placeholder="Buscar por nome, e-mail ou bairro" value="${esc(admFiltro.q)}" aria-label="Buscar contas">
+      <select id="adm-perfil" aria-label="Filtrar por perfil"><option value="">Todos os perfis</option>${Object.entries(PERFIS).map(([id,p])=>`<option value="${id}"${admFiltro.perfil===id?" selected":""}>${esc(p.nome)}</option>`).join("")}<option value="sem"${admFiltro.perfil==="sem"?" selected":""}>Sem perfil</option></select>
+      <select id="adm-plano" aria-label="Filtrar por plano"><option value="">Todos os planos</option>${Object.entries(PLANOS).map(([id,p])=>`<option value="${id}"${admFiltro.plano===id?" selected":""}>${esc(p.curto)}</option>`).join("")}</select>
+    </div><p class="adm-conta" id="adm-conta"></p><div class="adm-tab-wrap"><table class="adm-tab"><thead><tr>
+      <th>Conta</th><th>Perfil</th><th>Plano</th><th>Local</th><th>Uso no mês</th><th>Vitrines</th><th>Criada</th><th>Último acesso</th><th></th></tr></thead><tbody id="adm-linhas"></tbody></table></div>`;
+  const pintar=()=>{
+    const q=admFiltro.q.trim().toLowerCase();
+    const lista=d.contas.filter(c=>(!q||[c.nome,c.email,c.bairro,c.cidade].join(" ").toLowerCase().includes(q))&&(!admFiltro.perfil||(admFiltro.perfil==="sem"?!c.perfil:c.perfil===admFiltro.perfil))&&(!admFiltro.plano||c.plano===admFiltro.plano))
+      .sort((a,b)=>String(b.criada||"").localeCompare(String(a.criada||"")));
+    $("#adm-conta").textContent=`${admNum(lista.length)} de ${admNum(d.contas.length)} contas`;
+    $("#adm-linhas").innerHTML=lista.length?lista.map(c=>{const eu=c.email===d.eu;return `<tr>
+      <td><b>${esc(c.nome||"Sem nome")} ${eu?`<span class="adm-voce">você</span>`:""}</b><small>${esc(c.email)}${c.provedor==="google"?" · Google":""}</small></td>
+      <td>${c.perfil?esc(PERFIS[c.perfil].nome):`<small>sem perfil</small>`}</td>
+      <td><select data-adm-plano="${esc(c.id)}" aria-label="Plano de ${esc(c.email)}">${Object.entries(PLANOS).map(([id,p])=>`<option value="${id}"${c.plano===id?" selected":""}>${esc(p.curto)}</option>`).join("")}</select></td>
+      <td>${c.bairro||c.cidade?`<b>${esc(c.bairro||"—")}</b><small>${esc([c.cidade,c.uf].filter(Boolean).join(" - "))}</small>`:`<small>não informado</small>`}</td>
+      <td class="adm-num">${admNum(c.vitrinesMes)} ${c.limite==null?"<small>sem limite</small>":`de ${admNum(c.limite)}`}</td>
+      <td class="adm-num">${admNum(c.noMapa)} no mapa<small>${admNum(c.vitrines)} no total</small></td>
+      <td class="adm-num">${admData(c.criada)}</td><td class="adm-num">${admData(c.ultimo)}</td>
+      <td>${eu?"":`<button type="button" class="adm-acao perigo" data-adm-excluir="${esc(c.id)}">Excluir</button>`}</td></tr>`}).join(""):`<tr><td colspan="9" class="adm-vazio">Nenhuma conta com esses filtros.</td></tr>`;
+  };
+  pintar();
+  $("#adm-q").oninput=e=>{admFiltro.q=e.target.value;pintar()};
+  $("#adm-perfil").onchange=e=>{admFiltro.perfil=e.target.value;pintar()};
+  $("#adm-plano").onchange=e=>{admFiltro.plano=e.target.value;pintar()};
+  box.onchange=async e=>{
+    const sp=e.target.closest("[data-adm-plano]");if(!sp)return;
+    const c=d.contas.find(x=>x.id===sp.dataset.admPlano);if(!c)return;
+    const antes=c.plano;sp.disabled=true;
+    const r=await pedirAdmin({acao:"plano",id:c.id,plano:sp.value}).catch(()=>({ok:false,j:{}}));
+    sp.disabled=false;
+    if(!r.ok){sp.value=antes;toast(r.j.erro||"Não deu para trocar o plano.");return}
+    c.plano=sp.value;c.limite=sp.value==="premium"?null:(sp.value==="pro"?5:3);
+    const p=d.resumo.plano;p[antes]--;p[c.plano]++;d.resumo.receitaSimulada=Math.round((p.pro*14.9+p.premium*49.9)*100)/100;
+    toast(`${c.nome||c.email} agora está no ${PLANOS[c.plano].nome}.`);renderAdmin();
+  };
+  box.onclick=async e=>{
+    const bx=e.target.closest("[data-adm-excluir]");if(!bx)return;
+    const c=d.contas.find(x=>x.id===bx.dataset.admExcluir);if(!c)return;
+    if(!(await confirmar({tit:`Excluir a conta de ${c.nome||c.email}?`,txt:`A conta ${c.email} é apagada para sempre e as vitrines dela saem do mapa. Não dá para desfazer.`,sim:"Excluir conta",nao:"Cancelar"})))return;
+    bx.disabled=true;
+    const r=await pedirAdmin({acao:"excluir",id:c.id}).catch(()=>({ok:false,j:{}}));
+    if(!r.ok){bx.disabled=false;toast(r.j.erro||"Não deu para excluir agora.");return}
+    toast("Conta excluída.");carregarAdmin();
+  };
+}
+function renderAdmVitrines(){
+  const box=$("#adm-aba-corpo"),d=adminDados;
+  box.innerHTML=`<div class="adm-filtros">
+      <input type="search" id="adm-vq" placeholder="Buscar por vitrine ou e-mail do dono" value="${esc(admFiltro.vq)}" aria-label="Buscar vitrines">
+      <select id="adm-vst" aria-label="Filtrar por situação"><option value="">No mapa e fora</option><option value="on"${admFiltro.vst==="on"?" selected":""}>No mapa</option><option value="off"${admFiltro.vst==="off"?" selected":""}>Fora do mapa</option></select>
+    </div><p class="adm-conta" id="adm-vconta"></p><div class="adm-tab-wrap"><table class="adm-tab"><thead><tr>
+      <th>Vitrine</th><th>Dono</th><th>Plano</th><th>Situação</th><th>Criada</th><th></th></tr></thead><tbody id="adm-vlinhas"></tbody></table></div>`;
+  const pintar=()=>{
+    const q=admFiltro.vq.trim().toLowerCase();
+    const lista=d.vitrines.filter(v=>(!q||[v.nome,v.dono].join(" ").toLowerCase().includes(q))&&(!admFiltro.vst||(admFiltro.vst==="on")===!v.oculta));
+    $("#adm-vconta").textContent=`${admNum(lista.length)} de ${admNum(d.vitrines.length)} vitrines`;
+    $("#adm-vlinhas").innerHTML=lista.length?lista.map(v=>`<tr>
+      <td><b>${esc(v.nome||"Sem nome")}</b><small>${esc((CATS[v.cat]||CATS.outros).r)}</small></td>
+      <td>${v.dono?esc(v.dono):`<small>sem conta</small>`}</td>
+      <td>${esc(PLANOS[v.plano].curto)}</td>
+      <td>${v.oculta?`<span class="adm-st off"><i></i>Fora do mapa</span>`:`<span class="adm-st on"><i></i>No mapa</span>`}</td>
+      <td class="adm-num">${admData(v.criada)}</td>
+      <td><button type="button" class="adm-acao${v.oculta?"":" perigo"}" data-adm-vit="${esc(v.id)}">${v.oculta?"Devolver ao mapa":"Tirar do mapa"}</button></td></tr>`).join(""):`<tr><td colspan="6" class="adm-vazio">Nenhuma vitrine com esses filtros.</td></tr>`;
+  };
+  pintar();
+  $("#adm-vq").oninput=e=>{admFiltro.vq=e.target.value;pintar()};
+  $("#adm-vst").onchange=e=>{admFiltro.vst=e.target.value;pintar()};
+  box.onclick=async e=>{
+    const b=e.target.closest("[data-adm-vit]");if(!b)return;
+    const v=d.vitrines.find(x=>x.id===b.dataset.admVit);if(!v)return;
+    b.disabled=true;
+    const r=await pedirAdmin({acao:"vitrine",id:v.id,oculta:!v.oculta}).catch(()=>({ok:false,j:{}}));
+    if(!r.ok){b.disabled=false;toast(r.j.erro||"Não deu para mudar agora.");return}
+    v.oculta=!v.oculta;d.resumo.noMapa+=v.oculta?-1:1;d.resumo.foraDoMapa+=v.oculta?1:-1;
+    toast(v.oculta?`${v.nome} saiu do mapa.`:`${v.nome} voltou ao mapa.`);renderAdmin();
+  };
+}
+document.addEventListener("click",e=>{if(e.target.closest("#adm-atualizar")){e.preventDefault();carregarAdmin()}});
+
 /* ---------- Rotas ---------- */
-const VIEWS=["inicio","mapa","criar","telao","painel","sobre","privacidade","termos"];
+const VIEWS=["inicio","mapa","criar","telao","painel","sobre","privacidade","termos","admin"];
 /* Sem conta: criar vitrine e painel pedem conta; o mapa abre como visitante. */
-const PRECISA_CONTA={criar:"Crie sua conta grátis para montar sua vitrine. Leva 30 segundos.",painel:"Entre na sua conta para ver o painel do seu negócio."};
+const PRECISA_CONTA={criar:"Crie sua conta grátis para montar sua vitrine. Leva 30 segundos.",painel:"Entre na sua conta para ver o painel do seu negócio.",admin:"Entre com a sua conta de administrador."};
 function rota(reaplicar){
   const h=(location.hash||"#inicio").slice(1);let v=VIEWS.includes(h)?h:"inicio";
   if(!estaLogado()){
@@ -4403,6 +4622,7 @@ function rota(reaplicar){
   document.querySelectorAll("[data-v]").forEach(a=>a.classList.toggle("ativo",a.dataset.v===v));
   if(!mudou&&reaplicar===true)return;
   if(v==="painel")travarPainel();
+  if(v==="admin")carregarAdmin();
   if(v==="criar"){renderCota();atualizarUsoRemoto()}
   if(v==="criar"&&etF.hidden===false)pinsPicker();
   if(v==="mapa"&&sel){setTimeout(()=>selecionar(sel,false),50)}
