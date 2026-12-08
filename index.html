@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vitrine</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icone-192.png" type="image/png" sizes="192x192">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#08BDB8">
 <link rel="apple-touch-icon" href="/icone-180.png">
@@ -1025,9 +1027,9 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
 .destaque li::before{color:var(--agua)}
 .ent-plano .btn{width:100%}
 .ent-nota{font-size:14px;color:var(--texto-2);margin:14px 0 0}
-.ent-rod{margin-top:56px;padding-top:18px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;font-size:14px;color:var(--texto-2)}
+.ent-rod{margin-top:56px;padding-top:18px;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:0 20px;align-items:center;justify-content:center;text-align:center;font-size:14px;color:var(--texto-2)}
 .ent-rod a,.ent-rod .lk,.casa-rodape a,.casa-rodape .lk{color:var(--texto);font-weight:700;text-decoration:none;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;padding:12px 0}
-.ent-rod .fim{margin-left:auto}
+.ent-rod .fim{flex-basis:100%;padding:4px 0 8px}
 
 /* casa (com conta) */
 .casa{max-width:900px;margin:0 auto;padding:24px var(--gut-r) 40px var(--gut)}
@@ -1064,7 +1066,7 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
 .mini small{display:block;margin:3px 4px 0;color:var(--texto-2);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini-meta{display:block;margin:6px 4px 0;font-size:12px;font-weight:700}
 .mini-meta i{font-style:normal;color:var(--verde-txt)}
-.casa-rodape{margin-top:26px;display:flex;gap:0 20px;flex-wrap:wrap;font-size:14px}
+.casa-rodape{margin-top:26px;display:flex;gap:0 20px;flex-wrap:wrap;justify-content:center;font-size:14px}
 
 /* visitante no mapa */
 .visit-faixa{display:none}
@@ -1160,7 +1162,7 @@ details.l-q p{color:var(--texto-2);padding-bottom:20px;max-width:62ch}
 /* casa: plano em destaque */
 .casa-plano.pl-pro{background:var(--indigo);color:#fff;border-color:var(--indigo)}
 .casa-plano.pl-premium{background:#081D1E;color:#F5C979;border-color:#D9A93F}
-.casa-faixa{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;border-radius:22px;flex-wrap:wrap}
+.casa-faixa{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px;border-radius:22px;flex-wrap:wrap;position:relative;overflow:hidden}
 .casa-faixa>span:nth-child(2){flex:1 1 200px;min-width:0}
 .casa-faixa b{display:block;font-size:15px}
 .casa-faixa small{display:block;font-size:13px;opacity:.85;line-height:1.35}
@@ -1478,6 +1480,29 @@ html.letra-g body{zoom:1.15}
 .chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--violeta)}
 
+
+/* v4.3 · perfil da conta: cliente, profissional ou os dois */
+.perfil-cliente .so-vende{display:none!important}
+.perfil-profissional .so-compra{display:none!important}
+html:not(.perfil-cliente) .so-cliente{display:none!important}
+.auth-bloco{display:grid;gap:14px}
+.auth-perfis{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.auth-perfis legend{margin-bottom:8px;padding:0}
+.auth-perfil{position:relative;cursor:pointer;display:block}
+.auth-perfil input{position:absolute;opacity:0;width:1px;height:1px}
+.auth-perfil>span{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--linha);background:var(--sup);text-align:left}
+.auth-perfil svg{width:24px;height:24px;flex:none;color:var(--violeta-txt)}
+.auth-perfil b{display:block;font-size:15px}
+.auth-perfil small{display:block;font-size:12.5px;color:var(--texto-2);line-height:1.3}
+.auth-perfil input:checked+span{border-color:var(--agua);box-shadow:inset 0 0 0 1.5px var(--agua);background:var(--sup-2)}
+.auth-perfil input:focus-visible+span{outline:2px solid var(--violeta);outline-offset:2px}
+.auth-form[data-perfil="cliente"] .so-vende-cad{display:none}
+.end-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.end-grade .largo{grid-column:1/-1}
+.end-local{font-size:13px;color:var(--texto-2);min-height:1em}
+#casa-completar .casa-faixa{margin-top:18px}
+.perfil-cliente .casa-atalhos{grid-template-columns:repeat(2,1fr)}
+.ig{display:inline-flex;align-items:center;gap:6px}.ig svg{flex:none}
 </style>
 <script>try{if(localStorage.getItem("vitrine-letra")==="1")document.documentElement.classList.add("letra-g")}catch(e){}</script>
 <script>(function(){var l=false,v=false;try{if(localStorage.getItem("vitrine-conta-demo"))l=true;else for(var i=0;i<localStorage.length;i++){if(/^sb-.+-auth-token$/.test(localStorage.key(i)||"")){l=true;break}}}catch(e){}try{v=sessionStorage.getItem("vitrine-visitante")==="1"}catch(e){}var c=document.documentElement.classList;c.add(l?"logado":"deslogado");if(!l&&v)c.add("visitante")})()</script>
@@ -1540,7 +1565,7 @@ html.letra-g body{zoom:1.15}
       </div>
 
       <div class="ent-rod">
-        <a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><a href="#telao">Telão da feira</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button>
+        <a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><a href="#telao">Telão da feira</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button><a class="ig" href="https://www.instagram.com/app_vitrine/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>@app_vitrine</a>
         <span class="fim">Protótipo · UFABC · Feira EI2026</span>
       </div>
     </div>
@@ -1549,24 +1574,26 @@ html.letra-g body{zoom:1.15}
   <div class="casa" id="casa">
     <div class="casa-topo">
       <div><p class="casa-oi">Oi, <b id="casa-nome">vizinho</b>!</p><h1>O que vamos fazer hoje?</h1></div>
-      <button type="button" class="casa-plano" id="casa-plano" data-minhas>Plano Básico</button>
+      <button type="button" class="casa-plano so-vende" id="casa-plano" data-minhas>Plano Básico</button>
     </div>
-    <a class="casa-criar" href="#criar"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Criar uma vitrine</b><small>Tire uma foto. A IA monta o catálogo, o post e o story.</small></span><span class="seta" aria-hidden="true">→</span></a>
+    <div id="casa-completar" hidden></div>
+    <a class="casa-criar so-vende" href="#criar"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Criar uma vitrine</b><small>Tire uma foto. A IA monta o catálogo, o post e o story.</small></span><span class="seta" aria-hidden="true">→</span></a>
+    <a class="casa-criar so-cliente" href="#mapa"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span><b>Encontrar quem faz</b><small>Manicure, eletricista, marmita… tudo pertinho de você.</small></span><span class="seta" aria-hidden="true">→</span></a>
     <div class="casa-atalhos">
       <a href="#mapa" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Mapa do bairro</b><small id="casa-cont">vitrines perto</small></a>
-      <button type="button" class="casa-at" data-minhas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13zM5 9v10h14V9M9 19v-5h6v5"/></svg><b>Minhas vitrines</b><small>Conta e plano</small></button>
-      <a href="#painel" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Painel</b><small id="casa-painel-sub" class="casa-sub">Visitas e contatos</small></a>
-      <button type="button" class="casa-at" data-fiado><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><b>Caderninho de fiado</b><small id="casa-fiado-sub">Anote quem compra fiado</small></button>
+      <button type="button" class="casa-at" data-minhas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13zM5 9v10h14V9M9 19v-5h6v5"/></svg><b id="casa-minhas-tit">Minhas vitrines</b><small id="casa-minhas-sub">Conta e plano</small></button>
+      <a href="#painel" class="casa-at so-vende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Painel</b><small id="casa-painel-sub" class="casa-sub">Visitas e contatos</small></a>
+      <button type="button" class="casa-at so-vende" data-fiado><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><b>Caderninho de fiado</b><small id="casa-fiado-sub">Anote quem compra fiado</small></button>
       <button type="button" class="casa-at" data-mural><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Pedidos do bairro</b><small>Mural "Preciso de…"</small></button>
       <a href="#telao" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Telão</b><small>Modo feira</small></a>
     </div>
     <div id="casa-ofertas" hidden></div>
-    <div id="casa-favs" hidden></div>
-    <div id="casa-vistos" hidden></div>
+    <div id="casa-favs" class="so-compra" hidden></div>
+    <div id="casa-vistos" class="so-compra" hidden></div>
     <div class="casa-faixa" id="casa-faixa"></div>
     <div class="casa-sec"><h2>Novidades no bairro</h2><a href="#mapa" class="link-btn">Ver no mapa →</a></div>
     <div class="casa-novas" id="casa-novas"></div>
-    <div class="casa-rodape"><a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button></div>
+    <div class="casa-rodape"><a href="#sobre">Sobre o projeto</a><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Privacidade</a><a href="#termos">Termos de uso</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button><a class="ig" href="https://www.instagram.com/app_vitrine/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>@app_vitrine</a></div>
   </div>
 </section>
 
@@ -1810,7 +1837,7 @@ html.letra-g body{zoom:1.15}
   <!-- Rodapé -->
   <footer class="l-rodape"><div class="l-wrap">
     <div class="l-rodape-top">
-      <div><span class="logo" data-logo></span><p class="marca">O comércio local nunca teve tanta visibilidade.</p></div>
+      <div><span class="logo" data-logo></span><p class="marca">O comércio local nunca teve tanta visibilidade.</p><p class="marca"><a class="ig" style="color:#fff;font-weight:700" href="https://www.instagram.com/app_vitrine/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>@app_vitrine</a></p></div>
       <div><h4>Navegação</h4><ul><li><button class="lk" data-ir="como-funciona">Como funciona</button></li><li><button class="lk" data-ir="por-que">Por que funciona</button></li><li><button class="lk" data-ir="planos">Planos</button></li><li><button class="lk" data-ir="feira">Na feira</button></li><li><button class="lk" data-ir="duvidas">Perguntas frequentes</button></li></ul></div>
       <div><h4>Produto</h4><ul><li><a href="#mapa">Mapa do bairro</a></li><li><a href="#criar">Criar minha vitrine</a></li><li><a href="#telao">Telão da feira</a></li><li><a href="#painel">Painel Pro (exemplo)</a></li><li><a href="#privacidade">Política de privacidade</a></li><li><a href="#termos">Termos de uso</a></li><li><button class="lk" data-ouvidoria>Ouvidoria e denúncias</button></li></ul></div>
     </div>
@@ -1834,7 +1861,7 @@ html.letra-g body{zoom:1.15}
 
     <h2 id="pv-dados">2. Dados que coletamos</h2>
     <h3>Quando você cria uma conta</h3>
-    <ul><li>Nome, e-mail e o plano escolhido.</li><li>Sua senha é guardada cifrada pelo serviço de login (Supabase). A equipe não tem acesso a ela.</li><li>Se você entrar com o Google, recebemos nome e e-mail da sua conta Google.</li></ul>
+    <ul><li>Nome, e-mail e o plano escolhido.</li><li>Como você vai usar o Vitrine (cliente, profissional ou os dois) e seu endereço com CEP. <b>O endereço da conta não aparece para ninguém</b>: ele serve para mostrar o que tem perto de você. Para preencher a rua pelo CEP, o site consulta o serviço público ViaCEP, que recebe só o CEP.</li><li>Sua senha é guardada cifrada pelo serviço de login (Supabase). A equipe não tem acesso a ela.</li><li>Se você entrar com o Google, recebemos nome e e-mail da sua conta Google.</li></ul>
     <h3>Quando você cria uma vitrine</h3>
     <ul><li>Nome do negócio, descrição, itens e preços, fotos, WhatsApp, horário, formas de pagamento e a posição que você marcou no mapa.</li><li>Endereço ou ponto de referência, <b>só se você preencher</b>. Se deixar em branco, a vitrine mostra apenas o bairro.</li><li>As fotos e a frase que você escreve são enviadas à inteligência artificial (Claude, da Anthropic) para ler os textos e montar a vitrine.</li></ul>
     <h3>Quando você usa o site</h3>
@@ -2066,6 +2093,7 @@ html.letra-g body{zoom:1.15}
             <div class="pag-ed" id="pag-ed"><label><input type="checkbox" value="pix"><span>Pix</span></label><label><input type="checkbox" value="dinheiro"><span>Dinheiro</span></label><label><input type="checkbox" value="cartao"><span>Cartão</span></label><label><input type="checkbox" value="fiado"><span>Fiado</span></label></div>
             <small class="dica">Fiado aparece como "Fiado pra quem é do bairro". O controle fica no seu Caderninho de fiado, só no seu celular.</small></div>
           <div class="campo"><label for="ed-end">Endereço ou ponto de referência (opcional)</label><input id="ed-end" maxlength="120" placeholder="Ex.: Rua das Flores, 210 · ao lado da padaria" autocomplete="off">
+            <button type="button" class="link-btn" id="ed-end-conta" hidden style="justify-self:start">Usar o endereço do meu cadastro</button>
             <label class="chk"><input type="checkbox" id="ed-dom"> Também vou até o cliente (atendo em domicílio)</label>
             <small class="dica">Atende em casa e prefere não mostrar o endereço? Deixe em branco: a vitrine mostra só o bairro.</small></div>
           <div class="campo"><label for="ed-zap">WhatsApp da vitrine</label><input id="ed-zap" type="tel" inputmode="tel" maxlength="16" placeholder="(11) 98888-1234"></div>
@@ -2717,6 +2745,7 @@ $("#dias-ed").addEventListener("click",e=>{const b=e.target.closest("[data-dia]"
 ["#h-abre","#h-fecha"].forEach(s=>$(s).addEventListener("change",()=>{if(!rascunho)return;lerHorarioEd();atualizarPrevia()}));
 $("#pag-ed").addEventListener("change",()=>{if(!rascunho)return;rascunho.pag=[...document.querySelectorAll("#pag-ed input:checked")].map(i=>i.value);atualizarPrevia()});
 $("#ed-end").addEventListener("input",e=>{if(rascunho){rascunho.endereco=e.target.value.replace(/\s+/g," ").slice(0,120);atualizarPrevia()}});
+$("#ed-end-conta").addEventListener("click",()=>{const e=enderecoConta();if(!e)return;const i=$("#ed-end");i.value=[[e.rua,e.numero].filter(Boolean).join(", "),e.bairro].filter(Boolean).join(" · ").slice(0,120);i.dispatchEvent(new Event("input"))});
 $("#ed-dom").addEventListener("change",e=>{if(rascunho){rascunho.domicilio=e.target.checked;atualizarPrevia()}});
 $("#ed-zap").addEventListener("input",e=>{const f=formatarZap(e.target.value);if(f!==e.target.value)e.target.value=f;if(rascunho){rascunho.zap=soDigitosZap(f);renderCompletude()}});
 $("#btn-refazer").onclick=()=>{if(rascunho&&rascunho.editando){const id=rascunho.editando;resetCriacao();sel=id;liberarHash=true;location.hash="#mapa";renderTudo();return}mostrarEtapa(etF)};
@@ -2850,6 +2879,7 @@ function visitante(){try{return sessionStorage.getItem(CHAVE_VISIT)==="1"}catch(
 function aplicarClasses(){
   const on=estaLogado(),c=document.documentElement.classList;
   c.toggle("logado",on);c.toggle("deslogado",!on);c.toggle("visitante",!on&&visitante());
+  const pf=on&&logado()?perfilConta():null;["cliente","profissional","ambos"].forEach(p=>c.toggle("perfil-"+p,pf===p));
 }
 function aplicarEstado(){aplicarClasses();renderConta();renderCasa();aplicarPlanoUI();rota(true)}
 function authHeader(){return sessao&&sessao.access_token?{Authorization:"Bearer "+sessao.access_token}:{}}
@@ -2883,10 +2913,110 @@ async function iniciarLogin(){
   try{const d=JSON.parse(localStorage.getItem(CHAVE_DEMO)||"null");if(d&&d.email)sessao=sessaoDemo(d)}catch(e){}
   aplicarEstado();resolverConta();
 }
-function sessaoDemo(d){return {demo:true,user:{id:"demo",email:d.email,user_metadata:{full_name:d.nome,plano:d.plano}}}}
+function sessaoDemo(d){return {demo:true,user:{id:"demo",email:d.email,user_metadata:{full_name:d.nome,plano:d.plano,perfil:d.perfil,endereco:d.endereco}}}}
 function nomeCompleto(){const u=sessao&&sessao.user;if(!u)return"";const m=u.user_metadata||{};return m.full_name||m.name||(u.email||"").split("@")[0]}
 function nomeConta(){return nomeCompleto().split(" ")[0]}
 function planoConta(){const m=(sessao&&sessao.user&&sessao.user.user_metadata)||{};return PLANOS[m.plano]?m.plano:"gratis"}
+/* ---------- Perfil da conta (v4.3) ----------
+   Cliente: procura, agenda e avalia. Profissional: cria vitrine. Os dois: tudo.
+   Fica em user_metadata.perfil, com o endereço em user_metadata.endereco (CEP, rua, número, bairro, cidade, UF).
+   O endereço da conta não aparece para ninguém: serve para o mapa mostrar o que tem perto.
+   Contas antigas, sem perfil, contam como "os dois". */
+const PERFIS={
+  cliente:{nome:"Cliente",tit:"Quero encontrar quem faz",sub:"Buscar no bairro, agendar e avaliar",ic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>`},
+  profissional:{nome:"Profissional",tit:"Quero divulgar meu trabalho",sub:"Vitrine, post e clientes no WhatsApp",ic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13zM5 9v10h14V9M9 19v-5h6v5"/></svg>`},
+  ambos:{nome:"Os dois",tit:"Os dois",sub:"Divulgo meu trabalho e também procuro",ic:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M14 14.3c.8-.4 1.6-.6 2.5-.6 2.3 0 4.2 1.5 4.8 4.3"/></svg>`}
+};
+function metaConta(){return (sessao&&sessao.user&&sessao.user.user_metadata)||{}}
+function perfilConta(){const p=metaConta().perfil;return ["cliente","profissional","ambos"].includes(p)?p:"ambos"}
+function enderecoConta(){const e=metaConta().endereco;return e&&typeof e==="object"&&/^\d{8}$/.test(String(e.cep||""))?e:null}
+const cepFmt=c=>String(c||"").replace(/\D/g,"").slice(0,8).replace(/^(\d{5})(\d)/,"$1-$2");
+const localTxt=e=>[e.bairro,[e.cidade,e.uf].filter(Boolean).join(" - ")].filter(Boolean).join(" · ");
+function enderecoTexto(e){if(!e)return"";return [[e.rua,e.numero].filter(Boolean).join(", "),e.complemento,localTxt(e)].filter(Boolean).join(" · ")}
+function camposPerfil(pre,{perfil=null,end=null}={}){
+  const e=end||{};
+  return `<fieldset class="auth-perfis"><legend class="rotulo">Como você vai usar o Vitrine?</legend>
+      ${Object.entries(PERFIS).map(([id,p])=>`<label class="auth-perfil"><input type="radio" name="perfil" value="${id}"${id===perfil?" checked":""}><span>${p.ic}<span><b>${esc(p.tit)}</b><small>${esc(p.sub)}</small></span></span></label>`).join("")}
+    </fieldset>
+    <div class="campo"><label for="${pre}-cep">CEP</label><input id="${pre}-cep" name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" value="${esc(cepFmt(e.cep))}"><small class="end-local" id="${pre}-local" aria-live="polite">${esc(localTxt(e))}</small></div>
+    <div class="end-grade">
+      <div class="campo largo"><label for="${pre}-rua">Rua</label><input id="${pre}-rua" name="rua" autocomplete="address-line1" maxlength="100" placeholder="Preenche sozinho pelo CEP" value="${esc(e.rua||"")}"></div>
+      <div class="campo"><label for="${pre}-num">Número</label><input id="${pre}-num" name="numero" maxlength="10" placeholder="Ex.: 210" value="${esc(e.numero||"")}"></div>
+      <div class="campo"><label for="${pre}-comp">Complemento</label><input id="${pre}-comp" name="complemento" maxlength="40" placeholder="Opcional" value="${esc(e.complemento||"")}"></div>
+    </div>
+    <small class="dica">Seu endereço não aparece pra ninguém: ele serve pra mostrar o que tem perto de você.</small>`;
+}
+/* CEP com máscara; com 8 números, o ViaCEP preenche rua, bairro e cidade. Devolve quem lê os campos. */
+function ligarEndereco(pre,inicial){
+  const cep=$("#"+pre+"-cep"),loc=$("#"+pre+"-local"),rua=$("#"+pre+"-rua"),num=$("#"+pre+"-num"),comp=$("#"+pre+"-comp");
+  const lugar={bairro:"",cidade:"",uf:""};
+  if(inicial)Object.assign(lugar,{bairro:inicial.bairro||"",cidade:inicial.cidade||"",uf:inicial.uf||""});
+  let ultimo=cep.value.replace(/\D/g,"");
+  const aviso=(t,ruim)=>{loc.textContent=t;loc.classList.toggle("auth-erro",!!ruim)};
+  cep.addEventListener("input",async()=>{
+    const d=cep.value.replace(/\D/g,"").slice(0,8);cep.value=cepFmt(d);
+    if(d.length<8){aviso("");return}
+    if(d===ultimo)return;
+    ultimo=d;Object.assign(lugar,{bairro:"",cidade:"",uf:""});aviso("Procurando o CEP…");
+    try{
+      const r=await fetch(`https://viacep.com.br/ws/${d}/json/`),j=await r.json();
+      if(cep.value.replace(/\D/g,"")!==d)return;
+      if(!r.ok||!j||j.erro){aviso("Não achei esse CEP. Confira os números ou escreva a rua abaixo.",true);return}
+      Object.assign(lugar,{bairro:String(j.bairro||"").slice(0,60),cidade:String(j.localidade||"").slice(0,60),uf:String(j.uf||"").slice(0,2)});
+      if(j.logradouro)rua.value=String(j.logradouro).slice(0,100);
+      aviso(localTxt(lugar));
+      if(document.activeElement===cep)(j.logradouro?num:rua).focus();
+    }catch(e){aviso("Sem conexão para buscar o CEP. Escreva a rua abaixo.",true)}
+  });
+  const limpa=(x,max)=>x.value.trim().replace(/\s+/g," ").slice(0,max);
+  return ()=>({cep:cep.value.replace(/\D/g,""),rua:limpa(rua,100),numero:limpa(num,10),complemento:limpa(comp,40),...lugar});
+}
+function lerPerfil(f,lerEnd){
+  const r=f.querySelector("[name=perfil]:checked"),end=lerEnd();
+  if(!r)return{erro:"Escolha como você vai usar o Vitrine.",el:f.querySelector("[name=perfil]")};
+  if(end.cep.length!==8)return{erro:"Digite seu CEP com 8 números.",el:f.querySelector("[name=cep]")};
+  if(end.rua.length<3)return{erro:"Escreva o nome da sua rua.",el:f.querySelector("[name=rua]")};
+  if(!end.numero)return{erro:"Escreva o número da casa (ou s/n).",el:f.querySelector("[name=numero]")};
+  return{perfil:r.value,end};
+}
+async function salvarMeta(patch){
+  if(!logado())return false;
+  if(modoConta==="real"&&sb&&!sessao.demo){
+    const {data,error}=await sb.auth.updateUser({data:patch});
+    if(error){toast("Não deu para salvar agora. Tente de novo.");return false}
+    if(data&&data.user)sessao.user=data.user;
+  }else{
+    Object.assign(sessao.user.user_metadata,patch);
+    try{const d=JSON.parse(localStorage.getItem(CHAVE_DEMO)||"{}");Object.assign(d,patch);localStorage.setItem(CHAVE_DEMO,JSON.stringify(d))}catch(e){}
+  }
+  aplicarEstado();return true;
+}
+function abrirPerfil(){
+  if(!logado())return abrirAuth("entrar");
+  const m=metaConta();
+  abrirSheet(`<div class="auth" id="perfil-ed">
+    <h2 class="auth-tit">Seu perfil</h2>
+    <p class="auth-motivo">Como você usa o Vitrine e onde você está.</p>
+    <form class="auth-form" id="perfil-form" data-aba="cadastro" novalidate>
+      ${camposPerfil("pf",{perfil:["cliente","profissional","ambos"].includes(m.perfil)?m.perfil:null,end:m.endereco})}
+      <p class="auth-erro" id="pf-erro" role="alert"></p>
+      <button type="submit" class="btn btn-agua auth-enviar">Salvar</button>
+    </form></div>`);
+  const f=$("#perfil-form"),lerEnd=ligarEndereco("pf",m.endereco);
+  f.onsubmit=async ev=>{
+    ev.preventDefault();
+    const r=lerPerfil(f,lerEnd);
+    if(r.erro){$("#pf-erro").textContent=r.erro;r.el&&r.el.focus();return}
+    const b=f.querySelector("[type=submit]");b.disabled=true;b.textContent="Salvando…";
+    if(await salvarMeta({perfil:r.perfil,endereco:r.end})){fecharSheet();toast("Perfil salvo.")}
+    else{b.disabled=false;b.textContent="Salvar"}
+  };
+}
+/* Cliente tentando criar vitrine ou abrir o painel: oferece virar "os dois". */
+async function oferecerVender(destino){
+  const ok=await confirmar({tit:"Quer divulgar seu trabalho também?",txt:"Sua conta está como cliente. Para criar vitrine e ver o painel, ela passa a ser de cliente e profissional. Dá para mudar quando quiser em Minha conta.",sim:"Sim, quero divulgar",nao:"Agora não"});
+  if(ok&&await salvarMeta({perfil:"ambos"})){toast("Pronto: agora você também divulga seu trabalho.");location.hash=destino}
+}
 function renderConta(){
   const b=$("#btn-entrar"),cc=$("#btn-criar-conta"),c=$("#conta-btn"),av=$("#conta-aviso");
   const u=logado()?sessao.user:null;
@@ -2932,12 +3062,17 @@ function renderCasa(){
   $("#casa-nome").textContent=nomeConta()||"vizinho";
   const pc=planoConta();
   $("#casa-plano").textContent=PLANOS[pc].nome;
-  const ps=$("#casa-painel-sub");if(ps)ps.innerHTML=temPlano("pro")?"Visitas e contatos":`${IC_CADEADO}Libere no Pro`;$("#casa-plano").className="casa-plano pl-"+pc;
-  const fx=$("#casa-faixa");if(fx){const x=PLANO_EXTRA[pc];fx.className="casa-faixa pr-"+pc;fx.innerHTML=`<span class="pr-ic">${x.ic}</span><span><b>${esc(PLANOS[pc].nome)}</b><small>${esc(x.ganha.join(" · "))}</small></span>${pc==="premium"?"":`<button type="button" class="casa-faixa-bt" data-minhas>${pc==="gratis"?"Conhecer o Pro":"Ir pro Premium"}</button>`}`}
+  const ps=$("#casa-painel-sub");if(ps)ps.innerHTML=temPlano("pro")?"Visitas e contatos":`${IC_CADEADO}Libere no Pro`;$("#casa-plano").className="casa-plano so-vende pl-"+pc;
+  const fx=$("#casa-faixa");if(fx){const x=PLANO_EXTRA[pc];fx.className="casa-faixa so-vende pr-"+pc;fx.innerHTML=`<span class="pr-ic">${x.ic}</span><span><b>${esc(PLANOS[pc].nome)}</b><small>${esc(x.ganha.join(" · "))}</small></span>${pc==="premium"?"":`<button type="button" class="casa-faixa-bt" data-minhas>${pc==="gratis"?"Conhecer o Pro":"Ir pro Premium"}</button>`}`}
   const lista=todas();
   $("#casa-cont").textContent=lista.length+(lista.length===1?" vitrine perto":" vitrines perto");
   const novas=[...lista].sort((a,b)=>(b.criadaEm||0)-(a.criadaEm||0)||dist(a)-dist(b)).slice(0,10);
   $("#casa-novas").innerHTML=novas.map(cardMini).join("");
+  const cli=perfilConta()==="cliente",mt=$("#casa-minhas-tit"),ms=$("#casa-minhas-sub");
+  if(mt){mt.textContent=cli?"Minha conta":"Minhas vitrines";ms.textContent=cli?"Perfil e endereço":"Conta e plano"}
+  const cc=$("#casa-completar");
+  if(cc){const falta=logado()&&(!["cliente","profissional","ambos"].includes(metaConta().perfil)||!enderecoConta());cc.hidden=!falta;
+    cc.innerHTML=falta?`<div class="casa-faixa pr-gratis"><span class="pr-ic">${PLANO_EXTRA.gratis.ic}</span><span><b>Complete seu cadastro</b><small>Conte como você usa o Vitrine e informe seu CEP: assim mostramos o que tem perto de você.</small></span><button type="button" class="casa-faixa-bt" data-perfil>Completar</button></div>`:""}
   renderCasaExtras();
 }
 
@@ -2965,6 +3100,7 @@ const textoCriar=id=>id==="gratis"?"Criar conta grátis":"Criar conta "+PLANOS[i
 /* criar conta / entrar */
 function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
   const planoSel=PLANOS[plano]?plano:"gratis";
+  const perfilSel=plano&&PLANOS[plano]||/vitrine|painel/i.test(motivo)?"profissional":/agendar|avaliar|mural|pedido/i.test(motivo)?"cliente":null;
   abrirSheet(`<div class="auth" id="auth">
     <h2 class="auth-tit">Sua conta na Vitrine</h2>
     ${motivo?`<p class="auth-motivo">${esc(motivo)}</p>`:""}
@@ -2976,11 +3112,12 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
       <div class="campo so-cad"><label for="au-nome">Seu nome</label><input id="au-nome" name="nome" autocomplete="name" maxlength="60" placeholder="Como os vizinhos vão te chamar"></div>
       <div class="campo"><label for="au-email">E-mail</label><input id="au-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="voce@exemplo.com"></div>
       <div class="campo"><label for="au-senha">Senha</label><div class="auth-senha"><input id="au-senha" name="senha" type="password" minlength="6" maxlength="72" placeholder="Pelo menos 6 caracteres"><button type="button" class="auth-olho" id="au-olho" aria-pressed="false">Mostrar</button></div></div>
-      <fieldset class="auth-planos so-cad"><legend class="rotulo">Plano</legend>
+      <div class="so-cad auth-bloco">${camposPerfil("au",{perfil:perfilSel})}</div>
+      <fieldset class="auth-planos so-cad so-vende-cad"><legend class="rotulo">Plano</legend>
         ${Object.entries(PLANOS).map(([id,p])=>`<label class="auth-plano"><input type="radio" name="plano" value="${id}"${id===planoSel?" checked":""}><span><b>${esc(p.curto)}</b><small>${id==="gratis"?"grátis":esc(p.preco)+esc(p.per)}</small></span></label>`).join("")}
       </fieldset>
-      <div class="so-cad plano-resumo" id="plano-resumo" aria-live="polite">${resumoPlano(planoSel)}</div>
-      <p class="dica so-cad auth-nota">Protótipo: nenhum plano é cobrado. Dá para trocar depois em Minhas vitrines.</p>
+      <div class="so-cad so-vende-cad plano-resumo" id="plano-resumo" aria-live="polite">${resumoPlano(planoSel)}</div>
+      <p class="dica so-cad so-vende-cad auth-nota">Protótipo: nenhum plano é cobrado. Dá para trocar depois em Minhas vitrines.</p>
       <label class="chk so-cad auth-aceite"><input type="checkbox" id="au-aceite"><span>Tenho 18 anos ou mais e concordo com os <a href="#termos" target="_blank" rel="noopener">Termos de uso</a> e a <a href="#privacidade" target="_blank" rel="noopener">Política de privacidade</a>.</span></label>
       <p class="auth-erro" id="auth-erro" role="alert"></p>
       <button type="submit" class="btn btn-agua auth-enviar" id="auth-enviar">Criar conta</button>
@@ -2992,10 +3129,13 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
     </form></div>`);
   pendente=depois;
   const f=$("#auth-form"),senha=$("#au-senha");
+  const lerEnd=ligarEndereco("au");f.dataset.perfil=perfilSel||"";
+  const textoBotao=()=>f.dataset.perfil==="cliente"?"Criar conta":textoCriar((f.querySelector("[name=plano]:checked")||{}).value||"gratis");
+  f.querySelectorAll("[name=perfil]").forEach(r=>r.addEventListener("change",()=>{f.dataset.perfil=r.value;if(f.dataset.aba==="cadastro")$("#auth-enviar").textContent=textoBotao()}));
   const aba=m=>{
     f.dataset.aba=m;
     document.querySelectorAll("#auth [data-aba]").forEach(b=>b.setAttribute("aria-selected",b.dataset.aba===m));
-    $("#auth-enviar").textContent=m==="cadastro"?textoCriar((f.querySelector("[name=plano]:checked")||{}).value||"gratis"):"Entrar";
+    $("#auth-enviar").textContent=m==="cadastro"?textoBotao():"Entrar";
     senha.autocomplete=m==="cadastro"?"new-password":"current-password";
     $("#auth-erro").textContent="";
   };
@@ -3003,7 +3143,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
   aba(modo==="entrar"?"entrar":"cadastro");
   f.querySelectorAll("[name=plano]").forEach(r=>r.addEventListener("change",()=>{
     $("#plano-resumo").innerHTML=resumoPlano(r.value);$("#auth").dataset.plano=r.value;
-    if(f.dataset.aba==="cadastro")$("#auth-enviar").textContent=textoCriar(r.value);
+    if(f.dataset.aba==="cadastro")$("#auth-enviar").textContent=textoBotao();
   }));
   $("#auth").dataset.plano=planoSel;
   $("#au-olho").onclick=()=>{const ver=senha.type==="password";senha.type=ver?"text":"password";$("#au-olho").textContent=ver?"Ocultar":"Mostrar";$("#au-olho").setAttribute("aria-pressed",ver)};
@@ -3018,13 +3158,16 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
     if(m==="cadastro"&&nome.length<2){erro("Escreva seu nome.");f.nome.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro("Confira o e-mail.");f.email.focus();return}
     if(pw.length<6){erro("A senha precisa ter pelo menos 6 caracteres.");senha.focus();return}
+    let pf=null;
+    if(m==="cadastro"){pf=lerPerfil(f,lerEnd);if(pf.erro){erro(pf.erro);pf.el&&pf.el.focus();return}}
+    const planoFinal=pf&&pf.perfil==="cliente"?"gratis":plano;
     if(m==="cadastro"&&!$("#au-aceite").checked){erro("Para criar a conta, marque que concorda com os Termos de uso e a Política de privacidade.");$("#au-aceite").focus();return}
     const btn=$("#auth-enviar"),txt=btn.textContent;btn.disabled=true;btn.textContent=m==="cadastro"?"Criando conta…":"Entrando…";
     try{
       await contaPronta;
       if(modoConta==="real"){
         if(m==="cadastro"){
-          const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:nome,plano},emailRedirectTo:location.origin+"/"}});
+          const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{full_name:nome,plano:planoFinal,perfil:pf.perfil,endereco:pf.end},emailRedirectTo:location.origin+"/"}});
           if(error){erro(msgAuth(error));return}
           if(data&&data.user&&Array.isArray(data.user.identities)&&data.user.identities.length===0){erro("Este e-mail já tem conta. Toque em Entrar.");return}
           if(!data||!data.session){
@@ -3040,7 +3183,7 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
       }else{
         let d=null;try{d=JSON.parse(localStorage.getItem(CHAVE_DEMO)||"null")}catch(e){}
         const mesma=d&&d.email===email;
-        const conta=m==="cadastro"?{nome,email,plano}:{nome:(mesma&&d.nome)||email.split("@")[0],email,plano:(mesma&&d.plano)||"gratis"};
+        const conta=m==="cadastro"?{nome,email,plano:planoFinal,perfil:pf.perfil,endereco:pf.end}:{nome:(mesma&&d.nome)||email.split("@")[0],email,plano:(mesma&&d.plano)||"gratis",perfil:mesma?d.perfil:undefined,endereco:mesma?d.endereco:undefined};
         try{localStorage.setItem(CHAVE_DEMO,JSON.stringify(conta))}catch(e){}
         sessao=sessaoDemo(conta);
       }
@@ -3628,7 +3771,7 @@ function renderExtrasEd(){
   document.querySelectorAll("#dias-ed [data-dia]").forEach(b=>{const on=h.dias.includes(+b.dataset.dia);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   $("#h-abre").value=h.abre||"08:00";$("#h-fecha").value=h.fecha||"18:00";
   document.querySelectorAll("#pag-ed input").forEach(i=>{i.checked=(rascunho.pag||[]).includes(i.value)});
-  $("#ed-zap").value=formatarZap(rascunho.zap||"");$("#ed-end").value=rascunho.endereco||"";$("#ed-dom").checked=!!rascunho.domicilio;
+  $("#ed-zap").value=formatarZap(rascunho.zap||"");$("#ed-end").value=rascunho.endereco||"";$("#ed-end-conta").hidden=!enderecoConta();$("#ed-dom").checked=!!rascunho.domicilio;
 }
 function lerHorarioEd(){
   const dias=[...document.querySelectorAll("#dias-ed [data-dia].on")].map(b=>+b.dataset.dia);
@@ -3846,14 +3989,15 @@ async function abrirMinhas(){
   abrirSheet(`<div class="sheet-grid conta-sheet"><div>
     <span class="rotulo">Minha conta</span>
     <div class="conta-cab"><span class="conta-av">${esc(iniciais(nome||"?"))}</span><div><b>${esc(nome)}</b><small>${esc(u.email||"")}${sessao.demo?" · demonstração":""}</small></div></div>
-    <fieldset class="auth-planos conta-planos"><legend class="rotulo">Seu plano</legend>
+    <div class="minha"><span><b>${esc(PERFIS[perfilConta()].tit)}</b><small>${enderecoConta()?esc(enderecoTexto(enderecoConta())):"Endereço ainda não informado"}</small></span><span class="minha-acoes"><button type="button" class="btn btn-fantasma" data-perfil>Editar perfil</button></span></div>
+    <fieldset class="auth-planos conta-planos so-vende"><legend class="rotulo">Seu plano</legend>
       ${Object.entries(PLANOS).map(([id,p])=>`<label class="auth-plano"><input type="radio" name="conta-plano" value="${id}"${id===pl?" checked":""}><span><b>${esc(p.curto)}</b><small>${id==="gratis"?"grátis":esc(p.preco)+esc(p.per)}</small></span></label>`).join("")}
     </fieldset>
-    <div class="plano-resumo" id="conta-resumo" aria-live="polite">${resumoPlano(pl)}</div>
-    <p class="dica" style="margin-top:6px">No protótipo, trocar de plano não cobra nada.</p>
-    <h3 style="margin-top:18px">Minhas vitrines</h3>
-    <div class="minhas" id="minhas"><p class="dica">Carregando…</p></div>
-    <div class="conta-links"><button type="button" class="btn btn-fantasma" data-fiado>Caderninho de fiado</button><button type="button" class="btn btn-fantasma" data-mural>Pedidos do bairro</button></div>
+    <div class="plano-resumo so-vende" id="conta-resumo" aria-live="polite">${resumoPlano(pl)}</div>
+    <p class="dica so-vende" style="margin-top:6px">No protótipo, trocar de plano não cobra nada.</p>
+    <h3 class="so-vende" style="margin-top:18px">Minhas vitrines</h3>
+    <div class="minhas so-vende" id="minhas"><p class="dica">Carregando…</p></div>
+    <div class="conta-links"><button type="button" class="btn btn-fantasma so-vende" data-fiado>Caderninho de fiado</button><button type="button" class="btn btn-fantasma" data-mural>Pedidos do bairro</button></div>
     <button type="button" class="btn btn-fantasma" id="btn-sair" style="margin-top:18px">Sair da conta</button>
   </div></div>`);
   $("#btn-sair").onclick=sair;
@@ -3887,6 +4031,7 @@ document.addEventListener("click",async e=>{
   const edt=e.target.closest("[data-editar]");if(edt){e.preventDefault();editarVitrine(edt.dataset.editar);return}
   const bx=e.target.closest("[data-baixar]");if(bx){e.preventDefault();const vb=bx.dataset.vid?porId(bx.dataset.vid):rascunho;bx.disabled=true;baixarArte(vb,bx.dataset.baixar).finally(()=>{bx.disabled=false});return}
   const cz=e.target.closest("[data-cartaz]");if(cz){e.preventDefault();abrirCartaz(cz.dataset.cartaz);return}
+  if(e.target.closest("[data-perfil]")){e.preventDefault();abrirPerfil();return}
   if(e.target.closest("[data-fiado]")){e.preventDefault();abrirFiado();return}
   const fcl=e.target.closest("[data-fiado-cli]");if(fcl){e.preventDefault();abrirFiado(fcl.dataset.fiadoCli);return}
   if(e.target.closest("[data-fiado-voltar]")){e.preventDefault();abrirFiado();return}
@@ -4247,6 +4392,10 @@ function rota(reaplicar){
       history.replaceState(null,"",location.pathname+location.search+"#inicio");v="inicio";
       setTimeout(()=>abrirAuth("cadastro",{motivo,depois:destino}),0);
     }else if(v==="mapa"&&!visitante()){try{sessionStorage.setItem(CHAVE_VISIT,"1")}catch(e){}aplicarClasses()}
+  }
+  if(logado()&&perfilConta()==="cliente"&&(v==="criar"||v==="painel")){
+    const destino="#"+v;history.replaceState(null,"",location.pathname+location.search+"#inicio");v="inicio";
+    setTimeout(()=>oferecerVender(destino),0);
   }
   if(rotaAtual==="criar"&&v!=="criar")resetCriacao();
   const mudou=rotaAtual!==v;rotaAtual=v;hashAtual=location.hash||"#inicio";

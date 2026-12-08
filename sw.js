@@ -1,8 +1,8 @@
 // Vitrine · service worker: deixa o site "instalável" e abre a última versão mesmo sem internet.
 // Páginas: rede primeiro (sempre a versão nova), cópia guardada só se cair a conexão. /api/ nunca é guardado.
-const CACHE = "vitrine-v4";
+const CACHE = "vitrine-v5";
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/", "/manifest.webmanifest", "/icone-192.png"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(["/", "/manifest.webmanifest", "/icone-192.png", "/favicon.svg"])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
