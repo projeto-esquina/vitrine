@@ -429,7 +429,7 @@ footer .wrap{padding-block:22px;display:flex;flex-wrap:wrap;justify-content:spac
 .l-rolar{position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;background:var(--rolar-bg);border:1.5px solid var(--rolar-borda);color:var(--rolar-txt);font:inherit;font-size:15px;font-weight:700;letter-spacing:-.01em;cursor:pointer;padding:11px 20px 11px 22px;border-radius:999px;white-space:nowrap;z-index:1;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:flutua 2.4s var(--ease) infinite}
 .l-rolar:hover{border-color:var(--agua)}
 .l-rolar{transition:opacity .35s var(--ease)}
-.l-rolar.some{opacity:0;pointer-events:none}
+.l-rolar.some{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .35s var(--ease),visibility 0s .35s}
 @media (max-width:860px){ .l-rolar{position:fixed;bottom:calc(86px + env(safe-area-inset-bottom,0px));font-size:14px;padding:10px 16px 10px 18px;z-index:25} }
 .l-rolar .l-mouse{width:18px;height:27px;border-width:2px}
 .l-rolar::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 2px 0 -2px}
@@ -1536,7 +1536,11 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 .adm-kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px;font-variant-numeric:tabular-nums;color:var(--texto)}
 .adm-kpi small{display:block;color:var(--texto-2);font-size:12.5px;line-height:1.4}
 .adm-kpi .link-btn{font-size:12.5px}
-.adm-abas{display:flex;margin-top:26px;border-bottom:1px solid var(--linha)}
+.adm-abas{display:flex;flex-wrap:wrap;margin-top:26px;border-bottom:1px solid var(--linha)}
+.adm-man{display:grid;gap:10px}
+.adm-man .ouv-item{background:var(--sup);border:1px solid var(--linha);border-radius:16px;padding:14px 16px}
+.adm-telao{display:grid;gap:12px;max-width:560px}
+.adm-telao .campo input{color:var(--texto)}
 .adm-aba{background:none;border:0;border-bottom:2px solid transparent;padding:10px 2px;margin:0 18px -1px 0;font:inherit;font-weight:800;font-size:15px;color:var(--texto-2);cursor:pointer}
 .adm-aba[aria-selected="true"]{color:var(--texto);border-bottom-color:var(--agua)}
 .adm-filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
@@ -1594,10 +1598,16 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 .ent h2 em{font-style:normal;background:linear-gradient(100deg,#08BDB8,#3FCDCA 55%,#9DE8EE);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lp-sec{padding:96px 0 0}
 .ent section{scroll-margin-top:70px}
-.lp-nav{display:none;gap:2px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
-.lp-nav button{background:none;border:0;font:inherit;font-weight:600;font-size:15px;color:#A3C2C2;padding:8px 14px;border-radius:99px;cursor:pointer}
-.lp-nav button:hover{color:#F3FBFA;background:rgba(255,255,255,.08)}
-@media (min-width:1000px){html.deslogado:not(.visitante)[data-view="inicio"] .lp-nav{display:flex}}
+.lp-nav{display:none;gap:2px;padding:4px;border-radius:99px;background:var(--top-hover)}
+.lp-nav button{background:none;border:0;font:inherit;font-weight:600;font-size:15px;color:var(--top-txt-2);padding:8px 14px;border-radius:99px;cursor:pointer}
+.lp-nav button:hover{color:var(--top-txt);background:var(--top-hover)}
+@media (min-width:1000px){html.deslogado:not(.visitante)[data-view="inicio"] .lp-nav,html.ver-landing .lp-nav{display:flex}}
+html.ver-landing .lp-nav button{color:var(--top-txt-2)}
+html.logado.ver-landing .ent{display:block!important}
+html.ver-landing .casa{display:none!important}
+.ent [id]{scroll-margin-top:74px}
+.lp-faixa-prof{background:#081D1E}
+.lp-faixa-prof .lp-marquee{border-top:0}
 .lp-sec-sub{color:var(--texto-2);font-size:18px;margin:14px 0 0}
 /* botões */
 .lp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;border:0;font:inherit;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
@@ -1744,9 +1754,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 .nav a.cta{margin-left:6px;background:linear-gradient(135deg,#08BDB8,#3FCDCA);color:#081D1E;font-weight:800;box-shadow:0 8px 20px -10px rgba(8,189,184,.9)}
 .nav a.cta.ativo,.nav a.cta:hover{color:#081D1E;filter:brightness(1.06)}
 .btn-criar-conta{background:linear-gradient(135deg,#08BDB8,#3FCDCA)}
-html.deslogado[data-view="inicio"] .top{
-  --top-bg:rgba(8,29,30,.78); --top-txt:#F3FBFA; --top-txt-2:#A3C2C2; --top-hover:rgba(255,255,255,.08); --top-borda:rgba(255,255,255,.07); --top-btn-bg:rgba(255,255,255,.06); --top-btn-borda:rgba(255,255,255,.2);
-  --logo-branco:block; --logo-escuro:none}
+
 
 /* rodapé (o mesmo em todas as telas, menos no Telão) */
 .l-rodape{display:none}
@@ -1786,7 +1794,7 @@ html.deslogado[data-view="inicio"] .top{
       <a href="#telao" data-v="telao">Telão</a>
       <a href="#criar" data-v="criar" class="cta">Criar minha vitrine</a>
     </nav>
-    <nav class="lp-nav" aria-label="Nesta página"><button type="button" data-rolar="ent-como">Como funciona</button><button type="button" data-rolar="lp-lados">Pra quem faz</button><button type="button" data-rolar="ent-planos">Planos</button><button type="button" data-rolar="lp-feira">Feira</button><button type="button" data-visitante>Mapa do bairro</button></nav>
+    <nav class="lp-nav" aria-label="Nesta página"><button type="button" data-ir="como-funciona">Como funciona</button><button type="button" data-ir="por-que">Por que funciona</button><button type="button" data-ir="planos">Planos</button><button type="button" data-ir="feira">Na feira</button><button type="button" data-ir="duvidas">Dúvidas</button></nav>
     <div class="top-dir"><button type="button" class="btn-entrar" id="btn-entrar">Entrar</button><button type="button" class="btn-criar-conta" id="btn-criar-conta" data-auth="cadastro">Criar conta</button><button type="button" class="conta-btn" id="conta-btn" hidden aria-label="Minha conta"></button><button class="tema-btn letra-btn" id="btn-letra" type="button" aria-pressed="false" aria-label="Letra maior" title="Letra maior">A+</button><button class="tema-btn" id="tema-btn" type="button" aria-label="Mudar para o tema escuro" title="Mudar tema"><svg class="ic-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="ic-lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
   </div>
 </header>
@@ -1795,181 +1803,14 @@ html.deslogado[data-view="inicio"] .top{
 <!-- INÍCIO: entrada (sem conta) e casa (com conta) -->
 <section class="view v-entrada" id="v-inicio">
   <div class="ent">
-    <!-- abertura -->
-    <section class="lp-hero">
-      <div class="lp-hero-fundo" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
-      <div class="lp-wrap lp-hero-grid">
-        <div class="lp-hero-txt">
-          <span class="lp-pill"><i aria-hidden="true"></i><span><b id="ent-cont">0</b> vitrines no mapa agora</span></span>
-          <h1>Quem faz, aparece.<br><em>Quem procura, encontra.</em></h1>
-          <p class="lp-sub">Uma foto e pronto: nossa IA monta sua vitrine, seu catálogo e seus posts, e coloca você no mapa do bairro. Pra quem vende, presta serviço ou só precisa achar alguém bom pertinho de casa.</p>
-          <div class="lp-acoes">
-            <button type="button" class="lp-btn lp-btn-1" data-auth="cadastro">Criar minha conta grátis</button>
-            <button type="button" class="lp-btn lp-btn-2" data-visitante>Explorar o mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-          </div>
-          <p class="lp-ja">Já tem conta? <button type="button" class="lk" data-auth="entrar">Entrar</button></p>
-          <ul class="lp-provas"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Grátis pra começar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Sem baixar nada</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Direto no WhatsApp</li></ul>
-        </div>
-        <div class="lp-hero-vis" aria-hidden="true">
-          <div class="ent-cel">
-            <div class="ent-tela">
-              <div class="ent-mapa" id="mapa-entrada"></div>
-              <div class="ent-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>marmita perto…</div>
-              <div class="ent-flutua" id="ent-flutua"></div>
-            </div>
-          </div>
-          <div class="lp-flut lp-flut-ia"><span class="lp-flut-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span><b>Nossa IA leu a foto</b><small>Marmita P · R$ 18 · lido na foto</small></span></div>
-          <div class="lp-flut lp-flut-zap">“Oi, Lu! Te achei no Vitrine. Tem horário sábado?”<small>agora · via Vitrine</small></div>
-        </div>
-      </div>
-      <div class="lp-marquee" aria-label="Quem já pode ter vitrine">
-        <div class="lp-marq-linha"><div><span>Manicure</span><span>Eletricista</span><span>Marmita</span><span>Cabeleireira</span><span>Diarista</span><span>Bolos e doces</span><span>Barbeiro</span><span>Costureira</span><span>Aulas particulares</span><span>Banho e tosa</span><span>Mecânico</span><span>Manicure</span><span>Eletricista</span><span>Marmita</span><span>Cabeleireira</span><span>Diarista</span><span>Bolos e doces</span><span>Barbeiro</span><span>Costureira</span><span>Aulas particulares</span><span>Banho e tosa</span><span>Mecânico</span></div></div>
-        <div class="lp-marq-linha lp-volta"><div><span>Pedreiro</span><span>Fretes</span><span>Conserto de celular</span><span>Salgados</span><span>Personal trainer</span><span>Encanador</span><span>Fotógrafo</span><span>Brechó</span><span>Açaí</span><span>Montador de móveis</span><span>Babá</span><span>Pedreiro</span><span>Fretes</span><span>Conserto de celular</span><span>Salgados</span><span>Personal trainer</span><span>Encanador</span><span>Fotógrafo</span><span>Brechó</span><span>Açaí</span><span>Montador de móveis</span><span>Babá</span></div></div>
-      </div>
-    </section>
 
-    <!-- como funciona -->
-    <section class="lp-sec" id="ent-como">
-      <div class="lp-wrap">
-        <span class="lp-rot">Como funciona</span>
-        <h2>Do papel no poste pro mapa do bairro <em>em um minuto.</em></h2>
-        <div class="lp-bento">
-          <article class="lp-b lp-b1">
-            <span class="lp-num">01</span><h3>Fotografe o seu trabalho</h3><p>O produto, o serviço pronto, o cardápio ou aquele recado escrito à mão. Sem formulário.</p>
-            <div class="lp-polas" aria-hidden="true"><span class="p1">cardápio</span><span class="p2">produto</span><span class="p3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div>
-          </article>
-          <article class="lp-b lp-b2">
-            <span class="lp-num">02</span><h3>Nossa IA monta tudo</h3><p>Lê a foto, entende o que você faz e entrega catálogo com preços, post e story.</p>
-            <ul class="lp-cat" aria-hidden="true"><li><span>Marmita P</span><b>R$ 18</b><i>lido na foto</i></li><li><span>Marmita G</span><b>R$ 24</b><i>lido na foto</i></li><li><span>Feijoada (sáb)</span><b>R$ 30</b><i>lido na foto</i></li></ul>
-          </article>
-          <article class="lp-b lp-b3">
-            <span class="lp-num">03</span><h3>Aparece no mapa do bairro</h3><p>Na hora, pra quem mora perto. O mapa mostra só uma área aproximada, nunca a sua casa.</p>
-            <div class="lp-mini-mapa" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i><span class="lp-voce"></span><b>350 m de você</b></div>
-          </article>
-          <article class="lp-b lp-b4">
-            <div><span class="lp-num">04</span><h3>O vizinho chama no WhatsApp</h3><p>Ou agenda pelo assistente, avalia e volta. Você conversa direto com o cliente, sem intermediário e sem taxa.</p></div>
-            <div class="lp-chat" aria-hidden="true"><span class="eu">Oi, Cida! Te achei no Vitrine. Tem marmita hoje?</span><span class="ela">Tem sim! Hoje é feijoada. Entrego 12h.</span><span class="eu">Fechado, manda 2!</span></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- os dois lados -->
-    <section class="lp-sec lp-lados" id="lp-lados">
-      <div class="lp-wrap lp-lados-grid">
-        <article class="lp-lado lp-faz">
-          <span class="lp-rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg>Pra quem faz</span>
-          <h3>Seu trabalho no mapa, sem precisar entender de internet.</h3>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Vitrine pronta em segundos, com a nossa IA</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Post e story prontos pro Instagram e o status</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Clientes do bairro direto no seu WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Agendamento, avaliações e caderninho de fiado</li></ul>
-          <button type="button" class="lp-btn lp-btn-1" data-auth="cadastro" data-plano-escolha="gratis">Criar minha vitrine grátis</button>
-        </article>
-        <article class="lp-lado lp-procura">
-          <span class="lp-rot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pra quem procura</span>
-          <h3>Quem faz bem, pertinho de casa. E com nota de vizinho.</h3>
-          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Manicure, eletricista, marmita, diarista e muito mais</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Preço, horário e avaliações antes de chamar</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Chama no WhatsApp ou agenda em um toque</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4L19 7"/></svg>Checagem contra golpe em cada vitrine</li></ul>
-          <button type="button" class="lp-btn lp-btn-3" data-visitante>Explorar o mapa do bairro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </article>
-      </div>
-    </section>
-
-    <!-- números -->
-    <section class="lp-numeros">
-      <div class="lp-wrap">
-        <h2>Quem vende não aparece. <em>Quem procura não encontra.</em></h2>
-        <div class="lp-nums">
-          <div><b>38,5 mi</b><span>de brasileiros trabalham na informalidade</span><small>IBGE, PNAD Contínua, nov/2025 a jan/2026</small></div>
-          <div><b>26,2 mi</b><span>trabalham por conta própria</span><small>IBGE, PNAD Contínua, mesmo período</small></div>
-          <div><b>80%+</b><span>dos pequenos negócios de serviço vivem do WhatsApp</span><small>Sebrae, Pesquisa Serviço 2025</small></div>
-          <div><b>5 s</b><span>da foto à vitrine pronta com a nossa IA</span><small>medido no protótipo, dez/2026</small></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- confiança -->
-    <section class="lp-sec">
-      <div class="lp-wrap">
-        <span class="lp-rot">Confiança em cada pino</span>
-        <h2>Um bairro de verdade, <em>com regras de verdade.</em></h2>
-        <div class="lp-conf">
-          <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.6-3.3 8-8 9-4.7-1-8-4.4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/></svg></span><b>Checagem contra golpe</b><p>Nossa IA compara cada vitrine com 15 padrões de golpe. Suspeita? Vai para análise antes de entrar no mapa.</p></div>
-          <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Avaliação de vizinho</b><p>Uma avaliação por conta, e ninguém avalia a própria vitrine.</p></div>
-          <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><b>Endereço protegido</b><p>O pino fica numa área aproximada. Seu endereço nunca aparece.</p></div>
-          <div><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17.5 9.5a4 4 0 0 1 0 5"/></svg></span><b>Denúncia com protocolo</b><p>Viu algo errado? A equipe analisa cada caso. <button type="button" class="lk" data-ouvidoria>Falar com a ouvidoria</button></p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- planos -->
-    <section class="lp-sec lp-planos" id="ent-planos">
-      <div class="lp-wrap">
-        <span class="lp-rot">Planos</span>
-        <h2>Grátis pra encher o mapa. <em>Pro e Premium pra crescer.</em></h2>
-        <p class="lp-sec-sub">Quem paga é sempre quem vende. Quem procura usa de graça.</p>
-        <div class="ent-planos" id="ent-planos-lista"></div>
-        <p class="ent-nota">Protótipo da feira: nenhum plano é cobrado.</p>
-      </div>
-    </section>
-
-    <!-- feira -->
-    <section class="lp-feira" id="lp-feira">
-      <div class="lp-wrap lp-feira-grid">
-        <div class="lp-cal" aria-hidden="true"><span>Quarta-feira</span><b>09</b><em>Dezembro</em></div>
-        <div>
-          <span class="lp-rot">Feira EI2026 · UFABC</span>
-          <h2>Venha ver o Vitrine ao vivo.</h2>
-          <p>Stand com demonstração: tire uma foto e veja sua vitrine surgir no telão, na hora.</p>
-          <div class="lp-chips"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>às 21h</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>na UFABC</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- chamada final -->
-    <section class="lp-final">
-      <div class="lp-wrap">
-        <h2>Seu bairro inteiro <em>numa vitrine.</em></h2>
-        <p>Leva menos de um minuto. É grátis.</p>
-        <div class="lp-acoes lp-acoes-c">
-          <button type="button" class="lp-btn lp-btn-1" data-auth="cadastro">Criar minha conta grátis</button>
-          <button type="button" class="lp-btn lp-btn-2" data-visitante>Explorar o mapa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="casa" id="casa">
-    <div class="casa-topo">
-      <div><p class="casa-oi">Oi, <b id="casa-nome">vizinho</b>!</p><h1>O que vamos fazer hoje?</h1></div>
-      <button type="button" class="casa-plano so-vende" id="casa-plano" data-minhas>Plano Básico</button>
-    </div>
-    <div id="casa-completar" hidden></div>
-    <a class="casa-criar so-vende" href="#criar"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Criar uma vitrine</b><small>Tire uma foto. Nossa IA monta o catálogo, o post e o story.</small></span><span class="seta" aria-hidden="true">→</span></a>
-    <a class="casa-criar so-cliente" href="#mapa"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span><b>Encontrar quem faz</b><small>Manicure, eletricista, marmita… tudo pertinho de você.</small></span><span class="seta" aria-hidden="true">→</span></a>
-    <div class="casa-atalhos">
-      <a href="#mapa" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Mapa do bairro</b><small id="casa-cont">vitrines perto</small></a>
-      <button type="button" class="casa-at" data-minhas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13zM5 9v10h14V9M9 19v-5h6v5"/></svg><b id="casa-minhas-tit">Minhas vitrines</b><small id="casa-minhas-sub">Conta e plano</small></button>
-      <a href="#painel" class="casa-at so-vende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Painel</b><small id="casa-painel-sub" class="casa-sub">Visitas e contatos</small></a>
-      <button type="button" class="casa-at so-vende" data-fiado><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><b>Caderninho de fiado</b><small id="casa-fiado-sub">Anote quem compra fiado</small></button>
-      <button type="button" class="casa-at" data-mural><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Pedidos do bairro</b><small>Mural "Preciso de…"</small></button>
-      <a href="#telao" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Telão</b><small>Modo feira</small></a>
-    </div>
-    <div id="casa-ofertas" hidden></div>
-    <div id="casa-favs" class="so-compra" hidden></div>
-    <div id="casa-vistos" class="so-compra" hidden></div>
-    <div class="casa-faixa" id="casa-faixa"></div>
-    <div class="casa-sec"><h2>Novidades no bairro</h2><a href="#mapa" class="link-btn">Ver no mapa →</a></div>
-    <div class="casa-novas" id="casa-novas"></div>
-  </div>
-</section>
-
-<!-- SOBRE O PROJETO (antiga página inicial, para a banca) -->
-<section class="view v-inicio" id="v-sobre" hidden>
   <!-- Hero -->
   <div class="l-hero">
     <img class="l-hero-img dia" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iY2V1IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM1REI0RTYiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI0E1REFGNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0UzRjRGQyIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJydWEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzhBQUNBRSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzZGOTA5MiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJzb2wiIGN4PSIuNSIgY3k9Ii41IiByPSIuNSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY4RTEiIHN0b3Atb3BhY2l0eT0iLjk1Ii8+PHN0b3Agb2Zmc2V0PSIuNDUiIHN0b3AtY29sb3I9IiNGRkYzRDAiIHN0b3Atb3BhY2l0eT0iLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJsdXpQaW5vIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9Ii43NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGRkZGRiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1elRlbGEiIGN4PSIuNSIgY3k9Ii41IiByPSIuNSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzRkNEQ0EiIHN0b3Atb3BhY2l0eT0iLjUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzRkNEQ0EiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHBhdHRlcm4gaWQ9Imxpc3RyYXMiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyOCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICA8cmVjdCB3aWR0aD0iMTQiIGhlaWdodD0iMjgiIGZpbGw9IiMzRkNEQ0EiLz48cmVjdCB4PSIxNCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjI4IiBmaWxsPSIjRkZGRkZGIi8+CiAgPC9wYXR0ZXJuPgogIDxnIGlkPSJwaW5vIj4KICAgIDxwYXRoIGQ9Ik0wIDBMMTEuNiAtMTEuNlExOCAtMTggMTEuNiAtMjQuNEw2LjQgLTI5LjZRMCAtMzYgLTYuNCAtMjkuNkwtMTEuNiAtMjQuNFEtMTggLTE4IC0xMS42IC0xMS42WiIgZmlsbD0iIzA4QkRCOCIvPgogICAgPHBhdGggZD0iTS04LjUgLTI2LjVoMTd2NC4zaC0xN3pNLTguNSAtMjIuMmg0djEuOGgtNHpNLTIgLTIyLjJoNHYxLjhoLTR6TTQuNSAtMjIuMmg0djEuOGgtNHpNLTcgLTE5LjNoMTR2Ny4zaC00LjZ2LTQuNGgtNC44djQuNGgtNC42eiIgZmlsbD0iIzBDM0IzRiIvPgogIDwvZz4KICA8ZyBpZD0ibnV2ZW0iPjxlbGxpcHNlIGN4PSIwIiBjeT0iMCIgcng9IjcwIiByeT0iMjYiLz48ZWxsaXBzZSBjeD0iLTM4IiBjeT0iNiIgcng9IjQyIiByeT0iMjAiLz48ZWxsaXBzZSBjeD0iNDAiIGN5PSI4IiByeD0iNDYiIHJ5PSIxOCIvPjxlbGxpcHNlIGN4PSI2IiBjeT0iLTE2IiByeD0iNDAiIHJ5PSIyNCIvPjwvZz4KPC9kZWZzPgoKPCEtLSBjw6l1IC0tPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjY2V1KSIvPgo8Y2lyY2xlIGN4PSIxMzkwIiBjeT0iMTUwIiByPSIxNTAiIGZpbGw9InVybCgjc29sKSIvPgo8Y2lyY2xlIGN4PSIxMzkwIiBjeT0iMTUwIiByPSI0NiIgZmlsbD0iI0ZGRjdEQyIvPgo8ZyBmaWxsPSIjRkZGRkZGIj4KICA8dXNlIGhyZWY9IiNudXZlbSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEyMCAxMjApIHNjYWxlKDEuMSkiIG9wYWNpdHk9Ii45Ii8+CiAgPHVzZSBocmVmPSIjbnV2ZW0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDgyMCAyMDApIHNjYWxlKC44KSIgb3BhY2l0eT0iLjc1Ii8+CiAgPHVzZSBocmVmPSIjbnV2ZW0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM4MCAxMTApIHNjYWxlKDEuMikiIG9wYWNpdHk9Ii44Ii8+CiAgPHVzZSBocmVmPSIjbnV2ZW0iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MjAgMjYwKSBzY2FsZSguNykiIG9wYWNpdHk9Ii43Ii8+CjwvZz4KCjwhLS0gcHLDqWRpb3MgYW8gZnVuZG8gLS0+CjxnIGZpbGw9IiNCNEUzRTYiPgogIDxyZWN0IHg9IjAiIHk9IjMzMCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjMzMCIvPjxyZWN0IHg9IjEwMCIgeT0iMjcwIiB3aWR0aD0iNzAiIGhlaWdodD0iMzkwIi8+PHJlY3QgeD0iMTgwIiB5PSIzNjAiIHdpZHRoPSIxMTAiIGhlaWdodD0iMzAwIi8+CiAgPHJlY3QgeD0iMzAwIiB5PSIyNDAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI0MjAiLz48cmVjdCB4PSIzOTAiIHk9IjMxMCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSIzNTAiLz48cmVjdCB4PSI1MjAiIHk9IjI4MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjM4MCIvPgogIDxyZWN0IHg9IjYwMCIgeT0iMzUwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjMxMCIvPjxyZWN0IHg9Ijc1MCIgeT0iMjYwIiB3aWR0aD0iOTAiIGhlaWdodD0iNDAwIi8+PHJlY3QgeD0iODUwIiB5PSIzMjAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzQwIi8+CiAgPHJlY3QgeD0iOTYwIiB5PSIyMzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI0MzAiLz48cmVjdCB4PSIxMDUwIiB5PSIzMDAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzYwIi8+PHJlY3QgeD0iMTE4MCIgeT0iMjUwIiB3aWR0aD0iNzAiIGhlaWdodD0iNDEwIi8+CiAgPHJlY3QgeD0iMTI2MCIgeT0iMzMwIiB3aWR0aD0iMTMwIiBoZWlnaHQ9IjMzMCIvPjxyZWN0IHg9IjE0MDAiIHk9IjI4MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjM4MCIvPjxyZWN0IHg9IjE1MDAiIHk9IjM0MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMjAiLz4KPC9nPgo8ZyBmaWxsPSIjOEZDREQwIiBvcGFjaXR5PSIuNiI+CiAgPHJlY3QgeD0iMTE1IiB5PSIyOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTQwIiB5PSIzMjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMzE1IiB5PSIyNzAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMzQ1IiB5PSIzMTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+CiAgPHJlY3QgeD0iNTM1IiB5PSIzMDAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iNzY1IiB5PSIyOTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iODAwIiB5PSIzMzAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iOTc1IiB5PSIyNjAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+CiAgPHJlY3QgeD0iMTAwMCIgeT0iMzAwIiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9IjExOTUiIHk9IjI4MCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIxMjIwIiB5PSIzMzAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTQyMCIgeT0iMzEwIiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIvPgo8L2c+Cgo8IS0tIGNhc2FzIC8gc29icmFkb3MgLS0+CjxnPgogIDxwYXRoIGQ9Ik0wIDQ3MGgxNzB2MjAwSDB6IiBmaWxsPSIjRTFGOUZBIi8+PHBhdGggZD0iTS0xMCA0NzBsOTUtNjAgOTUgNjB6IiBmaWxsPSIjOUVEREUwIi8+CiAgPHBhdGggZD0iTTE3MCA1MDBoMTUwdjE3MEgxNzB6IiBmaWxsPSIjRjFGQ0ZEIi8+PHBhdGggZD0iTTE2MCA1MDBsODUtNTAgODUgNTB6IiBmaWxsPSIjQUNFNUU4Ii8+CiAgPHBhdGggZD0iTTMyMCA0NTBoMTkwdjIyMEgzMjB6IiBmaWxsPSIjRDZGNkY4Ii8+PHBhdGggZD0iTTMxMCA0NTBsMTA1LTY1IDEwNSA2NXoiIGZpbGw9IiM5MkQ2REEiLz4KICA8cGF0aCBkPSJNNTEwIDQ5MGgxNjB2MTgwSDUxMHoiIGZpbGw9IiNFQkZCRkMiLz48cGF0aCBkPSJNNTAwIDQ5MGw5MC01NSA5MCA1NXoiIGZpbGw9IiNBMkUxRTQiLz4KICA8cGF0aCBkPSJNNjcwIDQ2MGgxODB2MjEwSDY3MHoiIGZpbGw9IiNEQkY4RjkiLz48cGF0aCBkPSJNNjYwIDQ2MGwxMDAtNjAgMTAwIDYweiIgZmlsbD0iIzk2RDlERCIvPgogIDxwYXRoIGQ9Ik0xMzIwIDQ3MGgxNzB2MjAwaC0xNzB6IiBmaWxsPSIjRTFGOUZBIi8+PHBhdGggZD0iTTEzMTAgNDcwbDk1LTU4IDk1IDU4eiIgZmlsbD0iIzlFRERFMCIvPgogIDxwYXRoIGQ9Ik0xNDkwIDUwMGgxMjB2MTcwaC0xMjB6IiBmaWxsPSIjRjFGQ0ZEIi8+CjwvZz4KPGcgZmlsbD0iIzdDQ0NEMCI+CiAgPHJlY3QgeD0iMzAiIHk9IjUxMCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjMwIiByeD0iMyIvPjxyZWN0IHg9IjEwMCIgeT0iNTEwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIi8+CiAgPHJlY3QgeD0iMjAwIiB5PSI1NDAiIHdpZHRoPSIzMCIgaGVpZ2h0PSIyOCIgcng9IjMiLz48cmVjdCB4PSIyNjAiIHk9IjU0MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI4IiByeD0iMyIvPgogIDxyZWN0IHg9IjM1MCIgeT0iNDkwIiB3aWR0aD0iNDAiIGhlaWdodD0iMzQiIHJ4PSIzIi8+PHJlY3QgeD0iNDQwIiB5PSI0OTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzNCIgcng9IjMiLz48cmVjdCB4PSIzOTUiIHk9IjU4MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjM0IiByeD0iMyIvPgogIDxyZWN0IHg9IjU0NSIgeT0iNTMwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIi8+PHJlY3QgeD0iNjA1IiB5PSI1MzAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzMCIgcng9IjMiLz4KICA8cmVjdCB4PSI3MDAiIHk9IjUwMCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjMyIiByeD0iMyIvPjxyZWN0IHg9Ijc4MCIgeT0iNTAwIiB3aWR0aD0iMzgiIGhlaWdodD0iMzIiIHJ4PSIzIi8+CiAgPHJlY3QgeD0iMTM1MCIgeT0iNTEwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIi8+PHJlY3QgeD0iMTQyNSIgeT0iNTEwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIi8+CjwvZz4KPGcgZmlsbD0iI0ZGRkZGRiIgb3BhY2l0eT0iLjU1Ij4KICA8cGF0aCBkPSJNMzQgNTE0aDEwbC0xMCAxMnoiLz48cGF0aCBkPSJNMTA0IDUxNGgxMGwtMTAgMTJ6Ii8+PHBhdGggZD0iTTM1NCA0OTRoMTJsLTEyIDE0eiIvPjxwYXRoIGQ9Ik00NDQgNDk0aDEybC0xMiAxNHoiLz48cGF0aCBkPSJNNjA5IDUzNGgxMGwtMTAgMTJ6Ii8+PHBhdGggZD0iTTc4NCA1MDRoMTFsLTExIDEzeiIvPjxwYXRoIGQ9Ik0xMzU0IDUxNGgxMGwtMTAgMTJ6Ii8+CjwvZz4KCjwhLS0gY2Fsw6dhZGEgZSBydWEgLS0+CjxyZWN0IHk9IjY2MCIgd2lkdGg9IjE2MDAiIGhlaWdodD0iNjAiIGZpbGw9IiNEOUVERUUiLz4KPHJlY3QgeT0iNzE2IiB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI2IiBmaWxsPSIjQkZEQkRDIi8+CjxyZWN0IHk9IjcyMiIgd2lkdGg9IjE2MDAiIGhlaWdodD0iMTc4IiBmaWxsPSJ1cmwoI3J1YSkiLz4KPHBhdGggZD0iTTAgODE1SDE2MDAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtZGFzaGFycmF5PSI0NiAzNCIgb3BhY2l0eT0iLjg1Ii8+CjxlbGxpcHNlIGN4PSIxMTgwIiBjeT0iNzEyIiByeD0iMTcwIiByeT0iMTQiIGZpbGw9IiM2QTlBOUMiIG9wYWNpdHk9Ii4yNSIvPgoKPCEtLSBwb3N0ZSBjb20gcGFww6lpcyAtLT4KPGc+CiAgPHBhdGggZD0iTTAgMjU1QzMwMCAzMDAgNzAwIDMwMCA5OTAgMjYyIiBzdHJva2U9IiMzQTU2NTciIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTk5MCAyNjJDMTIwMCAzMDAgMTQ1MCAzMDAgMTYwMCAyNzAiIHN0cm9rZT0iIzNBNTY1NyIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMCAyODVDMzIwIDMzMCA3MjAgMzI1IDk5MCAyOTAiIHN0cm9rZT0iIzNBNTY1NyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNyIvPgogIDxyZWN0IHg9Ijk4MiIgeT0iMjQwIiB3aWR0aD0iMTYiIGhlaWdodD0iNDc2IiBmaWxsPSIjM0Y1QTVDIi8+CiAgPHJlY3QgeD0iOTUwIiB5PSIyNjIiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iIzNGNUE1QyIvPgogIDxyZWN0IHg9IjkwMiIgeT0iMzY4IiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iIzBDM0IzRiIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8dGV4dCB4PSI5ODgiIHk9IjM5NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRkZGRkYiPlIuIFNhbnRhIEFkw6lsaWE8L3RleHQ+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTYgOTc1IDU2MCkiPjxyZWN0IHg9Ijk0OCIgeT0iNTIwIiB3aWR0aD0iNTgiIGhlaWdodD0iNzAiIGZpbGw9IiNGRkZGRkYiLz48cmVjdCB4PSI5NTYiIHk9IjUzMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiMwQzNCM0YiLz48cmVjdCB4PSI5NTYiIHk9IjU0NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQiIGZpbGw9IiMwOEJEQjgiLz48cmVjdCB4PSI5NTYiIHk9IjU1NiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjQiIGZpbGw9IiMwOEJEQjgiLz48cGF0aCBkPSJNOTU2IDU5MHYxNE05NjYgNTkwdjE0TTk3NiA1OTB2MTRNOTg2IDU5MHYxNE05OTYgNTkwdjE0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSg1IDEwMDAgNjEwKSI+PHJlY3QgeD0iOTgwIiB5PSI1OTAiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1OCIgZmlsbD0iI0M2RkVGNiIvPjxyZWN0IHg9Ijk4OCIgeT0iNjAyIiB3aWR0aD0iMzQiIGhlaWdodD0iNiIgZmlsbD0iIzA4MUQxRSIvPjxyZWN0IHg9Ijk4OCIgeT0iNjE2IiB3aWR0aD0iMjgiIGhlaWdodD0iNCIgZmlsbD0iIzRGNkI2RCIvPjxyZWN0IHg9Ijk4OCIgeT0iNjI2IiB3aWR0aD0iMzIiIGhlaWdodD0iNCIgZmlsbD0iIzRGNkI2RCIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMyA5OTAgNDcwKSI+PHJlY3QgeD0iOTcyIiB5PSI0NDgiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NiIgZmlsbD0iI0VBRkJGOSIvPjxyZWN0IHg9Ijk3OSIgeT0iNDU4IiB3aWR0aD0iMjgiIGhlaWdodD0iNSIgZmlsbD0iIzBDM0IzRiIvPjxyZWN0IHg9Ijk3OSIgeT0iNDcwIiB3aWR0aD0iMjIiIGhlaWdodD0iNCIgZmlsbD0iIzA4QkRCOCIvPjwvZz4KPC9nPgoKPCEtLSBsb2ppbmhhIC0tPgo8Zz4KICA8cmVjdCB4PSIxMDQwIiB5PSI0MzAiIHdpZHRoPSIyNzAiIGhlaWdodD0iMjkwIiBmaWxsPSIjNkNDQUNGIi8+CiAgPHJlY3QgeD0iMTA0MCIgeT0iNDMwIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjNThCOUJFIi8+CiAgPHJlY3QgeD0iMTA3OCIgeT0iNDU1IiB3aWR0aD0iMTk0IiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzA4MUQxRSIvPgogIDx0ZXh0IHg9IjExNzUiIHk9IjQ4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNGRkZGRkYiPkJvbG9zIGRhIFTDqjwvdGV4dD4KICA8cGF0aCBkPSJNMTAzMCA1MDZoMjkwdjM0SDEwMzB6IiBmaWxsPSJ1cmwoI2xpc3RyYXMpIi8+CiAgPHBhdGggZD0iTTEwMzAgNTQwcTE0LjUgMTggMjkgMHExNC41IDE4IDI5IDBxMTQuNSAxOCAyOSAwcTE0LjUgMTggMjkgMHExNC41IDE4IDI5IDBxMTQuNSAxOCAyOSAwcTE0LjUgMTggMjkgMHExNC41IDE4IDI5IDBxMTQuNSAxOCAyOSAwcTE0LjUgMTggMjkgMHoiIGZpbGw9IiMzRkNEQ0EiLz4KICA8cmVjdCB4PSIxMDU4IiB5PSI1NjYiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTMwIiByeD0iNCIgZmlsbD0iI0U5RjZGRCIvPgogIDxwYXRoIGQ9Ik0xMDY2IDU3NGg0MGwtNDAgNDZ6IiBmaWxsPSIjRkZGRkZGIiBvcGFjaXR5PSIuNyIvPgogIDxyZWN0IHg9IjEwNjgiIHk9IjY1MCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSI2IiBmaWxsPSIjMDhCREI4IiBvcGFjaXR5PSIuNiIvPgogIDxwYXRoIGQ9Ik0xMDgwIDY1MHYtMjJoMzR2MjJ6IiBmaWxsPSIjMDhCREI4Ii8+PHBhdGggZD0iTTEwODAgNjI4aDM0IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjEwOTciIGN5PSI2MjIiIHI9IjUiIGZpbGw9IiMzRkNEQ0EiLz4KICA8cGF0aCBkPSJNMTEyOCA2NTB2LTMwaDQwdjMweiIgZmlsbD0iIzBDM0IzRiIvPjxwYXRoIGQ9Ik0xMTI4IDYzMmg0MCIgc3Ryb2tlPSIjOURFOEVFIiBzdHJva2Utd2lkdGg9IjMiLz48cGF0aCBkPSJNMTEzNiA2MjBsMTItMTQgMTIgMTR6IiBmaWxsPSIjM0ZDRENBIi8+CiAgPGNpcmNsZSBjeD0iMTE4NSIgY3k9IjY0MCIgcj0iMTAiIGZpbGw9IiMwOEJEQjgiLz48Y2lyY2xlIGN4PSIxMTg1IiBjeT0iNjQwIiByPSI0IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHJlY3QgeD0iMTA1OCIgeT0iNTY2IiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEzMCIgcng9IjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDM0IzRiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHJlY3QgeD0iMTIyNiIgeT0iNTY2IiB3aWR0aD0iNjIiIGhlaWdodD0iMTU0IiByeD0iMyIgZmlsbD0iI0YyRkNGRCIvPgogIDxyZWN0IHg9IjEyMjYiIHk9IjU2NiIgd2lkdGg9IjYyIiBoZWlnaHQ9IjE1NCIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDM0IzRiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPGNpcmNsZSBjeD0iMTI3NiIgY3k9IjY0OCIgcj0iNCIgZmlsbD0iIzBDM0IzRiIvPgo8L2c+Cgo8IS0tIMOhcnZvcmUgLS0+CjxnPgogIDxyZWN0IHg9IjE1MDAiIHk9IjUyMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE5MCIgZmlsbD0iIzZCNUE0RSIvPgogIDxjaXJjbGUgY3g9IjE1MDgiIGN5PSI0ODAiIHI9Ijc4IiBmaWxsPSIjNEZBRTdFIi8+PGNpcmNsZSBjeD0iMTQ2MiIgY3k9IjUxMCIgcj0iNTIiIGZpbGw9IiM2MkJGOEUiLz48Y2lyY2xlIGN4PSIxNTU2IiBjeT0iNTA1IiByPSI1NiIgZmlsbD0iIzQzQTA2RiIvPgogIDxjaXJjbGUgY3g9IjE0OTAiIGN5PSI0NTAiIHI9IjIyIiBmaWxsPSIjN0JEMEEzIiBvcGFjaXR5PSIuNiIvPgo8L2c+Cgo8IS0tIHZpemluaGEgY29tIGNlbHVsYXIgLS0+CjxwYXRoIGQ9Ik0xNDEyIDU5OEMxMzgwIDUyMCAxMjYwIDQ3MCAxMTg1IDQyNSIgc3Ryb2tlPSIjMDY3QTc2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnPgogIDxlbGxpcHNlIGN4PSIxNDMwIiBjeT0iNzE4IiByeD0iNDYiIHJ5PSI4IiBmaWxsPSIjM0Y1QTVDIiBvcGFjaXR5PSIuMyIvPgogIDxyZWN0IHg9IjE0MDgiIHk9IjYxOCIgd2lkdGg9IjE4IiBoZWlnaHQ9Ijk4IiByeD0iOCIgZmlsbD0iIzBDM0IzRiIvPgogIDxyZWN0IHg9IjE0MzIiIHk9IjYxOCIgd2lkdGg9IjE4IiBoZWlnaHQ9Ijk4IiByeD0iOCIgZmlsbD0iIzBGM0U0MiIvPgogIDxyZWN0IHg9IjE0MDQiIHk9IjcwOCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9IjE0MzAiIHk9IjcwOCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0xMzk4IDU0MHEwLTE4IDE4LTE4aDI4cTE4IDAgMTggMTh2ODZoLTY0eiIgZmlsbD0iIzA4QkRCOCIvPgogIDxwYXRoIGQ9Ik0xMzk4IDU2MHEtMTQgMTQtNCA0NiIgc3Ryb2tlPSIjMDhCREI4IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTQ1OCA1NDhxOCAzMC0yMiA0NiIgc3Ryb2tlPSIjMEFBMzlFIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cmVjdCB4PSIxNDI0IiB5PSI1MDgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxOCIgZmlsbD0iI0I5ODI2MyIvPgogIDxjaXJjbGUgY3g9IjE0MzIiIGN5PSI0OTAiIHI9IjI0IiBmaWxsPSIjQzg5MzZGIi8+CiAgPHBhdGggZD0iTTE0MDYgNDk0cS0yLTM0IDI4LTM2cTMwIDAgMjYgMzBxLTgtMTQtMjYtMTZxLTE4IDAtMjggMjJ6IiBmaWxsPSIjMDgxRDFFIi8+CiAgPHBhdGggZD0iTTE0MDYgNDk0cS02IDMwIDYgNDQiIHN0cm9rZT0iIzA4MUQxRSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPGVsbGlwc2UgY3g9IjE0MTIiIGN5PSI1OTgiIHJ4PSIzNCIgcnk9IjM0IiBmaWxsPSJ1cmwoI2x1elRlbGEpIi8+CiAgPHJlY3QgeD0iMTQwMiIgeT0iNTg0IiB3aWR0aD0iMjAiIGhlaWdodD0iMzAiIHJ4PSI0IiBmaWxsPSIjMDgxRDFFIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTQxMiA1OTkpIi8+CiAgPHJlY3QgeD0iMTQwNSIgeT0iNTg3IiB3aWR0aD0iMTQiIGhlaWdodD0iMjIiIHJ4PSIyIiBmaWxsPSIjM0ZDRENBIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTQxMiA1OTkpIi8+CiAgPGNpcmNsZSBjeD0iMTQzMiIgY3k9IjU5NiIgcj0iNyIgZmlsbD0iI0M4OTM2RiIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><img class="l-hero-img noite" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAwIDkwMCI+CjxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0iY2V1IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMxNTMyMzQiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iIzI2NUQ2MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzNBN0M4MCIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJydWEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzFEMzkzQSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEyMjUyNiIvPgogIDwvbGluZWFyR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJsdXpMb2phIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOURFOEVFIiBzdG9wLW9wYWNpdHk9Ii41NSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlERThFRSIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgPC9yYWRpYWxHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9Imx1elBpbm8iIGN4PSIuNSIgY3k9Ii41IiByPSIuNSI+CiAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwOEJEQjgiIHN0b3Atb3BhY2l0eT0iLjciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOEJEQjgiIHN0b3Atb3BhY2l0eT0iMCIvPgogIDwvcmFkaWFsR3JhZGllbnQ+CiAgPHJhZGlhbEdyYWRpZW50IGlkPSJsdXpUZWxhIiBjeD0iLjUiIGN5PSIuNSIgcj0iLjUiPgogICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM0ZDRENBIiBzdG9wLW9wYWNpdHk9Ii42Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjM0ZDRENBIiBzdG9wLW9wYWNpdHk9IjAiLz4KICA8L3JhZGlhbEdyYWRpZW50PgogIDxwYXR0ZXJuIGlkPSJsaXN0cmFzIiB3aWR0aD0iMjgiIGhlaWdodD0iMjgiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgwKSI+CiAgICA8cmVjdCB3aWR0aD0iMTQiIGhlaWdodD0iMjgiIGZpbGw9IiMzRkNEQ0EiLz48cmVjdCB4PSIxNCIgd2lkdGg9IjE0IiBoZWlnaHQ9IjI4IiBmaWxsPSIjRjNGQkZBIi8+CiAgPC9wYXR0ZXJuPgogIDxnIGlkPSJwaW5vIj4KICAgIDxwYXRoIGQ9Ik0wIDBMMTEuNiAtMTEuNlExOCAtMTggMTEuNiAtMjQuNEw2LjQgLTI5LjZRMCAtMzYgLTYuNCAtMjkuNkwtMTEuNiAtMjQuNFEtMTggLTE4IC0xMS42IC0xMS42WiIgZmlsbD0iIzA4QkRCOCIvPgogICAgPHBhdGggZD0iTS04LjUgLTI2LjVoMTd2NC4zaC0xN3pNLTguNSAtMjIuMmg0djEuOGgtNHpNLTIgLTIyLjJoNHYxLjhoLTR6TTQuNSAtMjIuMmg0djEuOGgtNHpNLTcgLTE5LjNoMTR2Ny4zaC00LjZ2LTQuNGgtNC44djQuNGgtNC42eiIgZmlsbD0iIzBBMkEyRCIvPgogIDwvZz4KPC9kZWZzPgoKPCEtLSBjw6l1IC0tPgo8cmVjdCB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI5MDAiIGZpbGw9InVybCgjY2V1KSIvPgo8ZyBmaWxsPSIjOURFOEVFIiBvcGFjaXR5PSIuNTUiPgogIDxjaXJjbGUgY3g9IjIyMCIgY3k9IjkwIiByPSIxLjYiLz48Y2lyY2xlIGN4PSI0ODAiIGN5PSI2MCIgcj0iMS4yIi8+PGNpcmNsZSBjeD0iNzYwIiBjeT0iMTIwIiByPSIxLjUiLz48Y2lyY2xlIGN4PSIxMDEwIiBjeT0iNzAiIHI9IjEuMiIvPgogIDxjaXJjbGUgY3g9IjEyMzAiIGN5PSIxMTAiIHI9IjEuNiIvPjxjaXJjbGUgY3g9IjE1MjAiIGN5PSI4MCIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iNjQwIiBjeT0iMjAwIiByPSIxIi8+PGNpcmNsZSBjeD0iMTQ2MCIgY3k9IjIxMCIgcj0iMS4xIi8+CjwvZz4KPGNpcmNsZSBjeD0iMTM5MCIgY3k9IjE1MCIgcj0iNDgiIGZpbGw9IiM5REU4RUUiIG9wYWNpdHk9Ii4yOCIvPgo8Y2lyY2xlIGN4PSIxMzkwIiBjeT0iMTUwIiByPSIzNCIgZmlsbD0iI0Q4RjZGNCIgb3BhY2l0eT0iLjU1Ii8+Cgo8IS0tIHByw6lkaW9zIGFvIGZ1bmRvIC0tPgo8ZyBmaWxsPSIjMjU1NTU3Ij4KICA8cmVjdCB4PSIwIiB5PSIzMzAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIzMzAiLz48cmVjdCB4PSIxMDAiIHk9IjI3MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjM5MCIvPjxyZWN0IHg9IjE4MCIgeT0iMzYwIiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjMwMCIvPgogIDxyZWN0IHg9IjMwMCIgeT0iMjQwIiB3aWR0aD0iODAiIGhlaWdodD0iNDIwIi8+PHJlY3QgeD0iMzkwIiB5PSIzMTAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMzUwIi8+PHJlY3QgeD0iNTIwIiB5PSIyODAiIHdpZHRoPSI3MCIgaGVpZ2h0PSIzODAiLz4KICA8cmVjdCB4PSI2MDAiIHk9IjM1MCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSIzMTAiLz48cmVjdCB4PSI3NTAiIHk9IjI2MCIgd2lkdGg9IjkwIiBoZWlnaHQ9IjQwMCIvPjxyZWN0IHg9Ijg1MCIgeT0iMzIwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjM0MCIvPgogIDxyZWN0IHg9Ijk2MCIgeT0iMjMwIiB3aWR0aD0iODAiIGhlaWdodD0iNDMwIi8+PHJlY3QgeD0iMTA1MCIgeT0iMzAwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjM2MCIvPjxyZWN0IHg9IjExODAiIHk9IjI1MCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjQxMCIvPgogIDxyZWN0IHg9IjEyNjAiIHk9IjMzMCIgd2lkdGg9IjEzMCIgaGVpZ2h0PSIzMzAiLz48cmVjdCB4PSIxNDAwIiB5PSIyODAiIHdpZHRoPSI5MCIgaGVpZ2h0PSIzODAiLz48cmVjdCB4PSIxNTAwIiB5PSIzNDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzIwIi8+CjwvZz4KPGcgZmlsbD0iIzlERThFRSIgb3BhY2l0eT0iLjM1Ij4KICA8cmVjdCB4PSIxMTUiIHk9IjI5MCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIxNDAiIHk9IjMyMCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIzMTUiIHk9IjI3MCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIzNDUiIHk9IjMxMCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz4KICA8cmVjdCB4PSI1MzUiIHk9IjMwMCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSI3NjUiIHk9IjI5MCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSI4MDAiIHk9IjMzMCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSI5NzUiIHk9IjI2MCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz4KICA8cmVjdCB4PSIxMDAwIiB5PSIzMDAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+PHJlY3QgeD0iMTE5NSIgeT0iMjgwIiB3aWR0aD0iOCIgaGVpZ2h0PSIxMCIvPjxyZWN0IHg9IjEyMjAiIHk9IjMzMCIgd2lkdGg9IjgiIGhlaWdodD0iMTAiLz48cmVjdCB4PSIxNDIwIiB5PSIzMTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjEwIi8+CjwvZz4KCjwhLS0gY2FzYXMgLyBzb2JyYWRvcyAtLT4KPGc+CiAgPHBhdGggZD0iTTAgNDcwaDE3MHYyMDBIMHoiIGZpbGw9IiMyRTY1NjgiLz48cGF0aCBkPSJNLTEwIDQ3MGw5NS02MCA5NSA2MHoiIGZpbGw9IiMyNDU3NUEiLz4KICA8cGF0aCBkPSJNMTcwIDUwMGgxNTB2MTcwSDE3MHoiIGZpbGw9IiMzNTcyNzUiLz48cGF0aCBkPSJNMTYwIDUwMGw4NS01MCA4NSA1MHoiIGZpbGw9IiMyQTYwNjMiLz4KICA8cGF0aCBkPSJNMzIwIDQ1MGgxOTB2MjIwSDMyMHoiIGZpbGw9IiMyQjYwNjMiLz48cGF0aCBkPSJNMzEwIDQ1MGwxMDUtNjUgMTA1IDY1eiIgZmlsbD0iIzIyNTE1MyIvPgogIDxwYXRoIGQ9Ik01MTAgNDkwaDE2MHYxODBINTEweiIgZmlsbD0iIzM0NkY3MiIvPjxwYXRoIGQ9Ik01MDAgNDkwbDkwLTU1IDkwIDU1eiIgZmlsbD0iIzI5NUQ2MCIvPgogIDxwYXRoIGQ9Ik02NzAgNDYwaDE4MHYyMTBINjcweiIgZmlsbD0iIzJDNjM2NiIvPjxwYXRoIGQ9Ik02NjAgNDYwbDEwMC02MCAxMDAgNjB6IiBmaWxsPSIjMjM1NzVBIi8+CiAgPHBhdGggZD0iTTEzMjAgNDcwaDE3MHYyMDBoLTE3MHoiIGZpbGw9IiMyRTY1NjgiLz48cGF0aCBkPSJNMTMxMCA0NzBsOTUtNTggOTUgNTh6IiBmaWxsPSIjMjQ1NzVBIi8+CiAgPHBhdGggZD0iTTE0OTAgNTAwaDEyMHYxNzBoLTEyMHoiIGZpbGw9IiMzNTcyNzUiLz4KPC9nPgo8ZyBmaWxsPSIjRDhGNkY0IiBvcGFjaXR5PSIuNzUiPgogIDxyZWN0IHg9IjMwIiB5PSI1MTAiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzMCIgcng9IjMiLz48cmVjdCB4PSIxMDAiIHk9IjUxMCIgd2lkdGg9IjM0IiBoZWlnaHQ9IjMwIiByeD0iMyIgb3BhY2l0eT0iLjQiLz4KICA8cmVjdCB4PSIyMDAiIHk9IjU0MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI4IiByeD0iMyIgb3BhY2l0eT0iLjUiLz48cmVjdCB4PSIyNjAiIHk9IjU0MCIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI4IiByeD0iMyIvPgogIDxyZWN0IHg9IjM1MCIgeT0iNDkwIiB3aWR0aD0iNDAiIGhlaWdodD0iMzQiIHJ4PSIzIi8+PHJlY3QgeD0iNDQwIiB5PSI0OTAiIHdpZHRoPSI0MCIgaGVpZ2h0PSIzNCIgcng9IjMiIG9wYWNpdHk9Ii40NSIvPjxyZWN0IHg9IjM5NSIgeT0iNTgwIiB3aWR0aD0iNDAiIGhlaWdodD0iMzQiIHJ4PSIzIiBvcGFjaXR5PSIuNiIvPgogIDxyZWN0IHg9IjU0NSIgeT0iNTMwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIiBvcGFjaXR5PSIuNSIvPjxyZWN0IHg9IjYwNSIgeT0iNTMwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIi8+CiAgPHJlY3QgeD0iNzAwIiB5PSI1MDAiIHdpZHRoPSIzOCIgaGVpZ2h0PSIzMiIgcng9IjMiIG9wYWNpdHk9Ii41NSIvPjxyZWN0IHg9Ijc4MCIgeT0iNTAwIiB3aWR0aD0iMzgiIGhlaWdodD0iMzIiIHJ4PSIzIi8+CiAgPHJlY3QgeD0iMTM1MCIgeT0iNTEwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIi8+PHJlY3QgeD0iMTQyNSIgeT0iNTEwIiB3aWR0aD0iMzQiIGhlaWdodD0iMzAiIHJ4PSIzIiBvcGFjaXR5PSIuNDUiLz4KPC9nPgoKPCEtLSBjYWzDp2FkYSBlIHJ1YSAtLT4KPHJlY3QgeT0iNjYwIiB3aWR0aD0iMTYwMCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzJBNTM1NSIvPgo8cmVjdCB5PSI3MTYiIHdpZHRoPSIxNjAwIiBoZWlnaHQ9IjYiIGZpbGw9IiMzNjY5NkMiLz4KPHJlY3QgeT0iNzIyIiB3aWR0aD0iMTYwMCIgaGVpZ2h0PSIxNzgiIGZpbGw9InVybCgjcnVhKSIvPgo8cGF0aCBkPSJNMCA4MTVIMTYwMCIgc3Ryb2tlPSIjM0ZDRENBIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1kYXNoYXJyYXk9IjQ2IDM0IiBvcGFjaXR5PSIuNzUiLz4KPGVsbGlwc2UgY3g9IjExNTAiIGN5PSI3MDAiIHJ4PSIyNjAiIHJ5PSI2MCIgZmlsbD0idXJsKCNsdXpMb2phKSIvPgoKPCEtLSBwb3N0ZSBjb20gcGFww6lpcyAtLT4KPGc+CiAgPHBhdGggZD0iTTAgMjU1QzMwMCAzMDAgNzAwIDMwMCA5OTAgMjYyIiBzdHJva2U9IiMxMTI5MkEiIHN0cm9rZS13aWR0aD0iMi41IiBmaWxsPSJub25lIi8+CiAgPHBhdGggZD0iTTk5MCAyNjJDMTIwMCAzMDAgMTQ1MCAzMDAgMTYwMCAyNzAiIHN0cm9rZT0iIzExMjkyQSIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMCAyODVDMzIwIDMzMCA3MjAgMzI1IDk5MCAyOTAiIHN0cm9rZT0iIzExMjkyQSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIiBvcGFjaXR5PSIuOCIvPgogIDxyZWN0IHg9Ijk4MiIgeT0iMjQwIiB3aWR0aD0iMTYiIGhlaWdodD0iNDc2IiBmaWxsPSIjMTQyRDJFIi8+CiAgPHJlY3QgeD0iOTUwIiB5PSIyNjIiIHdpZHRoPSI4MCIgaGVpZ2h0PSI4IiByeD0iMiIgZmlsbD0iIzE0MkQyRSIvPgogIDwhLS0gcGxhY2EgZGEgcnVhIC0tPgogIDxyZWN0IHg9IjkwMiIgeT0iMzY4IiB3aWR0aD0iMTcyIiBoZWlnaHQ9IjQ0IiByeD0iNiIgZmlsbD0iIzBDM0IzRiIgc3Ryb2tlPSIjRjNGQkZBIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8dGV4dCB4PSI5ODgiIHk9IjM5NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGM0ZCRkEiPlIuIFNhbnRhIEFkw6lsaWE8L3RleHQ+CiAgPCEtLSBwYXDDqWlzIGNvbGFkb3MgLS0+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTYgOTc1IDU2MCkiPjxyZWN0IHg9Ijk0OCIgeT0iNTIwIiB3aWR0aD0iNTgiIGhlaWdodD0iNzAiIGZpbGw9IiNGM0ZCRkEiLz48cmVjdCB4PSI5NTYiIHk9IjUzMiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjYiIGZpbGw9IiMwQzNCM0YiLz48cmVjdCB4PSI5NTYiIHk9IjU0NiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQiIGZpbGw9IiMwOEJEQjgiLz48cmVjdCB4PSI5NTYiIHk9IjU1NiIgd2lkdGg9IjM4IiBoZWlnaHQ9IjQiIGZpbGw9IiMwOEJEQjgiLz48cGF0aCBkPSJNOTU2IDU5MHYxNE05NjYgNTkwdjE0TTk3NiA1OTB2MTRNOTg2IDU5MHYxNE05OTYgNTkwdjE0IiBzdHJva2U9IiNGM0ZCRkEiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSg1IDEwMDAgNjEwKSI+PHJlY3QgeD0iOTgwIiB5PSI1OTAiIHdpZHRoPSI1MiIgaGVpZ2h0PSI1OCIgZmlsbD0iI0M2RkVGNiIvPjxyZWN0IHg9Ijk4OCIgeT0iNjAyIiB3aWR0aD0iMzQiIGhlaWdodD0iNiIgZmlsbD0iIzA4MUQxRSIvPjxyZWN0IHg9Ijk4OCIgeT0iNjE2IiB3aWR0aD0iMjgiIGhlaWdodD0iNCIgZmlsbD0iIzRGNkI2RCIvPjxyZWN0IHg9Ijk4OCIgeT0iNjI2IiB3aWR0aD0iMzIiIGhlaWdodD0iNCIgZmlsbD0iIzRGNkI2RCIvPjwvZz4KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMyA5OTAgNDcwKSI+PHJlY3QgeD0iOTcyIiB5PSI0NDgiIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NiIgZmlsbD0iI0Q4RjZGNCIgb3BhY2l0eT0iLjkiLz48cmVjdCB4PSI5NzkiIHk9IjQ1OCIgd2lkdGg9IjI4IiBoZWlnaHQ9IjUiIGZpbGw9IiMwQzNCM0YiLz48cmVjdCB4PSI5NzkiIHk9IjQ3MCIgd2lkdGg9IjIyIiBoZWlnaHQ9IjQiIGZpbGw9IiMwOEJEQjgiLz48L2c+CjwvZz4KCjwhLS0gbG9qaW5oYSAtLT4KPGc+CiAgPHJlY3QgeD0iMTA0MCIgeT0iNDMwIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjI5MCIgZmlsbD0iIzNBN0I3RSIvPgogIDxyZWN0IHg9IjEwNDAiIHk9IjQzMCIgd2lkdGg9IjI3MCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzJFNjU2OCIvPgogIDwhLS0gbGV0cmVpcm8gLS0+CiAgPHJlY3QgeD0iMTA3OCIgeT0iNDU1IiB3aWR0aD0iMTk0IiBoZWlnaHQ9IjQwIiByeD0iOCIgZmlsbD0iIzA4MUQxRSIvPgogIDx0ZXh0IHg9IjExNzUiIHk9IjQ4MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI4MDAiIGZpbGw9IiNGM0ZCRkEiPkJvbG9zIGRhIFTDqjwvdGV4dD4KICA8IS0tIHRvbGRvIC0tPgogIDxwYXRoIGQ9Ik0xMDMwIDUwNmgyOTB2MzRIMTAzMHoiIGZpbGw9InVybCgjbGlzdHJhcykiLz4KICA8cGF0aCBkPSJNMTAzMCA1NDBxMTQuNSAxOCAyOSAwcTE0LjUgMTggMjkgMHExNC41IDE4IDI5IDBxMTQuNSAxOCAyOSAwcTE0LjUgMTggMjkgMHExNC41IDE4IDI5IDBxMTQuNSAxOCAyOSAwcTE0LjUgMTggMjkgMHExNC41IDE4IDI5IDBxMTQuNSAxOCAyOSAweiIgZmlsbD0iIzNGQ0RDQSIvPgogIDwhLS0gdml0cmluZSAtLT4KICA8cmVjdCB4PSIxMDU4IiB5PSI1NjYiIHdpZHRoPSIxNTAiIGhlaWdodD0iMTMwIiByeD0iNCIgZmlsbD0iI0YzRkJGQSIvPgogIDxyZWN0IHg9IjEwNTgiIHk9IjU2NiIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMzAiIHJ4PSI0IiBmaWxsPSIjOURFOEVFIiBvcGFjaXR5PSIuMjUiLz4KICA8cmVjdCB4PSIxMDY4IiB5PSI2NTAiIHdpZHRoPSIxMzAiIGhlaWdodD0iNiIgZmlsbD0iIzA4QkRCOCIgb3BhY2l0eT0iLjYiLz4KICA8cGF0aCBkPSJNMTA4MCA2NTB2LTIyaDM0djIyeiIgZmlsbD0iIzA4QkRCOCIvPjxwYXRoIGQ9Ik0xMDgwIDYyOGgzNCIgc3Ryb2tlPSIjRjNGQkZBIiBzdHJva2Utd2lkdGg9IjMiLz48Y2lyY2xlIGN4PSIxMDk3IiBjeT0iNjIyIiByPSI1IiBmaWxsPSIjM0ZDRENBIi8+CiAgPHBhdGggZD0iTTExMjggNjUwdi0zMGg0MHYzMHoiIGZpbGw9IiMwQzNCM0YiLz48cGF0aCBkPSJNMTEyOCA2MzJoNDAiIHN0cm9rZT0iIzlERThFRSIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMzYgNjIwbDEyLTE0IDEyIDE0eiIgZmlsbD0iIzNGQ0RDQSIvPgogIDxjaXJjbGUgY3g9IjExODUiIGN5PSI2NDAiIHI9IjEwIiBmaWxsPSIjMDhCREI4Ii8+PGNpcmNsZSBjeD0iMTE4NSIgY3k9IjY0MCIgcj0iNCIgZmlsbD0iI0YzRkJGQSIvPgogIDxyZWN0IHg9IjEwNTgiIHk9IjU2NiIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxMzAiIHJ4PSI0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwQzNCM0YiIHN0cm9rZS13aWR0aD0iNiIvPgogIDwhLS0gcG9ydGEgLS0+CiAgPHJlY3QgeD0iMTIyNiIgeT0iNTY2IiB3aWR0aD0iNjIiIGhlaWdodD0iMTU0IiByeD0iMyIgZmlsbD0iI0Q4RjZGNCIvPgogIDxyZWN0IHg9IjEyMjYiIHk9IjU2NiIgd2lkdGg9IjYyIiBoZWlnaHQ9IjE1NCIgcng9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDM0IzRiIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPGNpcmNsZSBjeD0iMTI3NiIgY3k9IjY0OCIgcj0iNCIgZmlsbD0iIzBDM0IzRiIvPgo8L2c+Cgo8IS0tIMOhcnZvcmUgLS0+CjxnPgogIDxyZWN0IHg9IjE1MDAiIHk9IjUyMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE5MCIgZmlsbD0iIzE0MkQyRSIvPgogIDxjaXJjbGUgY3g9IjE1MDgiIGN5PSI0ODAiIHI9Ijc4IiBmaWxsPSIjMjM1NzVBIi8+PGNpcmNsZSBjeD0iMTQ2MiIgY3k9IjUxMCIgcj0iNTIiIGZpbGw9IiMyQTYwNjMiLz48Y2lyY2xlIGN4PSIxNTU2IiBjeT0iNTA1IiByPSI1NiIgZmlsbD0iIzFGNEU1MCIvPgo8L2c+Cgo8IS0tIHZpemluaGEgY29tIGNlbHVsYXIgLS0+CjxwYXRoIGQ9Ik0xNDEyIDU5OEMxMzgwIDUyMCAxMjYwIDQ3MCAxMTg1IDQyNSIgc3Ryb2tlPSIjM0ZDRENBIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnPgogIDxlbGxpcHNlIGN4PSIxNDMwIiBjeT0iNzE4IiByeD0iNDYiIHJ5PSI4IiBmaWxsPSIjMEIxOTFBIiBvcGFjaXR5PSIuNSIvPgogIDxyZWN0IHg9IjE0MDgiIHk9IjYxOCIgd2lkdGg9IjE4IiBoZWlnaHQ9Ijk4IiByeD0iOCIgZmlsbD0iIzA4MUQxRSIvPgogIDxyZWN0IHg9IjE0MzIiIHk9IjYxOCIgd2lkdGg9IjE4IiBoZWlnaHQ9Ijk4IiByeD0iOCIgZmlsbD0iIzBBMkEyRCIvPgogIDxyZWN0IHg9IjE0MDQiIHk9IjcwOCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI0YzRkJGQSIvPjxyZWN0IHg9IjE0MzAiIHk9IjcwOCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjEwIiByeD0iNSIgZmlsbD0iI0YzRkJGQSIvPgogIDxwYXRoIGQ9Ik0xMzk4IDU0MHEwLTE4IDE4LTE4aDI4cTE4IDAgMTggMTh2ODZoLTY0eiIgZmlsbD0iIzA4QkRCOCIvPgogIDxwYXRoIGQ9Ik0xMzk4IDU2MHEtMTQgMTQtNCA0NiIgc3Ryb2tlPSIjMDhCREI4IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMTQ1OCA1NDhxOCAzMC0yMiA0NiIgc3Ryb2tlPSIjMEFBMzlFIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cmVjdCB4PSIxNDI0IiB5PSI1MDgiIHdpZHRoPSIxNiIgaGVpZ2h0PSIxOCIgZmlsbD0iI0I5ODI2MyIvPgogIDxjaXJjbGUgY3g9IjE0MzIiIGN5PSI0OTAiIHI9IjI0IiBmaWxsPSIjQzg5MzZGIi8+CiAgPHBhdGggZD0iTTE0MDYgNDk0cS0yLTM0IDI4LTM2cTMwIDAgMjYgMzBxLTgtMTQtMjYtMTZxLTE4IDAtMjggMjJ6IiBmaWxsPSIjMDgxRDFFIi8+CiAgPHBhdGggZD0iTTE0MDYgNDk0cS02IDMwIDYgNDQiIHN0cm9rZT0iIzA4MUQxRSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CiAgPGVsbGlwc2UgY3g9IjE0MTIiIGN5PSI1OTgiIHJ4PSI0MCIgcnk9IjQwIiBmaWxsPSJ1cmwoI2x1elRlbGEpIi8+CiAgPHJlY3QgeD0iMTQwMiIgeT0iNTg0IiB3aWR0aD0iMjAiIGhlaWdodD0iMzAiIHJ4PSI0IiBmaWxsPSIjMDgxRDFFIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTQxMiA1OTkpIi8+CiAgPHJlY3QgeD0iMTQwNSIgeT0iNTg3IiB3aWR0aD0iMTQiIGhlaWdodD0iMjIiIHJ4PSIyIiBmaWxsPSIjM0ZDRENBIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMTQxMiA1OTkpIi8+CiAgPGNpcmNsZSBjeD0iMTQzMiIgY3k9IjU5NiIgcj0iNyIgZmlsbD0iI0M4OTM2RiIvPgo8L2c+Cjwvc3ZnPgo=" alt=""><svg class="l-hero-pinos d" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><radialGradient id="pnD" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#08BDB8" stop-opacity=".7"/><stop offset="1" stop-color="#08BDB8" stop-opacity="0"/></radialGradient><radialGradient id="pdD" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><g transform="translate(415 372)" class="peq"><g class="cai" style="animation-delay:0.15s"><ellipse class="brilho-n" cy="-22" rx="40" ry="40" fill="url(#pnD)"/><ellipse class="brilho-d" cy="-22" rx="40" ry="40" fill="url(#pdD)"/><g transform="scale(1.1)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(240 440)" class="peq"><g class="cai" style="animation-delay:0.3s"><ellipse class="brilho-n" cy="-20" rx="30" ry="30" fill="url(#pnD)"/><ellipse class="brilho-d" cy="-20" rx="30" ry="30" fill="url(#pdD)"/><g transform="scale(0.85)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(760 400)" class="peq"><g class="cai" style="animation-delay:0.45s"><ellipse class="brilho-n" cy="-20" rx="34" ry="34" fill="url(#pnD)"/><ellipse class="brilho-d" cy="-20" rx="34" ry="34" fill="url(#pdD)"/><g transform="scale(0.95)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(1405 410)" class="peq2"><g class="cai" style="animation-delay:0.6s"><ellipse class="brilho-n" cy="-22" rx="36" ry="36" fill="url(#pnD)"/><ellipse class="brilho-d" cy="-22" rx="36" ry="36" fill="url(#pdD)"/><g transform="scale(1)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(1175 410)"><g class="cai" style="animation-delay:.85s"><ellipse class="brilho-n" cy="-58" rx="90" ry="90" fill="url(#pnD)"/><ellipse class="brilho-d" cy="-58" rx="90" ry="90" fill="url(#pdD)"/><circle class="pulso" cy="-41" r="42" fill="none" stroke="#08BDB8" stroke-width="3"/><g transform="scale(2.3)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g><path d="M0 8v20" stroke="#08BDB8" stroke-width="3" stroke-dasharray="4 5"/></g></g></svg><svg class="l-hero-pinos m" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><radialGradient id="pnM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#08BDB8" stop-opacity=".7"/><stop offset="1" stop-color="#08BDB8" stop-opacity="0"/></radialGradient><radialGradient id="pdM" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><g transform="translate(415 372)" class="peq"><g class="cai" style="animation-delay:0.15s"><ellipse class="brilho-n" cy="-22" rx="40" ry="40" fill="url(#pnM)"/><ellipse class="brilho-d" cy="-22" rx="40" ry="40" fill="url(#pdM)"/><g transform="scale(1.1)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(240 440)" class="peq"><g class="cai" style="animation-delay:0.3s"><ellipse class="brilho-n" cy="-20" rx="30" ry="30" fill="url(#pnM)"/><ellipse class="brilho-d" cy="-20" rx="30" ry="30" fill="url(#pdM)"/><g transform="scale(0.85)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(760 400)" class="peq"><g class="cai" style="animation-delay:0.45s"><ellipse class="brilho-n" cy="-20" rx="34" ry="34" fill="url(#pnM)"/><ellipse class="brilho-d" cy="-20" rx="34" ry="34" fill="url(#pdM)"/><g transform="scale(0.95)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(1405 410)" class="peq2"><g class="cai" style="animation-delay:0.6s"><ellipse class="brilho-n" cy="-22" rx="36" ry="36" fill="url(#pnM)"/><ellipse class="brilho-d" cy="-22" rx="36" ry="36" fill="url(#pdM)"/><g transform="scale(1)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g></g></g><g transform="translate(1175 410)"><g class="cai" style="animation-delay:.85s"><ellipse class="brilho-n" cy="-58" rx="90" ry="90" fill="url(#pnM)"/><ellipse class="brilho-d" cy="-58" rx="90" ry="90" fill="url(#pdM)"/><circle class="pulso" cy="-41" r="42" fill="none" stroke="#08BDB8" stroke-width="3"/><g transform="scale(2.3)"><path d="M0 0L-10.61 -10.61A15 15 0 1 1 10.61 -10.61Z" fill="#08BDB8"/><path d="M-7.5 -28.7h15v3.75h-15zM-7.5 -24.95a1.875 1.875 0 0 0 3.75 0zM-3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM0 -24.95a1.875 1.875 0 0 0 3.75 0zM3.75 -24.95a1.875 1.875 0 0 0 3.75 0zM-6.15 -22.25h12.3v7.2h-4.5v-3.15a1.65 1.65 0 0 0 -3.3 0v3.15h-4.5z" fill="#0C3B3F"/></g><path d="M0 8v20" stroke="#08BDB8" stroke-width="3" stroke-dasharray="4 5"/></g></g></svg>
     <div class="l-scrim"></div>
     <div class="l-wrap">
       <div class="l-hero-texto">
-        <div class="eyebrow">UFABC · Feira EI2026 · Protótipo</div>
+        <div class="eyebrow">UFABC · Feira EI2026</div>
         <h1>O comércio local nunca teve <em>tanta visibilidade.</em></h1>
         <p class="l-sub">Nossa IA que transforma uma foto em vitrine e marketing prontos, e o mapa que liga quem vende a quem mora perto.</p>
         <div class="l-ctas">
@@ -1985,6 +1826,13 @@ html.deslogado[data-view="inicio"] .top{
     </div>
     <button class="l-rolar" type="button" data-ir="como-funciona">Role para ver como funciona<span class="l-mouse" aria-hidden="true"></span></button>
   </div>
+
+  <section class="lp-faixa-prof">
+    <div class="lp-marquee" aria-label="Quem já pode ter vitrine">
+        <div class="lp-marq-linha"><div><span>Manicure</span><span>Eletricista</span><span>Marmita</span><span>Cabeleireira</span><span>Diarista</span><span>Bolos e doces</span><span>Barbeiro</span><span>Costureira</span><span>Aulas particulares</span><span>Banho e tosa</span><span>Mecânico</span><span>Manicure</span><span>Eletricista</span><span>Marmita</span><span>Cabeleireira</span><span>Diarista</span><span>Bolos e doces</span><span>Barbeiro</span><span>Costureira</span><span>Aulas particulares</span><span>Banho e tosa</span><span>Mecânico</span></div></div>
+        <div class="lp-marq-linha lp-volta"><div><span>Pedreiro</span><span>Fretes</span><span>Conserto de celular</span><span>Salgados</span><span>Personal trainer</span><span>Encanador</span><span>Fotógrafo</span><span>Brechó</span><span>Açaí</span><span>Montador de móveis</span><span>Babá</span><span>Pedreiro</span><span>Fretes</span><span>Conserto de celular</span><span>Salgados</span><span>Personal trainer</span><span>Encanador</span><span>Fotógrafo</span><span>Brechó</span><span>Açaí</span><span>Montador de móveis</span><span>Babá</span></div></div>
+      </div>
+  </section>
 
   <!-- Problema -->
   <div class="l-sec" id="problema"><div class="l-wrap">
@@ -2043,7 +1891,7 @@ html.deslogado[data-view="inicio"] .top{
     </div>
     <div class="l-porque-grid">
       <div class="l-porque-card"><span class="etq">O segredo</span><h3>O marketing vem pronto.</h3><p>O comércio local não precisa de mais um app pra baixar. Precisa de alguém que faça o marketing por ele, e a nossa IA agora faz isso em segundos.</p></div>
-      <div class="l-porque-card"><span class="etq">O começo</span><h3>Um bairro de cada vez.</h3><p>Primeiro a região do campus de Santo André. Depois de dominar esse bairro, o próximo, e o próximo.</p></div>
+      <div class="l-porque-card"><span class="etq">O alcance</span><h3>O seu bairro, onde ele estiver.</h3><p>O mapa é de verdade: você informa seu CEP e aparece pra quem mora perto, em qualquer cidade do Brasil. Cada vitrine nova deixa o bairro mais forte.</p></div>
       <div class="l-porque-card"><span class="etq">A defesa</span><h3>Cada vitrine puxa a próxima.</h3><p>Mais vitrines atraem mais moradores, e cada avaliação de vizinho deixa a plataforma mais difícil de copiar.</p></div>
     </div>
   </div></div>
@@ -2153,7 +2001,7 @@ html.deslogado[data-view="inicio"] .top{
 
   <!-- Na feira -->
   <div class="l-feira" id="feira"><div class="l-wrap">
-    <span class="l-feira-eyebrow">Demonstração no estande</span>
+    <span class="l-feira-eyebrow">Demonstração no estande · quarta, 09/12, às 21h, na UFABC</span>
     <h2>Teste o app Vitrine na feira, <em>em um minuto.</em></h2>
     <ol class="l-feira-passos">
       <li><b>1</b><span>Você fotografa 3 objetos do estande</span></li>
@@ -2179,7 +2027,7 @@ html.deslogado[data-view="inicio"] .top{
       <details class="l-q"><summary>Como a nossa IA monta a vitrine?</summary><p>Ela lê a foto, inclusive preços escritos nela, e a frase ou o áudio, e sugere nome, categoria, descrição e catálogo com preços. Você revisa e ajusta tudo antes de publicar.</p></details>
       <details class="l-q"><summary>Meu endereço aparece no mapa?</summary><p>Não. O mapa mostra só a região aproximada onde você atende.</p></details>
       <details class="l-q"><summary>Como o morador entra em contato?</summary><p>Pelo botão “Chamar no WhatsApp”, que abre a conversa com uma mensagem pronta. A combinação é direta entre vocês, e depois o vizinho pode deixar uma avaliação.</p></details>
-      <details class="l-q"><summary>Onde o Vitrine começa?</summary><p>Na região do campus da UFABC em Santo André. A ideia é dominar um bairro e expandir bairro por bairro.</p></details>
+      <details class="l-q"><summary>Onde o Vitrine funciona?</summary><p>Em qualquer cidade do Brasil. O mapa é real: no cadastro você informa seu CEP, e o Vitrine mostra quem faz e quem procura perto de você. Nasceu na UFABC, em Santo André, mas já funciona em qualquer bairro.</p></details>
       <details class="l-q"><summary>Como denunciar uma vitrine ou falar com a Ouvidoria?</summary><p>Em cada vitrine há o botão “Denunciar esta vitrine”: escolha o motivo (golpe, conteúdo impróprio, informação enganosa, produto ilegal, dados de outra pessoa) e, se quiser, explique. A denúncia é anônima para o comerciante. Com 3 denúncias de pessoas diferentes, a vitrine sai do mapa até a análise da equipe. Para reclamações, sugestões, elogios ou pedidos sobre seus dados pessoais, use a <button type="button" class="link-btn" data-ouvidoria>Ouvidoria</button>. Toda mensagem recebe um número de protocolo.</p></details>
       <details class="l-q"><summary>Quem pode criar uma vitrine?</summary><p>Qualquer comerciante ou autônomo do bairro: marmita, manicure, eletricista, diarista, costureira, brechó, aulas particulares e muito mais.</p></details>
     </div>
@@ -2199,16 +2047,36 @@ html.deslogado[data-view="inicio"] .top{
   </div>
 
   <!-- Rodapé -->
-  <footer class="l-rodape"><div class="l-wrap">
-    <div class="l-rodape-top">
-      <div><span class="logo" data-logo></span><p class="marca">O comércio local nunca teve tanta visibilidade.</p><p class="marca"><a class="ig" style="color:#fff;font-weight:700" href="https://www.instagram.com/app_vitrine/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>@app_vitrine</a></p></div>
-      <div><h4>Navegação</h4><ul><li><button class="lk" data-ir="como-funciona">Como funciona</button></li><li><button class="lk" data-ir="por-que">Por que funciona</button></li><li><button class="lk" data-ir="planos">Planos</button></li><li><button class="lk" data-ir="feira">Na feira</button></li><li><button class="lk" data-ir="duvidas">Perguntas frequentes</button></li></ul></div>
-      <div><h4>Produto</h4><ul><li><a href="#mapa">Mapa do bairro</a></li><li><a href="#criar">Criar minha vitrine</a></li><li><a href="#telao">Telão da feira</a></li><li><a href="#painel">Painel Pro (exemplo)</a></li><li><a href="#privacidade">Política de privacidade</a></li><li><a href="#termos">Termos de uso</a></li><li><button class="lk" data-ouvidoria>Ouvidoria e denúncias</button></li></ul></div>
-    </div>
-    <div class="l-rodape-base"><span>Protótipo · UFABC · ESMA002-23 Inovações para Engenharia · Feira EI2026</span><button class="lk" data-ir="topo" style="font-size:12px">Voltar ao topo ↑</button></div>
-  </div></footer>
   <button class="l-ajuda" id="l-ajuda" type="button" data-ir="duvidas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Precisa de ajuda?</button>
+  </div>
+
+  <div class="casa" id="casa">
+    <div class="casa-topo">
+      <div><p class="casa-oi">Oi, <b id="casa-nome">vizinho</b>!</p><h1>O que vamos fazer hoje?</h1></div>
+      <button type="button" class="casa-plano so-vende" id="casa-plano" data-minhas>Plano Básico</button>
+    </div>
+    <div id="casa-completar" hidden></div>
+    <a class="casa-criar so-vende" href="#criar"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><span><b>Criar uma vitrine</b><small>Tire uma foto. Nossa IA monta o catálogo, o post e o story.</small></span><span class="seta" aria-hidden="true">→</span></a>
+    <a class="casa-criar so-cliente" href="#mapa"><span class="casa-criar-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><span><b>Encontrar quem faz</b><small>Manicure, eletricista, marmita… tudo pertinho de você.</small></span><span class="seta" aria-hidden="true">→</span></a>
+    <div class="casa-atalhos">
+      <a href="#mapa" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Mapa do bairro</b><small id="casa-cont">vitrines perto</small></a>
+      <button type="button" class="casa-at" data-minhas><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 9h16l-1.5-4h-13zM5 9v10h14V9M9 19v-5h6v5"/></svg><b id="casa-minhas-tit">Minhas vitrines</b><small id="casa-minhas-sub">Conta e plano</small></button>
+      <a href="#painel" class="casa-at so-vende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>Painel</b><small id="casa-painel-sub" class="casa-sub">Visitas e contatos</small></a>
+      <button type="button" class="casa-at so-vende" data-fiado><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg><b>Caderninho de fiado</b><small id="casa-fiado-sub">Anote quem compra fiado</small></button>
+      <button type="button" class="casa-at" data-mural><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Pedidos do bairro</b><small>Mural "Preciso de…"</small></button>
+      <a href="#telao" class="casa-at"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Telão</b><small>Modo feira</small></a>
+    </div>
+    <div id="casa-ofertas" hidden></div>
+    <div id="casa-favs" class="so-compra" hidden></div>
+    <div id="casa-vistos" class="so-compra" hidden></div>
+    <div class="casa-faixa" id="casa-faixa"></div>
+    <div class="casa-sec"><h2>Novidades no bairro</h2><a href="#mapa" class="link-btn">Ver no mapa →</a></div>
+    <div class="casa-novas" id="casa-novas"></div>
+  </div>
 </section>
+
+<!-- SOBRE O PROJETO (antiga página inicial, para a banca) -->
+
 
 
 <!-- PAINEL ADMIN -->
@@ -2514,9 +2382,7 @@ html.deslogado[data-view="inicio"] .top{
       <div class="telao-lado">
         <div class="contador"><b id="tel-cont">0</b><span>vitrines no mapa do bairro</span></div>
         <div class="telao-cta"><small>Teste em um minuto</small>Fotografe 3 objetos do estande e veja a sua vitrine surgir aqui, ao vivo.</div>
-        <div class="telao-qr"><div class="l-qr" data-qr></div><div><b>Crie a sua agora</b><small>Aponte a câmera do celular para o código.</small><button type="button" class="lk" id="qr-trocar">Trocar o link do código</button> <button type="button" class="lk" id="mod-abrir" style="margin-left:12px" hidden>Moderar vitrines</button> <a href="#admin" class="lk" style="margin-left:12px">Painel admin</a></div></div>
-        <div class="qr-editor" id="qr-editor" hidden><label for="qr-link">Link que o código abre</label><input id="qr-link" type="url" placeholder="https://…"><button type="button" class="btn btn-agua" id="qr-salvar">Salvar link</button></div>
-        <div class="qr-editor" id="mod-painel" hidden><label for="mod-senha">Senha de moderação do grupo</label><input id="mod-senha" type="password" autocomplete="off" placeholder="A mesma da variável MODERACAO_SENHA"><div class="mod-lista" id="mod-lista"></div><div class="mod-ouv"><div class="mod-ouv-cab"><b>Denúncias e ouvidoria</b><button type="button" class="btn btn-fantasma" id="ouv-carregar">Carregar</button></div><div id="ouv-lista"></div></div></div>
+        <div class="telao-qr"><div class="l-qr" data-qr></div><div><b>Crie a sua agora</b><small>Aponte a câmera do celular para o código.</small></div></div>
         <div class="feed" id="feed"></div>
       </div>
     </div>
@@ -2534,7 +2400,7 @@ html.deslogado[data-view="inicio"] .top{
       </div>
       <nav class="rod-cols" aria-label="Rodapé">
         <div><h4>Produto</h4><a href="#mapa">Mapa do bairro</a><a href="#criar">Criar minha vitrine</a><a href="#telao">Telão da feira</a><button type="button" class="lk" data-instalar hidden>Instalar na tela inicial</button></div>
-        <div><h4>Projeto</h4><a href="#sobre">Sobre o projeto</a><a href="https://www.instagram.com/app_vitrine/" target="_blank" rel="noopener">Instagram</a><a href="#admin">Painel admin</a></div>
+        <div><h4>Projeto</h4><a href="#sobre">Sobre o projeto</a><a href="https://www.instagram.com/app_vitrine/" target="_blank" rel="noopener">Instagram</a><button type="button" class="lk" data-ir="feira">Feira EI2026</button></div>
         <div><h4>Ajuda e confiança</h4><button type="button" class="lk" data-ouvidoria>Ouvidoria e denúncias</button><a href="#privacidade">Política de privacidade</a><a href="#termos">Termos de uso</a></div>
       </nav>
       <div class="rod-ufabc"><img src="/ufabc.svg" alt="UFABC" width="64" height="63" loading="lazy"><span><b>Projeto acadêmico</b>ESMA002-23 · Inovações para Engenharia · UFABC</span></div>
@@ -2988,10 +2854,21 @@ function perguntasPlano(v){
   const proprias=(v.perguntas||[]).filter(Boolean).map(q=>cat.find(c=>c.q===q)||{q});
   const vistos=new Set();return [...proprias,...cat].filter(p=>!vistos.has(p.q)&&vistos.add(p.q)).slice(0,4);
 }
+/* horários do agendamento: de hora em hora dentro do expediente da vitrine (sem expediente: 9h, 11h, 14h, 16h, 18h) */
+function horasAgenda(v){
+  const h=v.horario,a=h&&minutosDe(h.abre),f=h&&minutosDe(h.fecha);
+  if(a==null||f==null||f<=a)return [9,11,14,16,18];
+  const out=[];for(let m=Math.ceil(a/60)*60;m<=f-60;m+=60)out.push(m/60);
+  return out.length?out:[Math.floor(a/60)];
+}
+const agoraHora=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60};
 function diasAgenda(v){
   const nomes=["dom","seg","ter","qua","qui","sex","sáb"],out=[],hoje=new Date();
-  for(let i=v.hoje?0:1;out.length<5;i++){
+  const dias=v.horario&&Array.isArray(v.horario.dias)&&v.horario.dias.length?v.horario.dias:null;
+  for(let i=0;out.length<5&&i<21;i++){
     const d=new Date(hoje);d.setDate(hoje.getDate()+i);
+    if(dias&&!dias.includes(d.getDay()))continue;
+    if(i===0&&(fechadoHoje(v)||(!dias&&!v.hoje)||!horasAgenda(v).some(x=>x>agoraHora()+1)))continue;
     out.push(i===0?"Hoje":i===1?"Amanhã":`${nomes[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}`);
   }
   return out;
@@ -3004,7 +2881,7 @@ function agendar(id){
   const passos=[
     {k:"Serviço",q:`Oi! Sou o assistente de agendamento de ${v.nome}. Qual serviço você quer?`,op:[...v.itens.map(i=>`${i.nome} · a partir de ${brl(i.preco)}`),"Outro / orçamento"]},
     {k:"Dia",q:"Pra qual dia?",op:diasAgenda(v)},
-    {k:"Horário",q:"Qual horário fica melhor?",op:["9h","11h","14h","16h","18h"]},
+    {k:"Horário",q:"Qual horário fica melhor?",op:resp=>{const hs=horasAgenda(v),hj=resp[1]==="Hoje"?hs.filter(x=>x>agoraHora()+1):hs;return (hj.length?hj:hs).map(x=>x+"h")}},
     ...perguntasPlano(v).map(p=>p.op?{k:p.q,q:p.q,op:p.op}:{k:p.q,q:p.q,txt:true}),
     {k:"Nome",q:"Pra fechar: qual é o seu nome?",txt:true}
   ];
@@ -3028,8 +2905,9 @@ function agPergunta(){
     const f=$("#ag-form");f.onsubmit=ev=>{ev.preventDefault();const t=$("#ag-txt").value.trim();if(!t)return;agResponder(t)};
     setTimeout(()=>$("#ag-txt")?.focus(),50);
   }else{
-    r.innerHTML=`<div class="ag-ops">${p.op.map((o,i)=>`<button type="button" class="ag-op" data-op="${i}">${esc(o)}</button>`).join("")}</div>`;
-    r.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>agResponder(p.op[+b.dataset.op].split(" · ")[0]));
+    const ops=typeof p.op==="function"?p.op(a.resp):p.op;
+    r.innerHTML=`<div class="ag-ops">${ops.map((o,i)=>`<button type="button" class="ag-op" data-op="${i}">${esc(o)}</button>`).join("")}</div>`;
+    r.querySelectorAll("[data-op]").forEach(b=>b.onclick=()=>agResponder(ops[+b.dataset.op].split(" · ")[0]));
   }
 }
 function agResponder(t){agEu(t);agenda.resp.push(t);agenda.i++;$("#ag-resp").innerHTML="";setTimeout(agPergunta,350)}
@@ -3400,7 +3278,6 @@ async function carregarRemotas(){
     if(r.status===404||r.status===503){servidorVitrines=false;return}
     if(!r.ok)return;
     const j=await r.json();if(!Array.isArray(j.vitrines))return;remotasCarregadas=true;
-    $("#mod-abrir").hidden=false;
     const ids=new Set(j.vitrines.map(x=>x&&x.id));let mudou=false,novo=null;
     for(let i=criadas.length-1;i>=0;i--){const c=criadas[i];if(c.remota&&!ids.has(c.id)&&Date.now()-c.criadaEm>60000){criadas.splice(i,1);mudou=true}}
     for(const x of j.vitrines){
@@ -3416,25 +3293,7 @@ async function carregarRemotas(){
     }
   }catch(e){}finally{sincronizando=false}
 }
-function renderModeracao(){
-  const el=$("#mod-lista");if(!el||$("#mod-painel").hidden)return;
-  const lista=criadas.filter(v=>v.remota).sort((a,b)=>b.criadaEm-a.criadaEm);
-  el.innerHTML=lista.length?lista.map(v=>`<div class="mod-item"><span><b>${esc(v.nome)}</b><small>${esc(CATS[v.cat].r)} · ${new Date(v.criadaEm).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}</small></span><button type="button" class="btn btn-fantasma" data-ocultar="${esc(v.id)}">Tirar do mapa</button></div>`).join(""):`<small>Nenhuma vitrine publicada ainda.</small>`;
-}
-$("#mod-abrir").onclick=()=>{const p=$("#mod-painel");p.hidden=!p.hidden;renderModeracao();if(!p.hidden)$("#mod-senha").focus()};
-$("#mod-lista").addEventListener("click",async e=>{
-  const b=e.target.closest("[data-ocultar]");if(!b)return;
-  const senha=$("#mod-senha").value;if(!senha){toast("Digite a senha de moderação primeiro.");$("#mod-senha").focus();return}
-  b.disabled=true;
-  try{
-    const r=await fetch("/api/apagar",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:b.dataset.ocultar,senha})});
-    if(r.status===401){toast("Senha de moderação errada.");return}
-    if(!r.ok){toast("Não deu para tirar agora. Tente de novo.");return}
-    const i=criadas.findIndex(c=>c.id===b.dataset.ocultar);if(i>=0)criadas.splice(i,1);
-    if(sel===b.dataset.ocultar)sel=null;
-    renderTudo();renderFeed();renderModeracao();toast("Vitrine tirada do mapa.");
-  }catch(err){toast("Sem conexão com o servidor.")}finally{b.disabled=false}
-});
+function renderModeracao(){} // a moderação fica no painel admin (#admin)
 
 /* ---------- Conta: e-mail e senha ----------
    Hospedado com SUPABASE_PUBLISHABLE_KEY: contas de verdade no Supabase Auth (e-mail e senha).
@@ -3477,7 +3336,7 @@ async function iniciarLogin(){
         }
       });
       try{const {data}=await sb.auth.getSession();sessao=data.session}catch(e){}
-      aplicarEstado();resolverConta();carregarMinhasIds().then(()=>renderTudo());checarAdmin();completarGeo();return;
+      aplicarEstado();resolverConta();carregarMinhasIds().then(()=>renderTudo());checarAdmin();completarGeo();sincronizarFavs();return;
     }
   }
   modoConta="demo";
@@ -3810,7 +3669,7 @@ function msgAuth(e){
 function concluirLogin(m){
   const p=pendente;resetCriacao();
   try{sessionStorage.removeItem(CHAVE_VISIT)}catch(e){}
-  fecharSheet();aplicarEstado();carregarMinhasIds().then(()=>renderTudo());checarAdmin();completarGeo();
+  fecharSheet();aplicarEstado();carregarMinhasIds().then(()=>renderTudo());checarAdmin();completarGeo();sincronizarFavs();
   toast(m==="cadastro"?`Conta criada. Boas-vindas, ${nomeConta()}!`:`Oi, ${nomeConta()}! Você entrou na sua conta.`);
   if(typeof p==="function")setTimeout(p,80);
   else if(typeof p==="string")location.hash=p;
@@ -3825,7 +3684,7 @@ async function sair(){
   if(rotaAtual==="criar"&&criarSujo()&&!(await confirmar({tit:"Sair da conta e descartar a vitrine?",txt:"Você está montando uma vitrine. Se sair da conta agora, o que preencheu será perdido.",sim:"Sair e descartar",nao:"Continuar montando"})))return;
   if(sb&&modoConta==="real"){try{await sb.auth.signOut()}catch(e){}}
   try{localStorage.removeItem(CHAVE_DEMO)}catch(e){}
-  sessao=null;souAdmin=false;voceFonte="ufabc";voceGeo={...UFABC};geoTentado=false;for(const r of Object.values(mapasReais))r.ajustado=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
+  sessao=null;souAdmin=false;voceFonte="ufabc";voceGeo={...UFABC};geoTentado=false;favsSincronizados=false;for(const r of Object.values(mapasReais))r.ajustado=false;adminDados=null;adminSenha="";fecharSheet();resetCriacao();
   if(location.hash!=="#inicio")history.replaceState(null,"",location.pathname+location.search+"#inicio");
   aplicarEstado();window.scrollTo(0,0);toast("Você saiu da sua conta.");
 }
@@ -3994,10 +3853,14 @@ function enderecoHTML(v){
   return `<div><dt>Endereço</dt><dd>${e?esc(e)+(v.regiao?` · ${esc(v.regiao)}`:"")+mapa:`Atende em ${esc(v.regiao||"região do bairro")}. Endereço combinado pelo WhatsApp.`}${v.domicilio?`<br><b class="vai">Também vai até você.</b>`:""}</dd></div>`;
 }
 /* ---------- favoritos e vistos ---------- */
-const favs=()=>new Set(LS.get("vitrine-favs",[]));
+/* favoritos: na conta (user_metadata.favs) para quem entrou; no aparelho para visitante */
+const favs=()=>new Set(logado()&&Array.isArray(metaConta().favs)?metaConta().favs:LS.get("vitrine-favs",[]));
+let favsSincronizados=false;
+function sincronizarFavs(){if(favsSincronizados||!logado()||Array.isArray(metaConta().favs))return;favsSincronizados=true;const loc=LS.get("vitrine-favs",[]);if(loc.length)salvarMeta({favs:loc.slice(0,200)})}
 const ehFav=id=>favs().has(id);
 function alternarFav(id){
   const f=favs(),on=!f.has(id);on?f.add(id):f.delete(id);LS.set("vitrine-favs",[...f]);
+  if(logado()){metaConta().favs=[...f].slice(0,200);salvarMeta({favs:[...f].slice(0,200)})}
   document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b=>{b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
   renderCasa();if(fUI.favs)renderResultados();
   const v=porId(id);toast(on?`${v?v.nome:"Vitrine"} foi para os favoritos.`:"Tirado dos favoritos.");
@@ -4744,37 +4607,6 @@ document.addEventListener("click",e=>{
 
 // Painel do grupo (telão → Moderar vitrines)
 const NOMES_MOTIVO=Object.fromEntries(MOTIVOS_DEN.map(([k,t])=>[k,t]));
-async function carregarOuvidoria(){
-  const el=$("#ouv-lista"),senha=$("#mod-senha").value;
-  if(!senha){toast("Digite a senha de moderação primeiro.");$("#mod-senha").focus();return}
-  el.innerHTML=`<small>Carregando…</small>`;
-  try{
-    const r=await fetch("/api/ouvidoria",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({senha,acao:"listar"})});
-    if(r.status===401){el.innerHTML="";toast("Senha de moderação errada.");return}
-    if(!r.ok){el.innerHTML=`<small>Não deu para carregar agora.</small>`;return}
-    const {itens}=await r.json();
-    const abertas=itens.filter(m=>m.status==="aberta").length;
-    el.innerHTML=`<small class="ouv-resumo">${abertas} aberta${abertas===1?"":"s"} · ${itens.length} no total</small>`+(itens.length?itens.map(m=>`<div class="ouv-item ${m.status}">
-      <div class="ouv-item-cab"><b>${esc(NOMES_TIPO[m.tipo]||m.tipo)}${m.motivo?" · "+esc(NOMES_MOTIVO[m.motivo]||m.motivo):""}</b><span>${esc(m.protocolo)} · ${new Date(m.criada_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · ${esc(m.status)}</span></div>
-      ${m.vitrine_id?`<small>Vitrine: <b>${esc(m.vitrine_nome||m.vitrine_id)}</b>${m.vitrine_oculta?" (fora do mapa)":""}</small>`:""}
-      ${m.mensagem?`<p>${esc(m.mensagem)}</p>`:""}${m.contato?`<small>Contato: ${esc(m.contato)}</small>`:""}
-      <div class="ouv-item-acoes">${m.status==="aberta"?`<button type="button" class="btn btn-fantasma" data-ouv-status="resolvida" data-ouv-id="${m.id}">Resolvida</button><button type="button" class="btn btn-fantasma" data-ouv-status="arquivada" data-ouv-id="${m.id}">Arquivar</button>`:`<button type="button" class="btn btn-fantasma" data-ouv-status="aberta" data-ouv-id="${m.id}">Reabrir</button>`}${m.vitrine_id&&m.vitrine_oculta?`<button type="button" class="btn btn-fantasma" data-ouv-restaurar="${esc(m.vitrine_id)}">Devolver ao mapa</button>`:""}</div>
-    </div>`).join(""):`<small>Nenhuma manifestação ainda.</small>`);
-  }catch(e){el.innerHTML=`<small>Sem conexão com o servidor.</small>`}
-}
-$("#ouv-carregar").onclick=carregarOuvidoria;
-$("#ouv-lista").addEventListener("click",async e=>{
-  const b=e.target.closest("[data-ouv-status],[data-ouv-restaurar]");if(!b)return;
-  const senha=$("#mod-senha").value;b.disabled=true;
-  const corpoPedido=b.dataset.ouvRestaurar?{senha,acao:"restaurar",vitrine_id:b.dataset.ouvRestaurar}:{senha,acao:"resolver",id:Number(b.dataset.ouvId),status:b.dataset.ouvStatus};
-  try{
-    const r=await fetch("/api/ouvidoria",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(corpoPedido)});
-    if(!r.ok){toast("Não deu para salvar agora.");b.disabled=false;return}
-    toast(b.dataset.ouvRestaurar?"Vitrine devolvida ao mapa.":"Manifestação atualizada.");
-    carregarOuvidoria();if(b.dataset.ouvRestaurar)carregarRemotas();
-  }catch(err){toast("Sem conexão com o servidor.");b.disabled=false}
-});
-
 /* ---------- Avaliações dos vizinhos ----------
    Vitrines do banco: /api/avaliacoes (1 avaliação por pessoa por vitrine).
    Vitrines de exemplo e modo sem servidor: avaliações de exemplo + as deste navegador. */
@@ -5044,10 +4876,12 @@ function renderAdmin(){
     <div class="adm-abas" role="tablist">
       <button type="button" class="adm-aba" role="tab" data-adm-aba="contas" aria-selected="${adminAba==="contas"}">Contas (${admNum(d.contas.length)})</button>
       <button type="button" class="adm-aba" role="tab" data-adm-aba="vitrines" aria-selected="${adminAba==="vitrines"}">Vitrines (${admNum(d.vitrines.length)})</button>
+      <button type="button" class="adm-aba" role="tab" data-adm-aba="denuncias" aria-selected="${adminAba==="denuncias"}">Denúncias e ouvidoria (${admNum(r.denunciasAbertas+r.ouvidoriaAbertas)} abertas)</button>
+      <button type="button" class="adm-aba" role="tab" data-adm-aba="telao" aria-selected="${adminAba==="telao"}">Telão</button>
     </div>
     <div id="adm-aba-corpo"></div>`;
   el.querySelectorAll("[data-adm-aba]").forEach(b=>b.onclick=()=>{adminAba=b.dataset.admAba;renderAdmin()});
-  adminAba==="contas"?renderAdmContas():renderAdmVitrines();
+  ({contas:renderAdmContas,vitrines:renderAdmVitrines,denuncias:renderAdmDenuncias,telao:renderAdmTelao}[adminAba]||renderAdmContas)();
 }
 function renderAdmContas(){
   const box=$("#adm-aba-corpo"),d=adminDados;
@@ -5129,17 +4963,60 @@ function renderAdmVitrines(){
     toast(v.oculta?`${v.nome} saiu do mapa.`:`${v.nome} voltou ao mapa.`);renderAdmin();
   };
 }
+function renderAdmDenuncias(){
+  const box=$("#adm-aba-corpo");
+  box.innerHTML=`<div class="adm-filtros"><select id="adm-man-st" aria-label="Situação"><option value="aberta">Abertas</option><option value="">Todas</option><option value="resolvida">Resolvidas</option><option value="arquivada">Arquivadas</option></select></div><div class="adm-man" id="adm-man"><p class="dica">Carregando…</p></div>`;
+  const st=$("#adm-man-st");st.value=admFiltro.man??"aberta";
+  let itens=[];
+  const pintar=()=>{
+    const lista=itens.filter(m=>!st.value||m.status===st.value);
+    $("#adm-man").innerHTML=lista.length?lista.map(m=>`<div class="ouv-item ${esc(m.status)}">
+      <div class="ouv-item-cab"><b>${esc(NOMES_TIPO[m.tipo]||m.tipo)}${m.motivo?" · "+esc(NOMES_MOTIVO[m.motivo]||m.motivo):""}</b><span>${esc(m.protocolo)} · ${new Date(m.criada_em).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})} · ${esc(m.status)}</span></div>
+      ${m.vitrine_id?`<small>Vitrine: <b>${esc(m.vitrine_nome||m.vitrine_id)}</b>${m.vitrine_oculta?" (fora do mapa)":""}</small>`:""}
+      ${m.mensagem?`<p>${esc(m.mensagem)}</p>`:""}${m.contato?`<small>Contato: ${esc(m.contato)}</small>`:""}
+      <div class="ouv-item-acoes">${m.status==="aberta"?`<button type="button" class="adm-acao" data-man-st="resolvida" data-man-id="${m.id}">Resolvida</button><button type="button" class="adm-acao" data-man-st="arquivada" data-man-id="${m.id}">Arquivar</button>`:`<button type="button" class="adm-acao" data-man-st="aberta" data-man-id="${m.id}">Reabrir</button>`}${m.vitrine_id&&m.vitrine_oculta?`<button type="button" class="adm-acao" data-man-restaurar="${esc(m.vitrine_id)}">Devolver vitrine ao mapa</button>`:""}</div>
+    </div>`).join(""):`<p class="adm-vazio">Nada por aqui.</p>`;
+  };
+  const carregar=async()=>{
+    const r=await pedirAdmin({acao:"manifestacoes"}).catch(()=>({ok:false,j:{}}));
+    if(!r.ok){$("#adm-man").innerHTML=`<p class="adm-vazio">${esc(r.j.erro||"Não deu para carregar agora.")}</p>`;return}
+    itens=r.j.itens||[];pintar();
+  };
+  st.onchange=()=>{admFiltro.man=st.value;pintar()};
+  box.onclick=async e=>{
+    const b=e.target.closest("[data-man-st],[data-man-restaurar]");if(!b)return;b.disabled=true;
+    const pedido=b.dataset.manRestaurar?{acao:"restaurar",vitrine_id:b.dataset.manRestaurar}:{acao:"manifestacao",id:Number(b.dataset.manId),status:b.dataset.manSt};
+    const r=await pedirAdmin(pedido).catch(()=>({ok:false,j:{}}));
+    if(!r.ok){b.disabled=false;toast(r.j.erro||"Não deu para salvar agora.");return}
+    toast(b.dataset.manRestaurar?"Vitrine devolvida ao mapa.":"Manifestação atualizada.");
+    if(b.dataset.manRestaurar){const v=adminDados.vitrines.find(x=>x.id===b.dataset.manRestaurar);if(v)v.oculta=false;carregarRemotas()}
+    carregar();
+  };
+  carregar();
+}
+function renderAdmTelao(){
+  const box=$("#adm-aba-corpo");let atual="";try{atual=localStorage.getItem("esquina-qr-link")||""}catch(e){}
+  box.innerHTML=`<div class="adm-telao" style="margin-top:18px">
+    <p class="dica">O Telão é só para exibir: mapa ao vivo, contador, QR code e as últimas vitrines. Abra no computador do estande, em tela cheia.</p>
+    <div class="campo"><label for="adm-qr">Link que o QR code do Telão abre (vale neste aparelho)</label><input id="adm-qr" type="url" placeholder="https://vitrine-ufabc-ieng.vercel.app/" value="${esc(atual)}"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn btn-agua" id="adm-qr-salvar">Salvar link</button><button type="button" class="btn btn-fantasma" id="adm-qr-padrao">Voltar ao padrão</button><a href="#telao" class="btn btn-fantasma">Abrir o Telão</a></div>
+  </div>`;
+  const salvar=v=>{try{v?localStorage.setItem("esquina-qr-link",v):localStorage.removeItem("esquina-qr-link")}catch(e){}document.dispatchEvent(new CustomEvent("vitrine-qr"));toast(v?"Link do QR code atualizado.":"QR code de volta ao link padrão.")};
+  $("#adm-qr-salvar").onclick=()=>{const v=$("#adm-qr").value.trim();if(!/^https?:\/\//i.test(v)){toast("Use um link completo, começando com https://");return}salvar(v)};
+  $("#adm-qr-padrao").onclick=()=>{$("#adm-qr").value="";salvar("")};
+}
 document.addEventListener("click",e=>{if(e.target.closest("#adm-atualizar")){e.preventDefault();carregarAdmin()}});
 
 {const fb=document.getElementById("lp-feira");if(fb&&Date.now()>Date.parse("2026-12-10T03:00:00Z"))fb.hidden=true}
 document.addEventListener("click",e=>{if(e.target.closest("[data-topo]")){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}});
 
 /* ---------- Rotas ---------- */
-const VIEWS=["inicio","mapa","criar","telao","painel","sobre","privacidade","termos","admin"];
+const VIEWS=["inicio","mapa","criar","telao","painel","privacidade","termos","admin"];
 /* Sem conta: criar vitrine e painel pedem conta; o mapa abre como visitante. */
 const PRECISA_CONTA={criar:"Crie sua conta grátis para montar sua vitrine. Leva 30 segundos.",painel:"Entre na sua conta para ver o painel do seu negócio.",admin:"Entre com a sua conta de administrador."};
 function rota(reaplicar){
   const h=(location.hash||"#inicio").slice(1);let v=VIEWS.includes(h)?h:"inicio";
+  document.documentElement.classList.toggle("ver-landing",h==="sobre"); // "Sobre o projeto" = a página de entrada, mesmo com conta
   if(!estaLogado()){
     if(PRECISA_CONTA[v]){
       const motivo=PRECISA_CONTA[v],destino="#"+v;
@@ -5172,7 +5049,7 @@ window.addEventListener("hashchange",aoMudarHash);
 criarMapa("mapa-cta",{rotulos:false,slice:true,voce:false});
 if(!criarMapaReal("mapa-main"))criarMapa("mapa-main");
 if(!criarMapaReal("mapa-telao",{escuro:true,ctl:false}))criarMapa("mapa-telao");
-criarMapa("mapa-entrada",{rotulos:false,slice:true});
+if(document.getElementById("mapa-entrada"))criarMapa("mapa-entrada",{rotulos:false,slice:true});
 
 /* ---------- Página inicial ---------- */
 function initLanding(){
@@ -5471,13 +5348,7 @@ function initV3(){
     });
   }
   desenharQR();
-  $("#qr-trocar").addEventListener("click",()=>{const ed=$("#qr-editor");ed.hidden=!ed.hidden;$("#qr-link").value=linkQR;if(!ed.hidden)$("#qr-link").focus()});
-  $("#qr-salvar").addEventListener("click",()=>{
-    const v=$("#qr-link").value.trim();
-    if(!/^https?:\/\//i.test(v)){toast("Use um link completo, começando com https://");return}
-    linkQR=v;try{localStorage.setItem("esquina-qr-link",v)}catch(e){}
-    desenharQR();$("#qr-editor").hidden=true;toast("Código atualizado.");
-  });
+  document.addEventListener("vitrine-qr",()=>{try{linkQR=localStorage.getItem("esquina-qr-link")||QR_PADRAO}catch(e){}desenharQR()}); // link trocado no painel admin
 
   /* plano Pro leva ao painel */
   const linkPlano=()=>{const pro=document.querySelector('[data-plano="pro"]').getAttribute("aria-pressed")==="true";const a=$("#l-plano-link");a.href=pro?"#painel":"#criar";a.textContent=pro?"Ver painel de exemplo →":"Começar agora →"};

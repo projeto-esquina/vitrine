@@ -5,6 +5,8 @@
 //   acao "plano"    → { id, plano } troca o plano de uma conta (e das vitrines dela)
 //   acao "excluir"  → { id } tira as vitrines da conta do mapa e apaga a conta
 //   acao "vitrine"  → { id, oculta } tira do mapa ou devolve uma vitrine
+//   acao "manifestacoes" → denúncias e ouvidoria; "manifestacao" { id, status }; "restaurar" { vitrine_id }
+// (Antes a moderação ficava no Telão, com a rota /api/ouvidoria: agora tudo passa por aqui, com login de admin.)
 // Quem é admin: conta logada com e-mail em ADMIN_EMAILS (Vercel, separados por vírgula).
 // Enquanto ADMIN_EMAILS não existir: conta logada + a senha do grupo (MODERACAO_SENHA).
 const { configurado, banco, excedeu, ipDe, corpo, senhaConfere, usuarioDoToken, diagnosticar, LIMITE_VITRINES, inicioMesISO } = require("./_supabase");
@@ -147,6 +149,30 @@ module.exports = async function handler(req, res) {
       if (id === q.u.id) return res.status(400).json({ erro: "Você não pode apagar a própria conta por aqui" });
       await banco(`vitrines?dono_id=eq.${id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ oculta: true }) });
       await authAdmin(`users/${id}`, { method: "DELETE" });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (b.acao === "manifestacoes") {
+      const itens = await banco("manifestacoes?select=id,protocolo,tipo,vitrine_id,motivo,mensagem,contato,status,criada_em,vitrine:vitrines(dados,oculta)&order=criada_em.desc&limit=300");
+      return res.status(200).json({ itens: (itens || []).map(m => ({
+        id: m.id, protocolo: m.protocolo, tipo: m.tipo, vitrine_id: m.vitrine_id, motivo: m.motivo, mensagem: m.mensagem,
+        contato: m.contato, status: m.status, criada_em: m.criada_em,
+        vitrine_nome: m.vitrine && m.vitrine.dados ? m.vitrine.dados.nome : null, vitrine_oculta: m.vitrine ? !!m.vitrine.oculta : null,
+      })) });
+    }
+
+    if (b.acao === "manifestacao") {
+      const id = Number(b.id), status = ["resolvida", "arquivada", "aberta"].includes(b.status) ? b.status : null;
+      if (!Number.isInteger(id) || !status) return res.status(400).json({ erro: "Pedido inválido" });
+      await banco(`manifestacoes?id=eq.${id}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ status }) });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (b.acao === "restaurar") {
+      const vid = String(b.vitrine_id || "");
+      if (!/^v[a-z0-9]{4,20}$/.test(vid)) return res.status(400).json({ erro: "Vitrine inválida" });
+      await banco(`vitrines?id=eq.${vid}`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ oculta: false }) });
+      await banco(`manifestacoes?vitrine_id=eq.${vid}&tipo=eq.denuncia&status=eq.aberta`, { method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ status: "arquivada" }) });
       return res.status(200).json({ ok: true });
     }
 

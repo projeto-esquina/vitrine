@@ -16,7 +16,6 @@ vitrine-site/
     ├── editar.js          ← o dono edita a vitrine publicada (horário, fechado hoje, oferta do dia)
     ├── pedidos.js         ← mural "Preciso de…"
     ├── denunciar.js       ← recebe denúncias de vitrines e mensagens da Ouvidoria (com protocolo)
-    ├── ouvidoria.js       ← painel do grupo: listar, resolver, arquivar e devolver vitrine ao mapa
     ├── avaliacoes.js      ← avaliações dos vizinhos (ler e enviar; 1 por pessoa por vitrine)
     ├── _golpes.js         ← base de padrões de golpe (checagem de risco e IA)
     └── _supabase.js       ← peças comuns (não vira endereço)
@@ -73,7 +72,7 @@ Não precisa de configuração nova.
 - **Base de padrões:** 15 padrões de golpe (pagamento integral adiantado, chave Pix/CPF na vitrine, link externo, outro canal, pedido de senha ou código, dinheiro fácil, empréstimo, taxa antecipada, órgão oficial, sorteio, urgência, eletrônico barato, ilegal, promessa impossível, sinal em encomenda) + preço típico por categoria. Fica em `api/_golpes.js` e, igual, na constante `GOLPES` do `index.html`: ao mudar um, mude o outro.
 - **Na revisão da vitrine:** o painel **"Checagem de segurança"** mostra o resultado (verde, atenção ou análise), com o motivo e o trecho. Editar o texto refaz a checagem na hora.
 - **Com a IA:** os padrões mais parecidos com a frase vão junto no pedido ao Sonnet (a "recuperação" do RAG). Ela devolve os padrões que reconheceu, com o trecho, inclusive casos que as regras não pegam ("só no zap do meu primo"). Esses aparecem como "apontado pela IA".
-- **Risco alto:** a vitrine **não entra no mapa**. O servidor refaz a checagem (não confia no navegador), grava a vitrine como oculta e abre uma manifestação na fila do grupo, com protocolo. O grupo decide em **Telão → Moderar vitrines → Denúncias e ouvidoria** (botão **Devolver ao mapa**).
+- **Risco alto:** a vitrine **não entra no mapa**. O servidor refaz a checagem (não confia no navegador), grava a vitrine como oculta e abre uma manifestação na fila do grupo, com protocolo. O grupo decide em **Painel admin → Denúncias e ouvidoria** (botão **Devolver ao mapa**).
 - **Dica de segurança:** no agendamento e no "Chamar no WhatsApp", conforme o tipo de negócio (serviço em casa, encomenda, bazar, aulas).
 
 ## Avaliações dos vizinhos
@@ -94,7 +93,7 @@ Não precisa de configuração nova.
 - **Ouvidoria** (rodapé, seção de confiança e FAQ): reclamação, sugestão, elogio, pedido sobre dados pessoais (LGPD) ou denúncia geral.
 - Toda mensagem recebe um **protocolo** (`VT-AAMMDD-XXXXX`).
 - **3 denúncias abertas de pessoas diferentes** tiram a vitrine do mapa sozinhas. O IP nunca é guardado: só um resumo (hash) para contar pessoas diferentes.
-- **Moderação:** no **Telão → Moderar vitrines**, digite a senha e clique em **Carregar** (Denúncias e ouvidoria). Dá para marcar como **Resolvida**, **Arquivar**, **Reabrir** e **Devolver ao mapa** (devolve a vitrine e arquiva as denúncias dela).
+- **Moderação:** no **Painel admin → Denúncias e ouvidoria**, digite a senha e clique em **Carregar** (Denúncias e ouvidoria). Dá para marcar como **Resolvida**, **Arquivar**, **Reabrir** e **Devolver ao mapa** (devolve a vitrine e arquiva as denúncias dela).
 - Sem o banco, o site mostra o protocolo como demonstração e a mensagem fica só no navegador.
 
 ## Fotos com muito texto (panfleto, encarte, cardápio)
@@ -186,7 +185,7 @@ Não precisa de configuração nem de chave.
 
 - **IA (`/api/gerar-pagina`)** e **publicar (`/api/publicar`)**: só com conta logada (o servidor confere o token), com limite por conta além do limite por IP. Sem o Supabase configurado, a IA segue aberta (protótipo local).
 - **Avaliações**: só com conta, uma por conta em cada vitrine, e o dono não avalia a própria vitrine.
-- **Denúncias**: qualquer pessoa denuncia, mas a vitrine só sai do mapa sozinha com **3 contas diferentes, de pelo menos 2 conexões diferentes**. Denúncia de visitante vai para a fila do grupo (Telão → Moderar vitrines, ou Painel admin).
+- **Denúncias**: qualquer pessoa denuncia, mas a vitrine só sai do mapa sozinha com **3 contas diferentes, de pelo menos 2 conexões diferentes**. Denúncia de visitante vai para a fila do grupo (Painel admin → Denúncias e ouvidoria, ou Painel admin).
 - Continue com o **teto de gasto** ligado na Anthropic.
 
 ## Limite de funções da Vercel
