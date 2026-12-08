@@ -1497,7 +1497,7 @@ html:not(.perfil-cliente) .so-cliente{display:none!important}
 .auth-perfil small{display:block;font-size:12.5px;color:var(--texto-2);line-height:1.3}
 .auth-perfil input:checked+span{border-color:var(--agua);box-shadow:inset 0 0 0 1.5px var(--agua);background:var(--sup-2)}
 .auth-perfil input:focus-visible+span{outline:2px solid var(--violeta);outline-offset:2px}
-.auth-form[data-perfil="cliente"] .so-vende-cad{display:none}
+.auth-form[data-perfil-sel="cliente"] .so-vende-cad{display:none}
 .end-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .end-grade .largo{grid-column:1/-1}
 .end-local{font-size:13px;color:var(--texto-2);min-height:1em}
@@ -3630,9 +3630,9 @@ function abrirAuth(modo="cadastro",{motivo="",plano=null,depois=null}={}){
     </form></div>`);
   pendente=depois;
   const f=$("#auth-form"),senha=$("#au-senha");
-  const lerEnd=ligarEndereco("au");f.dataset.perfil=perfilSel||"";
-  const textoBotao=()=>f.dataset.perfil==="cliente"?"Criar conta":textoCriar((f.querySelector("[name=plano]:checked")||{}).value||"gratis");
-  f.querySelectorAll("[name=perfil]").forEach(r=>r.addEventListener("change",()=>{f.dataset.perfil=r.value;if(f.dataset.aba==="cadastro")$("#auth-enviar").textContent=textoBotao()}));
+  const lerEnd=ligarEndereco("au");f.dataset.perfilSel=perfilSel||"";
+  const textoBotao=()=>f.dataset.perfilSel==="cliente"?"Criar conta":textoCriar((f.querySelector("[name=plano]:checked")||{}).value||"gratis");
+  f.querySelectorAll("[name=perfil]").forEach(r=>r.addEventListener("change",()=>{f.dataset.perfilSel=r.value;if(f.dataset.aba==="cadastro")$("#auth-enviar").textContent=textoBotao()}));
   const aba=m=>{
     f.dataset.aba=m;
     document.querySelectorAll("#auth [data-aba]").forEach(b=>b.setAttribute("aria-selected",b.dataset.aba===m));
@@ -4553,7 +4553,7 @@ document.addEventListener("click",async e=>{
   const edt=e.target.closest("[data-editar]");if(edt){e.preventDefault();editarVitrine(edt.dataset.editar);return}
   const bx=e.target.closest("[data-baixar]");if(bx){e.preventDefault();const vb=bx.dataset.vid?porId(bx.dataset.vid):rascunho;bx.disabled=true;baixarArte(vb,bx.dataset.baixar).finally(()=>{bx.disabled=false});return}
   const cz=e.target.closest("[data-cartaz]");if(cz){e.preventDefault();abrirCartaz(cz.dataset.cartaz);return}
-  if(e.target.closest("[data-perfil]")){e.preventDefault();abrirPerfil();return}
+  if(e.target.closest("button[data-perfil],a[data-perfil]")){e.preventDefault();abrirPerfil();return}
   if(e.target.closest("[data-fiado]")){e.preventDefault();abrirFiado();return}
   const fcl=e.target.closest("[data-fiado-cli]");if(fcl){e.preventDefault();abrirFiado(fcl.dataset.fiadoCli);return}
   if(e.target.closest("[data-fiado-voltar]")){e.preventDefault();abrirFiado();return}
