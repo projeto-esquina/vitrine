@@ -42,11 +42,13 @@ Projeto da disciplina **ESMA002-23 · Inovações para Engenharia** da **UFABC**
 | Busca | Real, com interpretação simples de palavras |
 | Mapa | Real (OpenStreetMap), com o endereço do cadastro e distâncias reais |
 | Vitrines criadas | Com o Supabase ligado, aparecem para todo mundo no mapa e no telão. Sem ele, ficam só no navegador de quem criou |
-| Áudio, painel Pro e depoimentos | Simulados ou de exemplo, sinalizados na tela |
+| Áudio | Real: transcrição pelo navegador |
+| Painel Pro | Dados de exemplo, sinalizados na tela |
 | Conta | E-mail e senha (Supabase); sem servidor, modo demonstração. Google opcional |
 | Pagamento | Ainda não existe |
 
 ## Versões
+- **v5.1 (08/12/2026):** **áudio de verdade** em "Criar minha vitrine": o microfone usa o reconhecimento de voz do navegador (pt-BR; Chrome no computador e no Android, Safari no iPhone) e o texto falado entra depois do que já estava escrito. Sem suporte, o botão explica como usar o microfone do teclado. Antes, o botão só simulava e trocava o texto por uma frase de exemplo.
 - **v5.0 (08/12/2026):** **modo admin dentro do app**: selo "Modo admin" no topo para quem é admin (ADMIN_EMAILS, ou senha do grupo no #admin nesta aba); na vitrine aberta, barra com Editar vitrine (qualquer vitrine, salvo pelo `/api/admin`), Ver denúncias e Tirar do mapa; o selo abre o painel ou esconde os controles. v4.9: app mais focado (Telão fora da navegação, "Perto de você", mapa no celular com a busca à mão, cartões mais limpos).
 - **v4.8 (08/12/2026):** a página "Sobre o projeto" vira a página de entrada (com a faixa de profissões), e `#sobre` abre a mesma página, também para quem está logado. **Telão só exibe:** mapa, contador, QR code e últimas vitrines; a moderação, as denúncias, a ouvidoria e o link do QR code foram para o **Painel admin** (abas "Denúncias e ouvidoria" e "Telão"), com login de admin; a rota `api/ouvidoria.js` saiu. Agendamento com os dias e horários do expediente de cada vitrine. Favoritos salvos na conta.
 - **v4.7 (08/12/2026):** nova página de entrada: abertura escura com "Quem faz, aparece. Quem procura, encontra.", faixa de profissões, como funciona em 4 blocos, os dois públicos, números do IBGE e do Sebrae, confiança, planos, faixa da Feira EI2026 (some depois do dia 10) e chamada final. Menu escuro e translúcido na abertura. Rodapé novo, igual em todas as telas (menos o Telão), com Instagram e o selo da UFABC (`ufabc.svg`).

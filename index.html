@@ -2144,7 +2144,7 @@ html.ver-landing .casa{display:none!important}
     <h3>Quando você cria uma conta</h3>
     <ul><li>Nome, e-mail e o plano escolhido.</li><li>Como você vai usar o Vitrine (cliente, profissional ou os dois) e seu endereço com CEP. <b>O endereço da conta não aparece para ninguém</b>: ele serve para mostrar o que tem perto de você. Para preencher a rua pelo CEP, o site consulta o serviço público ViaCEP, que recebe só o CEP. Para achar o ponto no mapa, a rua, o número, o bairro e a cidade (nunca o seu nome) são consultados no OpenStreetMap. Nas vitrines, o pino fica numa área aproximada, não no seu endereço.</li><li>Sua senha é guardada cifrada pelo serviço de login (Supabase). A equipe não tem acesso a ela.</li><li>Se você entrar com o Google, recebemos nome e e-mail da sua conta Google.</li></ul>
     <h3>Quando você cria uma vitrine</h3>
-    <ul><li>Nome do negócio, descrição, itens e preços, fotos, WhatsApp, horário, formas de pagamento e a posição que você marcou no mapa.</li><li>Endereço ou ponto de referência, <b>só se você preencher</b>. Se deixar em branco, a vitrine mostra apenas o bairro.</li><li>As fotos e a frase que você escreve são enviadas à inteligência artificial (Claude, da Anthropic) para ler os textos e montar a vitrine.</li></ul>
+    <ul><li>Nome do negócio, descrição, itens e preços, fotos, WhatsApp, horário, formas de pagamento e a posição que você marcou no mapa.</li><li>Endereço ou ponto de referência, <b>só se você preencher</b>. Se deixar em branco, a vitrine mostra apenas o bairro.</li><li>As fotos e a frase que você escreve são enviadas à inteligência artificial (Claude, da Anthropic) para ler os textos e montar a vitrine. Se você usar o microfone, quem transcreve a fala é o próprio navegador (no Chrome, com o serviço de voz do Google); o áudio não é gravado nem passa pelo Vitrine, só o texto.</li></ul>
     <h3>Quando você usa o site</h3>
     <ul><li><b>Avaliações:</b> nota, comentário e primeiro nome (opcional).</li><li><b>Mural “Preciso de…”:</b> o pedido, a categoria e, se você quiser, seu WhatsApp. O número aparece só para quem tem vitrine no mapa, para poder te responder.</li><li><b>Denúncias e Ouvidoria:</b> o que você escrever e um contato, se você quiser deixar.</li><li><b>Proteção contra abuso:</b> o endereço de internet (IP) de quem avalia, denuncia ou publica é guardado só como um código embaralhado, que não permite saber quem você é. Ele serve para evitar avaliações repetidas e uso abusivo.</li></ul>
     <p>Não usamos cookies de propaganda nem rastreadores de anúncios, e não vendemos dados.</p>
@@ -5398,21 +5398,40 @@ chamarZap=function(id){
 function initV3(){
   $("#btn-criar").onclick=()=>{if(podeCriar())novaCriacao()};
 
-  /* áudio simulado */
-  const mic=$("#btn-mic"),st=$("#audio-status");let gravando=false,tms=[];
-  const EXEMPLOS_AUDIO=["Oi! Eu faço instalação elétrica, troco chuveiro e disjuntor. Atendo aqui na região, a partir de 80 reais.","Faço marmita caseira todo dia e entrego no bairro. A pequena sai por 18 e a grande por 24 reais.","Faço bolo de pote e brigadeiro sob encomenda pra festa, a partir de 12 reais."];
-  function parar(){
-    if(!gravando)return;gravando=false;tms.forEach(clearTimeout);tms=[];
-    mic.classList.remove("gravando");mic.setAttribute("aria-label","Gravar áudio em vez de escrever");
-    st.innerHTML="<span>Transcrevendo o áudio…</span>";
-    setTimeout(()=>{$("#frase").value=EXEMPLOS_AUDIO[Math.floor(Math.random()*EXEMPLOS_AUDIO.length)];st.innerHTML="<span>Transcrição simulada no protótipo. Confira o texto e ajuste se quiser.</span>"},1100);
-  }
+  /* áudio: transcrição de verdade com o reconhecimento de voz do próprio navegador (pt-BR).
+     Chrome (computador e Android) e Safari do iPhone. O texto falado entra DEPOIS do que já estava escrito;
+     nada é trocado. Sem suporte, o botão explica como usar o microfone do teclado. */
+  const mic=$("#btn-mic"),st=$("#audio-status"),frase=$("#frase");
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  let rec=null,gravando=false,falhou=false,limite=null;
+  const ondas='<span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
+  const aviso=t=>{st.innerHTML=`<span>${esc(t)}</span>`};
+  const ERROS_AUDIO={"not-allowed":"O navegador não liberou o microfone. Libere o microfone para este site e toque de novo.","service-not-allowed":"O navegador não liberou o reconhecimento de voz. Toque no campo e use o microfone do teclado.","no-speech":"Não ouvi nada. Toque de novo e fale perto do aparelho.","audio-capture":"Não achei um microfone neste aparelho.","network":"Sem internet para transcrever agora. Tente de novo ou escreva a frase.","aborted":""};
+  function pararAudio(){if(rec&&gravando){try{rec.stop()}catch(e){}}}
   mic.addEventListener("click",()=>{
-    if(gravando){parar();return}
+    if(gravando){pararAudio();return}
+    if(!SR){aviso("Este navegador não transcreve voz. No celular, toque no campo da frase e use o microfone do teclado.");frase.focus();return}
+    const antes=frase.value.trim();let final="";falhou=false;
+    try{rec=new SR()}catch(e){aviso("Não deu para usar o microfone aqui. Escreva a frase ou use o microfone do teclado.");return}
+    rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+    rec.onresult=e=>{
+      let parcial="";
+      for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)final+=t.trim()+" ";else parcial+=t}
+      const falado=(final+parcial).replace(/\s+/g," ").trim();
+      frase.value=antes&&falado?antes+" "+falado:(antes||falado);
+      frase.dispatchEvent(new Event("input",{bubbles:true}));
+    };
+    rec.onerror=e=>{falhou=true;const m=ERROS_AUDIO[e.error];if(m===undefined)aviso("Não deu para transcrever agora. Escreva a frase ou tente de novo.");else if(m)aviso(m)};
+    rec.onend=()=>{
+      gravando=false;clearTimeout(limite);mic.classList.remove("gravando");mic.setAttribute("aria-label","Gravar áudio em vez de escrever");
+      if(!falhou)aviso(frase.value.trim()&&frase.value.trim()!==antes?"Pronto: confira o texto e ajuste se quiser.":"Não ouvi nada. Toque no microfone e fale de novo.");
+    };
+    try{rec.start()}catch(e){aviso("Não deu para começar a gravar. Tente de novo.");return}
     gravando=true;mic.classList.add("gravando");mic.setAttribute("aria-label","Parar a gravação");
-    st.innerHTML='<span class="ondas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Gravando… toque de novo para parar.</span>';
-    tms.push(setTimeout(parar,4500));
+    st.innerHTML=ondas+'<span>Ouvindo… conte o que você faz e quanto cobra. Toque de novo para parar.</span>';
+    limite=setTimeout(pararAudio,45000);
   });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)pararAudio()});
 
   /* antes e depois */
   const ad=$("#ad"),rg=$("#ad-range");
