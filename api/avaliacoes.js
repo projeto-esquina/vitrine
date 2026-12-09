@@ -46,7 +46,7 @@ module.exports = async function handler(req, res) {
     }
     if (req.method !== "POST") return res.status(405).json({ erro: "Use GET, POST ou PATCH" });
     const ip = ipDe(req);
-    if (excedeu("aval:" + ip, 10, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitas avaliações seguidas" });
+    if (excedeu("aval:" + ip, 60, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitas avaliações seguidas" });
     const quem = await usuarioDoToken(req);
     if (!quem) return res.status(401).json({ erro: "Entre na sua conta para avaliar" });
     let b;

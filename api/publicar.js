@@ -8,7 +8,7 @@ const MAX_FOTO = 1_500_000; // tamanho máximo da foto em base64 (~1,1 MB)
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Use POST" });
   if (!configurado()) return res.status(503).json({ erro: "Supabase ainda não configurado" });
-  if (excedeu("pub:" + ipDe(req), 10, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitas vitrines seguidas, tente em alguns minutos" });
+  if (excedeu("pub:" + ipDe(req), 60, 10 * 60 * 1000)) return res.status(429).json({ erro: "Muitas vitrines seguidas, tente em alguns minutos" });
 
   let b;
   try { b = corpo(req); } catch (e) { return res.status(400).json({ erro: "Pedido inválido" }); }
